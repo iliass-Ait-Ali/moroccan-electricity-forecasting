@@ -1,0 +1,233 @@
+# Moroccan Electricity Load Forecasting & Peak Demand Analytics
+
+A reproducible **historical backtest** of 48-hour-ahead electricity-demand forecasts for three distribution zones of
+Tetouan (northern Morocco) in 2017, with prediction intervals, peak-demand analytics, a statistical audit of the
+evaluation, and a six-page Streamlit dashboard that **replays** the stored results.
+
+> **What this is not.** It is not a production forecasting system and it does not forecast 2026. The dashboard replays
+> stored 2017 backtest outputs; there is no code path that forecasts a date outside that backtest, and no trained model
+> is saved. The data are three zones of one city for one year, **not national Moroccan demand**.
+
+## Status
+
+| Phase | Content | Status |
+|---|---|---|
+| 1 | Data understanding, data quality, hourly dataset, EDA, forecasting-problem definition | done |
+| 2 | Seasonal-naive baselines, LightGBM, Chronos-2 (zero-shot), rolling-origin backtest, prediction intervals, peak metrics | done |
+| 3A | Audit of the backtest, Zone 3 diagnostics, pre-registered peak-alert policies, six-page Streamlit replay app | done |
+| M1 (this change) | Clean installation, packaging, documentation, local git repository | done (see [Installation](#installation)) |
+| Not done | Notebook 03 repair, forecasts for new dates, saved models, config file, CI, Docker, second (smart-meter) dataset | open, see [Known issues](#known-issues-and-open-work) |
+
+## Scope, honesty and caveats
+
+* **Zone-level, one city, one year.** Every "peak" here is an hourly-average peak of one Tetouan zone in 2017.
+* **Assumptions.** The UCI page gives no units and no time zone. Power is *assumed* to be kW; the file clock is a continuous fixed-offset
+  clock (about UTC+1) that shows no trace of Morocco's four 2017 clock changes (notebook 01, section 5.4; [`reports/data_quality_report.md`](reports/data_quality_report.md)).
+* **One year.** Annual seasonality, Ramadan and each Eid occur once, so their effects are exploratory. The test block is
+  one 59-day regime (1 Nov - 29 Dec 2017).
+* **The Nov-Dec 2017 holdout has already been inspected.** The test block was forecast once, after the model choices were frozen on
+  validation data (`reports/phase2/selection.json`). It was then examined again in notebook 02 (error analysis, section 7) and throughout
+  Phase 3A (audit, Zone 3 diagnostics, peak-alert evaluation). It is therefore a *used* holdout: it supports the reported numbers, but it
+  must not be used to choose or tune anything new without being relabelled as seen data.
+* **Chronos-2 pretraining caveat.** Chronos-2 is used zero-shot; nothing is fitted on this dataset. The contents of its pretraining
+  corpus are not known to this project, and whether the UCI Tetouan series (or similar public data) was part of it has **not been
+  checked**. The zero-shot numbers may therefore be optimistic, and the "champion" label is provisional.
+* **Replay is not production.** The weekly refits in the backtest use only data before each refit time, but the saved artefacts are forecasts,
+  not deployable models, and weather *forecasts* were never available (the weather scenario uses observed weather).
+* **Holiday and Ramadan dates are 2017 only**, taken from press sources (listed in `src/moroccan_energy/calendar_features.py`). A date outside 2017 would
+  silently receive no holiday flags (known issue).
+* **Licence: none chosen yet.** No `LICENSE` file exists, so all rights are reserved by default and others may not reuse the code. A licence
+  must be chosen by the repository owner before the project is published (open decision).
+
+## Installation
+
+Tested on Python 3.13.0 / Windows 11 (the only combination run; `requires-python >= 3.11` is declared but not tested on 3.11 or 3.12, nor on Linux or macOS).
+The packaging metadata is [`pyproject.toml`](pyproject.toml); the requirements files only point to it.
+
+```bash
+python -m venv .venv
+# Windows:        .venv\Scripts\activate
+# Linux / macOS:  source .venv/bin/activate
+python -m pip install -r requirements.txt      # = pip install -e ".[app,forecast,test]"
+python -m pytest -q
+streamlit run app/streamlit_app.py
+```
+
+`requirements.txt` is the **light** environment: NumPy, pandas, SciPy, tzdata, Streamlit, Plotly, LightGBM, scikit-learn and pytest. It runs the
+dashboard and the whole test suite and does **not** install PyTorch or Chronos-2.
+
+| Extra (`pip install -e ".[extra]"`) | Packages | Needed for |
+|---|---|---|
+| `app` | streamlit, plotly | dashboard |
+| `forecast` | lightgbm, scikit-learn | `models.py` / `backtest.py`, and therefore the tests |
+| `test` | pytest | tests |
+| `research` | optuna, torch, chronos-forecasting | re-running Phase 2 (tuning, Chronos-2 inference) |
+| `notebooks` | matplotlib, seaborn, statsmodels, jupyter, nbconvert, ... | executing the notebooks |
+| `screenshots` | selenium | `scripts/capture_screenshots.py` only |
+
+The **heavy** environment (`pip install -r requirements-research.txt`) adds PyTorch and downloads the `amazon/chronos-2` weights (about 0.5 GB) on first use.
+
+**Raw data.** The raw CSV is git-ignored (`data/raw/`). Three tests (real-data checks) are skipped without it; fetch and verify it with
+`python -m moroccan_energy.data_loader` (downloads from UCI and refuses to continue on a SHA-256 mismatch). The dashboard does not need it:
+it reads the tracked `data/processed/` files.
+
+Verified result of the commands above in a fresh virtual environment (no system site-packages) on a fresh `git clone`: see [Verification of this installation](#verification-of-this-installation).
+
+## Run
+
+```bash
+streamlit run app/streamlit_app.py                       # dashboard (replay of stored results)
+python -m pytest -q                                      # 130 tests
+python -m moroccan_energy.data_loader                    # download + verify the raw UCI file
+python scripts/run_phase3a.py --stage audit diagnostics peaks   # regenerates (overwrites) reports/phase3a/tables/*.csv from the stored forecasts; no training
+```
+
+Phase 2 reproduction (about one hour on 9 CPU threads plus one GPU; the `tune` and `chronos` stages need the heavy environment; **every stage overwrites stored forecast or report files and would
+change the frozen checksums** - do not run it on this working copy without a backup):
+
+```bash
+python scripts/run_phase2.py --stage baselines tune lgbm chronos      # warm-up + validation only
+python scripts/run_phase2.py --stage select quantiles                 # choices frozen from VALIDATION scores
+python scripts/run_phase2.py --stage lgbm quantiles chronos --include-test   # the one-shot test forecasts
+python scripts/run_phase2.py --stage intervals
+```
+
+Without `--include-test` no fitted model forecasts the test block (only the fit-free seasonal-naive rules do). A re-run of these stages has **not** been
+performed as part of this change; the stored forecasts are consistent with the code and protocol (see Phase 3A audit), but they were not regenerated.
+
+## Dataset and provenance
+
+**Power Consumption of Tetouan City**, UCI Machine Learning Repository dataset 849, DOI [10.24432/C5B034](https://doi.org/10.24432/C5B034).
+52,416 rows every 10 minutes from 2017-01-01 00:00 to 2017-12-30 23:50 (31 Dec is absent): three zone power series plus temperature, humidity, wind speed and two
+"diffuse flow" variables. File SHA-256 `ca8b2f30...ae3a40`, download date and what the source does not state: [`data/raw/SOURCE.md`](data/raw/SOURCE.md).
+Citation: Salam, A. & El Hibaoui, A. (2018). *Comparison of Machine Learning Algorithms for the Power Consumption Prediction - Case Study of Tetouan City.* IRSEC 2018, IEEE.
+Check the UCI page for the dataset's terms of use.
+
+Phase 1 findings (full detail in [`reports/data_quality_report.md`](reports/data_quality_report.md), [`reports/forecasting_problem_definition.md`](reports/forecasting_problem_definition.md) and notebook 01):
+complete 364 x 144 grid with no missing values or duplicates; daily seasonality dominates; the daily maximum falls at 18:00-21:00 on more than 97 % of days in every zone;
+wind speed is a two-state artefact; 16 isolated load spikes/dips are flagged, not altered; temperature has one +6.9 deg C step at 2017-12-01 00:00.
+The hourly dataset (`data/processed/tetouan_hourly.csv`, 8,736 rows) holds the **mean** of six 10-minute readings (never a sum); aggregation is verified by `verify_hourly_aggregation`.
+
+## Results
+
+Protocol: a forecast is issued every day at 00:00 and covers 48 hourly steps, for each of three zones. Models are refitted weekly on expanding data with purging
+(training targets strictly before the refit time). Blocks: warm-up 1 Jun-30 Aug, **validation 1 Sep-30 Oct** (all tuning and selection), **test 1 Nov-29 Dec (59 issue days)**.
+Metric: WAPE = sum|error| / sum|actual|. Every figure below was recomputed from the stored forecast files (`data/processed/forecasts/*.csv.gz`) during this change and matches the reports.
+
+### Point accuracy, test block (WAPE %, mean of the three zones)
+
+| Model | Zone 1 | Zone 2 | Zone 3 | Mean of zones |
+|---|---|---|---|---|
+| Seasonal naive (mean of 7 days, selected baseline) | 3.10 | 4.71 | 7.42 | 5.08 |
+| LightGBM (`S0`: calendar + load history) | 2.21 | 2.80 | 7.59 | 4.20 |
+| Chronos-2 zero-shot, `C1` (+ known-future calendar covariates), 8,192 h context | 2.11 | 2.55 | 5.63 | 3.43 |
+
+Source: [`reports/phase2/test_metrics_by_zone.csv`](reports/phase2/test_metrics_by_zone.csv) (with 95 % day-block bootstrap intervals), [`reports/phase2/test_mean_wape.csv`](reports/phase2/test_mean_wape.csv),
+[`reports/phase2/test_paired_comparisons.csv`](reports/phase2/test_paired_comparisons.csv). On validation the ordering is the same: Chronos-2 3.88 %, LightGBM 4.16 %, seasonal naive 5.37 % ([`reports/phase2/selection.json`](reports/phase2/selection.json)).
+
+* LightGBM is **not** better than the baseline in Zone 3 (paired interval -0.74 to +1.06 pp); Zone 3's irregular mid-November level is the main cause (largest daily errors on 19-21 Nov).
+* **Dependence-aware re-check (Phase 3A).** Consecutive 48-hour forecasts overlap, so the Phase 2 day-bootstrap is optimistic. Under block bootstraps and Diebold-Mariano tests
+  ([`audit_model_comparison.csv`](reports/phase3a/tables/audit_model_comparison.csv)), Chronos-2 minus LightGBM on the mean of zones is -0.77 pp and its interval excludes 0 under all 8 methods tried;
+  per zone the sign is the same but significance is fragile in Zones 1 and 2 (e.g. Zone 1 Diebold-Mariano p = 0.054 with lag 1; Zone 2 intervals include 0 with 3- and 7-day blocks) and in Zone 3 under lag 7 (p = 0.071).
+  Read the Chronos-2 advantage as real on average and small in Zones 1-2.
+* Weather adds nothing deployable: LightGBM `S1` (observed weather up to issue time) is no better than `S0` on validation (4.27 vs 4.16 %, `selection.json`); the oracle `S2` helps only Zone 3 ([`phase2_results.md`](reports/phase2_results.md)).
+
+### Prediction intervals, test block (pooled over zones)
+
+| Method | 80 % coverage | 80 % width (% of load) | 95 % coverage | 95 % width |
+|---|---|---|---|---|
+| Chronos-2 native quantiles | 82.4 | 9.8 | 97.8 | 23.2 |
+| Chronos-2 + rolling conformal | 81.6 | 9.8 | 94.8 | 20.9 |
+| LightGBM + rolling conformal | 81.9 | 12.1 | 94.1 | 23.6 |
+| LightGBM quantile regression | 81.5 | 14.6 | 94.1 | 29.9 |
+| Seasonal naive + rolling conformal | 79.8 | 16.0 | 94.1 | 29.3 |
+
+Source: [`reports/phase2/interval_metrics.csv`](reports/phase2/interval_metrics.csv). On validation the conformal intervals under-cover (about 75-77 % at the 80 % level) because the calibration window came from another season; they adapt by the test block.
+Coverage with dependence-aware (7-day block) bootstrap intervals per zone: [`audit_interval_coverage.csv`](reports/phase3a/tables/audit_interval_coverage.csv).
+
+### Peaks, test block
+
+Daily-peak magnitude error (MAPE %) for Chronos-2 / LightGBM / selected baseline: Zone 1 1.9 / 2.2 / 2.8, Zone 2 2.0 / 2.7 / 4.1, Zone 3 4.0 / 4.9 / 4.7; the peak hour is exact on 90 % / 84 % / 41 % of days for
+Chronos-2 in Zones 1 / 2 / 3 ([`reports/phase2/peak_metrics.csv`](reports/phase2/peak_metrics.csv)).
+Alert policies (pre-registered in [`reports/phase3a/peak_policy_preregistration.md`](reports/phase3a/peak_policy_preregistration.md), thresholds computed only from data before the issue time):
+the Phase 2 annual-percentile threshold is a seasonal flag (no hour above it in Nov-Dec for Zones 1 and 3), which motivated 28-day rolling thresholds. With the primary peak-day policy no model flags any of the 27 actual peak days of Zone 1 on the test block
+([`peak_day_events.csv`](reports/phase3a/tables/peak_day_events.csv)); scores are shown as "n/a", never 0, when nothing was predicted or too few events exist. Everything here is descriptive, not a validated alert system.
+
+### Audit of the evaluation (Phase 3A)
+
+All eight structural checks of the stored forecasts pass ([`audit_structural.csv`](reports/phase3a/tables/audit_structural.csv): unique keys, steps 1-48, issue at 00:00, `target = issue + (step-1) h`, `y_true` equals the hourly data in all 332,640 rows, no NaN).
+Feature rows are unchanged when all data after the issue time is removed (`audit_feature_truncation.csv`: 0 changed rows in 17,136 checked); Chronos-2 contexts end at issue time minus 1 h and its future covariates are calendar-only (`audit_chronos_inputs.csv`);
+conformal intervals are identical when later outcomes are masked (`audit_conformal_masking.csv`). Notebook 03 reports the same audit with Zone 3 diagnostics (see Known issues: two cells of the saved notebook fail).
+
+## Dashboard (six pages, historical replay)
+
+`streamlit run app/streamlit_app.py` - every page carries a banner stating that it is a 2017 backtest replay with assumed units. Screenshots: [`reports/screenshots/`](reports/screenshots/).
+
+| Page | Content |
+|---|---|
+| Overview | Historical load of the three zones and what the data cover; daily rhythm and calendar structure; descriptive statistics |
+| Forecast Explorer | Pick backtest block (warm-up / validation / test), zone and issue date; 48-hour forecasts of the primary models vs. the observed outcome, 80/95 % bands, optional rolling alert threshold, per-day error table; CSV download |
+| Peak Analytics | Four tabs: rolling thresholds, peak magnitude and timing, high-load event detection, uncertainty-aware alert levels |
+| Model Evaluation | Accuracy per zone and period, error by forecast step, dependence-aware Chronos-2 vs LightGBM comparison, interval calibration |
+| Zone Diagnostics | Where the error is, the 19-21 Nov episode, error by demand regime and by weather at the target hour, why the peak hour is hard to hit |
+| Methodology & Limitations | Data, chronological backtest, frozen model selection, audit results, statistical comparison, limitations |
+
+The app reads only tracked files (`data/processed/`, `reports/phase2/selection.json`, `reports/phase3a/tables/`); it needs no GPU, weights or network, and cannot produce a forecast for any date outside the stored backtest.
+
+## Architecture and repository layout
+
+```text
+data/raw/          original UCI files (git-ignored except SOURCE.md; never modified)
+data/interim/      10-minute standardised data + anomaly flags (git-ignored, regenerated by notebook 01)
+data/processed/    tetouan_hourly.csv and forecasts/*.csv.gz (all stored backtest forecasts; tracked, SHA-256 frozen)
+src/moroccan_energy/
+  data_loader.py       download, checksum verification, typed loading
+  data_validation.py   schema, gap/duplicate checks, clock-change tests, outlier flags
+  preprocessing.py     hourly aggregation + verification, rolling-origin schedule
+  calendar_features.py 2017 Moroccan holidays and Ramadan, calendar covariates
+  features.py          leakage-safe (issue time, step) feature table
+  models.py            seasonal-naive baselines, direct multi-horizon LightGBM
+  chronos_model.py     zero-shot Chronos-2 with known-future / past-only covariates (heavy deps, lazy import)
+  backtest.py          weekly-refit rolling-origin backtest with purging
+  metrics.py           WAPE/MAE/RMSE, peak errors, interval scores, day-block bootstrap
+  intervals.py         rolling split-conformal prediction intervals
+  audit.py             structural / chronological audits, dependence-aware bootstraps, Diebold-Mariano
+  diagnostics.py       level-vs-shape error split, issue context, weather bins, zone transfer
+  peak_decision.py     causal rolling thresholds, event metrics, alert levels
+  app_data.py, viz.py  data access and Plotly figures for the dashboard (no Streamlit import in app_data)
+  peak_analysis.py, plotting.py   Phase 1 helpers
+app/               Streamlit entry point (streamlit_app.py), shared UI helpers (ui.py), six views in views/
+scripts/           run_phase2.py, run_phase3a.py, freeze_phase2_artifacts.py, capture_screenshots.py
+tests/             pytest suite (130 tests)
+notebooks/         01 data understanding, 02 backtest results, 03 audit and Zone 3 diagnostics
+reports/           phase2/ (selection, tuned parameters, metric tables, run log), phase3a/ (frozen hashes, pre-registration, tables),
+                   figures/, screenshots/, data_quality_report.md, forecasting_problem_definition.md, phase2_results.md
+pyproject.toml, requirements.txt, requirements-research.txt, requirements-tested-clean-env.txt
+```
+
+Data flow: raw CSV -> `data_loader` -> `preprocessing` (hourly, verified) -> `features` -> `backtest` (baselines, LightGBM, Chronos-2) -> `data/processed/forecasts/*.csv.gz` -> `intervals`, `metrics`, `audit`, `diagnostics`, `peak_decision`
+-> `reports/` tables -> `app_data` -> Streamlit pages. The dashboard sits at the end of this chain and never calls the models.
+
+## Reproducibility and quality controls
+
+* Raw file pinned by SHA-256; loading fails on any mismatch. No absolute paths in the code.
+* **130 tests** (listed by `pytest --collect-only`) cover loading, validation, hourly aggregation, calendar features, feature leakage (truncation tests, same-hour lag rule), backtest purging,
+  an end-to-end test that replaces all data after the issue time by garbage and verifies unchanged forecasts, metric formulas, conformal validity, audit utilities, peak-alert logic, and the dashboard
+  (every page renders, historical labelling is present, unavailable scores show "n/a").
+* **Frozen artefacts.** `reports/phase3a/frozen_artifacts.json` holds the SHA-256 of 19 Phase 2 files (forecasts, selection, tuned parameters, metric tables); `tests/test_diagnostics_frozen.py` fails if any changes.
+  `.gitattributes` stops git from rewriting their bytes (for example CRLF conversion on Windows).
+* Nothing is imputed, simulated or silently dropped; anomalies are flagged, never altered.
+
+## Known issues and open work
+
+Not fixed by this change (each is a separate, not yet authorised milestone):
+
+* **Notebook 03 has two failing cells** (cell 13 has a string literal broken across lines, cell 14 then fails with `NameError`); the saved outputs include these errors. `scripts/run_phase3a.py` mentions a notebook 04 that does not exist.
+* No forecasting function for new data, no saved models, no input validation at the forecast entry points; holidays exist for 2017 only; period definitions are duplicated in three files and there is no config file.
+* Explainability is limited to LightGBM gain importance (notebook 02); there is none for Chronos-2.
+* No CI, Docker or deployment recipe. No licence (see above). No second dataset; the public Moroccan smart-meter dataset has not been examined.
+* Under NumPy 2.5 with pandas 2.3.3 the test run emits many `DeprecationWarning`s ("generic unit for NumPy timedelta") raised inside pandas; they do not fail any test.
+
+## Verification of this installation
+
+See [`reports/installation_check.md`](reports/installation_check.md) for the exact commands, environment and results of the clean-environment check.

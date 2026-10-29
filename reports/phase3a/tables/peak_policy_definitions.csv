@@ -1,0 +1,5 @@
+policy,definition,primary_for,min_fraction_of_expected_obs
+expanding_p95,"95th percentile of hourly values, all data so far",,1.0
+rolling28_p95,"95th percentile of hourly values, last 28 days",hour-level high-load events,0.8
+rolling7_p95,"95th percentile of hourly values, last 7 days",,0.8
+rolling28_dailymax_p80,"80th percentile of daily maxima, last 28 days",peak-day alerts,0.75

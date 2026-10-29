@@ -1,0 +1,385 @@
+unit,method,n_issue_days,diff_pp,ci_low_pp,ci_high_pp,share_A_better_%,excludes_zero,DM_statistic,p_value,effective_n,period,A,B,view
+zone_1,iid issue days (Phase 2),59,-0.10141084548534185,-0.18898388158605997,-0.010961010184115159,98.775,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"moving block, 3 days",59,-0.10141084548534185,-0.20958263384178283,-0.01598711177514799,98.8,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"moving block, 7 days",59,-0.10141084548534185,-0.1873011287494509,-0.04501907310208206,99.85000000000001,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"moving block, 14 days",59,-0.10141084548534185,-0.1618851495157097,-0.07834696249827587,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"stationary, mean 7 days",59,-0.10141084548534185,-0.17450955476475608,-0.03044822075148803,99.6,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 0",59,-0.10141084548534185,,,,True,-2.082703738782693,0.041697876314875204,59.0,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 1",59,-0.10141084548534185,,,,False,-1.969094122007117,0.05372602152099559,59.0,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 7",59,-0.10141084548534185,,,,True,-2.600856202139931,0.011779262662905632,59.0,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,iid issue days (Phase 2),59,-0.2518175762541687,-0.4595305083733977,-0.03355499744709103,98.875,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"moving block, 3 days",59,-0.2518175762541687,-0.47934504992479376,0.013415054466302694,96.65,False,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"moving block, 7 days",59,-0.2518175762541687,-0.41228596645980053,0.023971308657059383,96.2,False,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"moving block, 14 days",59,-0.2518175762541687,-0.37957553976476766,-0.00467450617112185,97.85000000000001,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"stationary, mean 7 days",59,-0.2518175762541687,-0.4630782868937043,-0.02847660862361791,98.45,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 0",59,-0.2518175762541687,,,,True,-2.21521649268961,0.030685893660617136,54.96494346856858,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 1",59,-0.2518175762541687,,,,False,-1.9914001697124715,0.051153595082680914,54.96494346856858,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 7",59,-0.2518175762541687,,,,True,-2.138124860267929,0.03673139715502027,54.96494346856858,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,iid issue days (Phase 2),59,-1.957552241975364,-3.363336187306683,-0.7947833492862424,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"moving block, 3 days",59,-1.957552241975364,-4.049421506428088,-0.5923984672387786,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"moving block, 7 days",59,-1.957552241975364,-4.2725062008870625,-0.4849753149857524,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"moving block, 14 days",59,-1.957552241975364,-4.470515901603997,-0.5288426312985985,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"stationary, mean 7 days",59,-1.957552241975364,-4.065282197442645,-0.5336198932748776,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 0",59,-1.957552241975364,,,,True,-2.8758107740288392,0.005628038032345017,24.14511121403483,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 1",59,-1.957552241975364,,,,True,-2.278554541525921,0.0263933154440259,24.14511121403483,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 7",59,-1.957552241975364,,,,False,-1.8397080372071273,0.07093043136349553,24.14511121403483,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,iid issue days (Phase 2),59,-0.7702602212382915,-1.2539475349445324,-0.3667159321077518,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"moving block, 3 days",59,-0.7702602212382915,-1.4939750609907403,-0.28512143167625387,99.97500000000001,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"moving block, 7 days",59,-0.7702602212382915,-1.5356785820063137,-0.255118988829272,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"moving block, 14 days",59,-0.7702602212382915,-1.599982672903251,-0.2514461247289846,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"stationary, mean 7 days",59,-0.7702602212382915,-1.4714145895541824,-0.27008726565461766,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 0",59,-0.7702602212382915,,,,True,-3.2545945538080576,0.0018971257494186933,26.558787574195744,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 1",59,-0.7702602212382915,,,,True,-2.585575327600812,0.01225655334106035,26.558787574195744,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 7",59,-0.7702602212382915,,,,True,-2.1836096766098256,0.03304961741884416,26.558787574195744,test,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,iid issue days (Phase 2),59,-0.17029157776188228,-0.2840136041508939,-0.049204077598118776,99.625,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"moving block, 3 days",59,-0.17029157776188228,-0.2827222030967851,-0.0566884336912665,99.85000000000001,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"moving block, 7 days",59,-0.17029157776188228,-0.2676312648373009,-0.07055019846825769,99.925,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"moving block, 14 days",59,-0.17029157776188228,-0.2620601427288527,-0.08550630817819137,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"stationary, mean 7 days",59,-0.17029157776188228,-0.25974155625102746,-0.07735373173100482,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 0",59,-0.17029157776188228,,,,True,-2.6250849703332015,0.01105706443449872,59.0,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 1",59,-0.17029157776188228,,,,True,-3.007334480351615,0.003892396773186757,59.0,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 7",59,-0.17029157776188228,,,,True,-3.374789084184471,0.001322537713635663,59.0,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,iid issue days (Phase 2),59,-0.35203296997723155,-0.591106340681184,-0.10952976664570718,99.725,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"moving block, 3 days",59,-0.35203296997723155,-0.5882586017179955,-0.11854320349351914,99.925,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"moving block, 7 days",59,-0.35203296997723155,-0.48133996267998924,-0.14550879202458694,99.95,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"moving block, 14 days",59,-0.35203296997723155,-0.4600153413587653,-0.16390305095635407,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"stationary, mean 7 days",59,-0.35203296997723155,-0.5393544775272714,-0.17632519084173381,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 0",59,-0.35203296997723155,,,,True,-2.6104819284991136,0.011487354000723204,59.0,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 1",59,-0.35203296997723155,,,,True,-2.7462486668904416,0.008015298505301915,59.0,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 7",59,-0.35203296997723155,,,,True,-3.568351205407184,0.000728865475546181,59.0,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,iid issue days (Phase 2),59,-2.1626162003558944,-3.488056666469778,-1.0595560542055205,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"moving block, 3 days",59,-2.1626162003558944,-4.142846136761278,-0.8430666573530134,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"moving block, 7 days",59,-2.1626162003558944,-4.322804379577585,-0.7360194100604677,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"moving block, 14 days",59,-2.1626162003558944,-4.545584972080162,-0.7720705161656652,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"stationary, mean 7 days",59,-2.1626162003558944,-4.160746183545022,-0.7396388059519565,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 0",59,-2.1626162003558944,,,,True,-3.268881524191425,0.0018181797434717595,24.106995246301047,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 1",59,-2.1626162003558944,,,,True,-2.586877943382235,0.012215191668123238,24.106995246301047,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 7",59,-2.1626162003558944,,,,True,-2.089511259907749,0.041057948363538044,24.106995246301047,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,iid issue days (Phase 2),59,-0.8949802493650041,-1.3511511172679052,-0.5163552346993832,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"moving block, 3 days",59,-0.8949802493650041,-1.5612470415457729,-0.4339177244318049,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"moving block, 7 days",59,-0.8949802493650041,-1.6150332409699721,-0.3845196490321597,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"moving block, 14 days",59,-0.8949802493650041,-1.6868339548007145,-0.38298559478937233,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"stationary, mean 7 days",59,-0.8949802493650041,-1.561002261647784,-0.3978182304331961,100.0,True,,,,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 0",59,-0.8949802493650041,,,,True,-3.8938626773827383,0.00025755770452207116,26.617374033929647,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 1",59,-0.8949802493650041,,,,True,-3.135012844736223,0.002696527003991589,26.617374033929647,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 7",59,-0.8949802493650041,,,,True,-2.615394639938268,0.011340924218663062,26.617374033929647,test,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,iid issue days (Phase 2),59,-0.992569894136533,-1.248628555023883,-0.7511885928353031,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"moving block, 3 days",59,-0.992569894136533,-1.3356685591319917,-0.745829270855062,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"moving block, 7 days",59,-0.992569894136533,-1.283785460007765,-0.7432126153882619,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"moving block, 14 days",59,-0.992569894136533,-1.2442667836359083,-0.7171511684439408,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"stationary, mean 7 days",59,-0.992569894136533,-1.240937120005276,-0.7321122089742819,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 0",59,-0.992569894136533,,,,True,-7.521722727601393,3.891422739599193e-10,55.33069973421322,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 1",59,-0.992569894136533,,,,True,-6.4919969474307475,2.079047090042252e-08,55.33069973421322,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 7",59,-0.992569894136533,,,,True,-7.284074775888143,9.764662411981817e-10,55.33069973421322,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,iid issue days (Phase 2),59,-2.1618495395500776,-2.6552453824830256,-1.6595312056761136,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"moving block, 3 days",59,-2.1618495395500776,-2.843623987888602,-1.5765162147845897,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"moving block, 7 days",59,-2.1618495395500776,-2.9075255309568915,-1.6187524419117238,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"moving block, 14 days",59,-2.1618495395500776,-3.043303602149266,-1.6190065557586084,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"stationary, mean 7 days",59,-2.1618495395500776,-2.8324434644862717,-1.556063917367181,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 0",59,-2.1618495395500776,,,,True,-8.191888635412427,2.922817543549172e-11,36.24655913842149,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 1",59,-2.1618495395500776,,,,True,-6.873306904788191,4.78282347060599e-09,36.24655913842149,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 7",59,-2.1618495395500776,,,,True,-6.420833771245655,2.73241800297086e-08,36.24655913842149,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,iid issue days (Phase 2),59,-1.7887360943385548,-3.1253645729831843,-0.6036410357466162,99.9,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"moving block, 3 days",59,-1.7887360943385548,-4.008812995084222,-0.25355537118357746,99.47500000000001,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"moving block, 7 days",59,-1.7887360943385548,-4.7250515224044864,-0.20940840725738974,99.725,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"moving block, 14 days",59,-1.7887360943385548,-4.767785674812529,-0.29675095588645967,99.97500000000001,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"stationary, mean 7 days",59,-1.7887360943385548,-4.240217893375755,-0.20288748830396014,99.75,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 0",59,-1.7887360943385548,,,,True,-2.7255409494619363,0.00847360962335486,16.643867326901628,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 1",59,-1.7887360943385548,,,,True,-2.0858634908711755,0.04139978037697012,16.643867326901628,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 7",59,-1.7887360943385548,,,,False,-1.4476175120832535,0.15310803600509226,16.643867326901628,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,iid issue days (Phase 2),59,-1.6477185093417224,-2.134113410910003,-1.2023222911264906,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 3 days",59,-1.6477185093417224,-2.465259898511048,-1.0884780052570533,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 7 days",59,-1.6477185093417224,-2.682079778156903,-1.1072941831067382,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 14 days",59,-1.6477185093417224,-2.713873888724102,-1.1198111354185742,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"stationary, mean 7 days",59,-1.6477185093417224,-2.4974303729270697,-1.0057107569629542,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 0",59,-1.6477185093417224,,,,True,-6.808609991920826,6.140184805047966e-09,20.017630469992188,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 1",59,-1.6477185093417224,,,,True,-5.2551315636235865,2.214194920080459e-06,20.017630469992188,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 7",59,-1.6477185093417224,,,,True,-3.965872847557593,0.0002033836051336113,20.017630469992188,test,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,iid issue days (Phase 2),59,-1.0997278219961004,-1.4615993780986998,-0.7685895012619819,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 3 days",59,-1.0997278219961004,-1.4680790077170924,-0.8152706803579555,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 7 days",59,-1.0997278219961004,-1.4178937784888066,-0.8476429731108074,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 14 days",59,-1.0997278219961004,-1.3522998017860715,-0.8361112391660425,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"stationary, mean 7 days",59,-1.0997278219961004,-1.3651895712201292,-0.8256253485916595,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 0",59,-1.0997278219961004,,,,True,-6.017285729178789,1.2763516421543386e-07,59.0,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 1",59,-1.0997278219961004,,,,True,-6.071197248301555,1.0398008409850945e-07,59.0,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 7",59,-1.0997278219961004,,,,True,-7.487523928020363,4.4422154843459793e-10,59.0,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,iid issue days (Phase 2),59,-2.3492646674364597,-2.988238557304993,-1.7526865365034485,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 3 days",59,-2.3492646674364597,-3.049950164637073,-1.7326590893706024,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 7 days",59,-2.3492646674364597,-3.03881944987784,-1.8515096806775841,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 14 days",59,-2.3492646674364597,-3.1791670215566823,-1.8371396014666437,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"stationary, mean 7 days",59,-2.3492646674364597,-2.9924345461563915,-1.750618707469126,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 0",59,-2.3492646674364597,,,,True,-6.957974366539191,3.448243468540113e-09,59.0,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 1",59,-2.3492646674364597,,,,True,-6.728814274084431,8.353988167897342e-09,59.0,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 7",59,-2.3492646674364597,,,,True,-7.417711911926766,5.820635085029835e-10,59.0,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,iid issue days (Phase 2),59,-2.2558922553264713,-3.5832820273314248,-0.9934906739947473,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 3 days",59,-2.2558922553264713,-4.486073231047041,-0.6723683824310086,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 7 days",59,-2.2558922553264713,-5.1379961147614255,-0.5724447835701958,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 14 days",59,-2.2558922553264713,-5.247323245692451,-0.5669282938226154,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"stationary, mean 7 days",59,-2.2558922553264713,-4.677446504828804,-0.49049746434484937,99.97500000000001,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 0",59,-2.2558922553264713,,,,True,-3.257717503141169,0.0018795981599237788,16.918635974939043,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 1",59,-2.2558922553264713,,,,True,-2.4868698045605084,0.015786551041388597,16.918635974939043,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 7",59,-2.2558922553264713,,,,False,-1.7444964439175632,0.08636981933573118,16.918635974939043,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,iid issue days (Phase 2),59,-1.9016282482530094,-2.4388463257878032,-1.417985188364939,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 3 days",59,-1.9016282482530094,-2.721976325916711,-1.3360832900113895,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 7 days",59,-1.9016282482530094,-2.9233556435731285,-1.35751604561584,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 14 days",59,-1.9016282482530094,-2.9682314966839964,-1.3608266434778522,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"stationary, mean 7 days",59,-1.9016282482530094,-2.7530581569156385,-1.2426862602864606,100.0,True,,,,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 0",59,-1.9016282482530094,,,,True,-7.181559452701252,1.4520833424569446e-09,23.6584030124976,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 1",59,-1.9016282482530094,,,,True,-5.735775975101535,3.700493547142969e-07,23.6584030124976,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 7",59,-1.9016282482530094,,,,True,-4.547633605422185,2.8138014679379708e-05,23.6584030124976,test,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,iid issue days (Phase 2),59,-0.8911590486511911,-1.143178632818314,-0.6457636982366604,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"moving block, 3 days",59,-0.8911590486511911,-1.224656731375104,-0.6234665337104593,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"moving block, 7 days",59,-0.8911590486511911,-1.2067968694890623,-0.5938875648315572,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"moving block, 14 days",59,-0.8911590486511911,-1.1375377943042333,-0.5717723859332159,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"stationary, mean 7 days",59,-0.8911590486511911,-1.1491918012686055,-0.6021021679964549,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 0",59,-0.8911590486511911,,,,True,-6.795599173566825,6.45642050933759e-09,43.305651044179214,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 1",59,-0.8911590486511911,,,,True,-5.817306912322971,2.7217231091114513e-07,43.305651044179214,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 7",59,-0.8911590486511911,,,,True,-5.822024585394379,2.673693324517501e-07,43.305651044179214,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,iid issue days (Phase 2),59,-1.9100319632959089,-2.349508214349691,-1.4783452481048849,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"moving block, 3 days",59,-1.9100319632959089,-2.565380682385739,-1.3982137282899285,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"moving block, 7 days",59,-1.9100319632959089,-2.642589105689167,-1.478645313968468,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"moving block, 14 days",59,-1.9100319632959089,-2.7715500188166353,-1.4851310112854257,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"stationary, mean 7 days",59,-1.9100319632959089,-2.5612659879640685,-1.311108820282186,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 0",59,-1.9100319632959089,,,,True,-8.199838209541863,2.8346880398544272e-11,30.53834727911471,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 1",59,-1.9100319632959089,,,,True,-6.64598600393706,1.1495985718923407e-08,30.53834727911471,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 7",59,-1.9100319632959089,,,,True,-5.899321194088979,1.9963457753569003e-07,30.53834727911471,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,iid issue days (Phase 2),59,0.16881614763680913,-0.8025385282860356,1.1242113724519296,35.65,False,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"moving block, 3 days",59,0.16881614763680913,-1.1273865979056066,1.112625314678097,39.475,False,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"moving block, 7 days",59,0.16881614763680913,-0.9138143021942262,0.8619450552737067,43.325,False,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"moving block, 14 days",59,0.16881614763680913,-0.6827457864286407,0.7108344114738956,42.725,False,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"stationary, mean 7 days",59,0.16881614763680913,-0.7774251850184225,0.9021254052218306,32.4,False,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 0",59,0.16881614763680913,,,,False,0.30706637059227615,0.7598926583603887,59.0,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 1",59,0.16881614763680913,,,,False,0.2605681367882541,0.79534846256531,59.0,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 7",59,0.16881614763680913,,,,False,0.3263102750982992,0.7453641533655273,59.0,test,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,iid issue days (Phase 2),59,-0.877458288103431,-1.241964975606369,-0.5294785127545977,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 3 days",59,-0.877458288103431,-1.3627885618124163,-0.5541923509749294,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 7 days",59,-0.877458288103431,-1.3000843625500493,-0.6197822434704963,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 14 days",59,-0.877458288103431,-1.3508769955515085,-0.6352746358860148,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"stationary, mean 7 days",59,-0.877458288103431,-1.2638369564817782,-0.5401269364941618,100.0,True,,,,test,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 0",59,-0.877458288103431,,,,True,-4.9678129002700455,6.3120519544490605e-06,59.0,test,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 1",59,-0.877458288103431,,,,True,-4.172124785776463,0.00010226431234672262,59.0,test,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 7",59,-0.877458288103431,,,,True,-4.975319540294864,6.143129163360683e-06,59.0,test,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,iid issue days (Phase 2),59,-0.9294362442342181,-1.2858513343686038,-0.5945037259671566,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 3 days",59,-0.9294362442342181,-1.3091737287395186,-0.6264869469679383,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 7 days",59,-0.9294362442342181,-1.3097382677601939,-0.6300264692002285,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 14 days",59,-0.9294362442342181,-1.2409220173055906,-0.613331715226543,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"stationary, mean 7 days",59,-0.9294362442342181,-1.2289959212523156,-0.6226822466637938,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 0",59,-0.9294362442342181,,,,True,-5.16597885412161,3.070710780983532e-06,59.0,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 1",59,-0.9294362442342181,,,,True,-5.24350614301228,2.3108762867707355e-06,59.0,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 7",59,-0.9294362442342181,,,,True,-5.411488582958216,1.242912436083543e-06,59.0,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,iid issue days (Phase 2),59,-1.9972316974592281,-2.5994722962150316,-1.4266661277363109,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 3 days",59,-1.9972316974592281,-2.67303569373312,-1.410857875073943,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 7 days",59,-1.9972316974592281,-2.687927348976997,-1.5528935180762045,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 14 days",59,-1.9972316974592281,-2.853011350696145,-1.5486564963180565,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"stationary, mean 7 days",59,-1.9972316974592281,-2.6487660744263923,-1.380360712980093,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 0",59,-1.9972316974592281,,,,True,-6.343387970403027,3.677206739105543e-08,58.492948102578005,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 1",59,-1.9972316974592281,,,,True,-6.0734931636712775,1.0307561693068124e-07,58.492948102578005,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 7",59,-1.9972316974592281,,,,True,-6.316071298067364,4.082799121007952e-08,58.492948102578005,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,iid issue days (Phase 2),59,-0.09327605497057717,-1.107136973064977,0.9008526858632552,57.3,False,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 3 days",59,-0.09327605497057717,-1.3586461908698353,0.7851686574344449,61.4,False,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 7 days",59,-0.09327605497057717,-1.1908938904706465,0.6153485148023453,65.9,False,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 14 days",59,-0.09327605497057717,-0.9282129192057185,0.39197603841946704,70.35,False,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"stationary, mean 7 days",59,-0.09327605497057717,-1.0653455915176773,0.633725505895161,57.35,False,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 0",59,-0.09327605497057717,,,,False,-0.105610441366619,0.9162558498268276,59.0,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 1",59,-0.09327605497057717,,,,False,-0.09084167086410919,0.927931404013504,59.0,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 7",59,-0.09327605497057717,,,,False,-0.11255100431050097,0.9107751755766806,59.0,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,iid issue days (Phase 2),59,-1.0066479988880053,-1.4107934198484782,-0.6114002767202902,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 3 days",59,-1.0066479988880053,-1.4895078138574323,-0.6667234971524139,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 7 days",59,-1.0066479988880053,-1.4588063923089734,-0.735703774798927,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 14 days",59,-1.0066479988880053,-1.467491024287686,-0.8037829881623307,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"stationary, mean 7 days",59,-1.0066479988880053,-1.3965586937920038,-0.6551922981042502,100.0,True,,,,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 0",59,-1.0066479988880053,,,,True,-4.962015662223539,6.4456193162865105e-06,59.0,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 1",59,-1.0066479988880053,,,,True,-4.488279799426562,3.461066755994224e-05,59.0,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 7",59,-1.0066479988880053,,,,True,-5.383474477738051,1.3788679940063275e-06,59.0,test,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,iid issue days (Phase 2),60,-0.559764285334402,-0.8183175678707655,-0.3455388083139373,100.0,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"moving block, 3 days",60,-0.559764285334402,-0.9006717984311623,-0.2775578357713698,100.0,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"moving block, 7 days",60,-0.559764285334402,-0.830660077331156,-0.20236431716649664,100.0,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"moving block, 14 days",60,-0.559764285334402,-0.7449276154234941,-0.1561900462771716,100.0,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"stationary, mean 7 days",60,-0.559764285334402,-1.0015685359720257,-0.22516468101930115,100.0,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 0",60,-0.559764285334402,,,,True,-4.445905455655521,3.924886832895602e-05,22.394852607592295,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 1",60,-0.559764285334402,,,,True,-3.677004243656466,0.0005117067634481387,22.394852607592295,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 7",60,-0.559764285334402,,,,True,-2.7161809691673744,0.008651149196211128,22.394852607592295,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,iid issue days (Phase 2),60,-0.2905575255686681,-0.8133597788716082,0.2433233390874575,86.95,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"moving block, 3 days",60,-0.2905575255686681,-0.832948185923735,0.3828249644557639,77.3,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"moving block, 7 days",60,-0.2905575255686681,-0.7121899963419899,0.5533620182155108,61.675000000000004,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"moving block, 14 days",60,-0.2905575255686681,-0.594778262479191,0.6330853826664081,41.675000000000004,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"stationary, mean 7 days",60,-0.2905575255686681,-1.0749944799617586,0.45589410177213563,76.4,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 0",60,-0.2905575255686681,,,,False,-1.206616748996076,0.23239563536383834,30.214931211150517,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 1",60,-0.2905575255686681,,,,False,-1.0612057001957373,0.29292122155205114,30.214931211150517,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 7",60,-0.2905575255686681,,,,False,-0.8562577773162734,0.3953195485144394,30.214931211150517,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,iid issue days (Phase 2),60,0.018885319161352637,-0.35141377832653486,0.42647137278905833,46.5,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"moving block, 3 days",60,0.018885319161352637,-0.315422437578412,0.3602581598086202,45.050000000000004,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"moving block, 7 days",60,0.018885319161352637,-0.29987853564375844,0.3324023276120095,44.7,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"moving block, 14 days",60,0.018885319161352637,-0.3276254471513996,0.3402291609529621,45.85,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"stationary, mean 7 days",60,0.018885319161352637,-0.2977818843086803,0.3274621634376657,45.074999999999996,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 0",60,0.018885319161352637,,,,False,-0.0044887808955723476,0.9964336263459841,60.0,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 1",60,0.018885319161352637,,,,False,-0.005153655068736678,0.9959053827498077,60.0,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 7",60,0.018885319161352637,,,,False,-0.0055453231516527065,0.9955942026765343,60.0,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,iid issue days (Phase 2),60,-0.27714549724723936,-0.5207864721539254,-0.039438760652220746,98.97500000000001,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"moving block, 3 days",60,-0.27714549724723936,-0.5666559089783042,0.06842943387602268,94.175,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"moving block, 7 days",60,-0.27714549724723936,-0.5171511229440252,0.17627682566147487,84.89999999999999,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"moving block, 14 days",60,-0.27714549724723936,-0.49869692505331314,0.24157575133276465,69.875,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"stationary, mean 7 days",60,-0.27714549724723936,-0.6989991393673824,0.13507523337765315,90.10000000000001,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 0",60,-0.27714549724723936,,,,True,-2.354864020433118,0.021875610953659308,23.00872235178923,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 1",60,-0.27714549724723936,,,,True,-2.018570250965715,0.04808467750812273,23.00872235178923,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 7",60,-0.27714549724723936,,,,False,-1.4582650282309955,0.15007053700242312,23.00872235178923,val,chronos2_C1_ctx8192,lgbm_S0,pooled 1-48
+zone_1,iid issue days (Phase 2),60,-0.6359905921822673,-0.939448718376774,-0.3803376087491774,100.0,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"moving block, 3 days",60,-0.6359905921822673,-1.0206257256063274,-0.3435297541537395,100.0,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"moving block, 7 days",60,-0.6359905921822673,-0.9184576816363015,-0.27737469215466987,100.0,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"moving block, 14 days",60,-0.6359905921822673,-0.8072928679712826,-0.2548680513744623,100.0,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"stationary, mean 7 days",60,-0.6359905921822673,-1.1017423587179236,-0.30615427930122036,100.0,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 0",60,-0.6359905921822673,,,,True,-4.234425103798505,8.13248875395356e-05,28.345837143878143,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 1",60,-0.6359905921822673,,,,True,-3.7239945714486455,0.00044040202848649734,28.345837143878143,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 7",60,-0.6359905921822673,,,,True,-2.910472326973822,0.005084064904597119,28.345837143878143,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,iid issue days (Phase 2),60,-0.55633407720731,-1.0688785731705732,-0.06373241709748478,98.475,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"moving block, 3 days",60,-0.55633407720731,-1.1159898109863273,-0.0025408537617948855,97.5,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"moving block, 7 days",60,-0.55633407720731,-0.9695679650009739,0.14504716490185943,93.125,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"moving block, 14 days",60,-0.55633407720731,-0.8084663993314308,0.1576307090537017,86.325,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"stationary, mean 7 days",60,-0.55633407720731,-1.213668937314843,0.049364330765376,96.3,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 0",60,-0.55633407720731,,,,True,-2.1501783361350024,0.03565053491474646,43.81908254166252,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 1",60,-0.55633407720731,,,,True,-2.0936756947832413,0.04059562734209088,43.81908254166252,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 7",60,-0.55633407720731,,,,False,-1.837513323776967,0.07117125868171392,43.81908254166252,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,iid issue days (Phase 2),60,-0.23208722858926237,-0.5634274892112564,0.10833399099166711,90.825,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"moving block, 3 days",60,-0.23208722858926237,-0.5521103352357772,0.09727141635251353,91.60000000000001,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"moving block, 7 days",60,-0.23208722858926237,-0.5878349622329438,0.05550422561930153,93.7,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"moving block, 14 days",60,-0.23208722858926237,-0.6234787647311981,0.07932513309863355,93.10000000000001,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"stationary, mean 7 days",60,-0.23208722858926237,-0.5508996216286379,0.05998524332294584,93.95,False,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 0",60,-0.23208722858926237,,,,False,-1.503567091531424,0.138027210466938,60.0,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 1",60,-0.23208722858926237,,,,False,-1.5990324131951306,0.11515546848465319,60.0,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 7",60,-0.23208722858926237,,,,False,-1.572574580990321,0.1211651404991132,60.0,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,iid issue days (Phase 2),60,-0.4748039659929468,-0.7250829929193753,-0.2444528740259503,100.0,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"moving block, 3 days",60,-0.4748039659929468,-0.7563263083235542,-0.19925829167297981,99.925,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"moving block, 7 days",60,-0.4748039659929468,-0.6949211811106083,-0.10268833653324357,99.725,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"moving block, 14 days",60,-0.4748039659929468,-0.6277646897413031,-0.06275000590026547,99.35000000000001,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"stationary, mean 7 days",60,-0.4748039659929468,-0.833459364267534,-0.142172826279792,99.925,True,,,,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 0",60,-0.4748039659929468,,,,True,-3.923831763094627,0.00023017505758859969,30.259806949186867,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 1",60,-0.4748039659929468,,,,True,-3.613966875677963,0.0006248452394181925,30.259806949186867,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 7",60,-0.4748039659929468,,,,True,-2.7865563495024155,0.007154200007827516,30.259806949186867,val,chronos2_C1_ctx8192,lgbm_S0,day 1 only (1-24)
+zone_1,iid issue days (Phase 2),60,-1.3259345226234405,-1.7642185991402894,-0.9291134405645906,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"moving block, 3 days",60,-1.3259345226234405,-1.8682756073097655,-0.7766714047499071,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"moving block, 7 days",60,-1.3259345226234405,-1.6030443830035797,-0.6996437750546756,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"moving block, 14 days",60,-1.3259345226234405,-1.4213502125391213,-0.6618356223028782,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"stationary, mean 7 days",60,-1.3259345226234405,-2.0890143456265156,-0.7532024295060872,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 0",60,-1.3259345226234405,,,,True,-5.745901956665944,3.40069489679351e-07,28.465307954701775,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 1",60,-1.3259345226234405,,,,True,-4.615900650914844,2.162027642804709e-05,28.465307954701775,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 7",60,-1.3259345226234405,,,,True,-3.9576786620949855,0.0002058797285624525,28.465307954701775,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,iid issue days (Phase 2),60,-2.748625078330052,-3.632363668642274,-1.9049032699285953,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"moving block, 3 days",60,-2.748625078330052,-3.528950349940546,-1.7417114243059486,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"moving block, 7 days",60,-2.748625078330052,-3.212388503773336,-1.7248559127556609,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"moving block, 14 days",60,-2.748625078330052,-2.833292330133648,-1.6702971767752457,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"stationary, mean 7 days",60,-2.748625078330052,-3.8341393806219806,-1.832074585575838,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 0",60,-2.748625078330052,,,,True,-5.932428375491228,1.673821867775871e-07,44.16692078482719,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 1",60,-2.748625078330052,,,,True,-5.159027178144699,3.0452332113739544e-06,44.16692078482719,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 7",60,-2.748625078330052,,,,True,-5.089855341809829,3.924958818846136e-06,44.16692078482719,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,iid issue days (Phase 2),60,-0.38909263705704106,-1.2302543490872773,0.3045323029116556,83.85000000000001,False,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"moving block, 3 days",60,-0.38909263705704106,-0.8934102198968854,0.5284246644980533,63.55,False,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"moving block, 7 days",60,-0.38909263705704106,-0.6376614139010988,0.6460782257310677,45.050000000000004,False,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"moving block, 14 days",60,-0.38909263705704106,-0.44944194749684896,0.585176556026504,33.375,False,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"stationary, mean 7 days",60,-0.38909263705704106,-1.4337311160017245,0.46962021915972935,76.275,False,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 0",60,-0.38909263705704106,,,,False,-0.9951173823238668,0.3237430172788551,41.277162029912496,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 1",60,-0.38909263705704106,,,,False,-0.9458569918353189,0.34807927008815764,41.277162029912496,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 7",60,-0.38909263705704106,,,,False,-0.825379355950113,0.4124811771949095,41.277162029912496,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,iid issue days (Phase 2),60,-1.4878840793368446,-2.0886490801204767,-0.9861182416241603,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 3 days",60,-1.4878840793368446,-1.9489904176170632,-0.8258248726633767,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 7 days",60,-1.4878840793368446,-1.709336680913184,-0.7429045987110149,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 14 days",60,-1.4878840793368446,-1.4911801437498522,-0.7017208138440205,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"stationary, mean 7 days",60,-1.4878840793368446,-2.4117321228728503,-0.8012944341899149,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 0",60,-1.4878840793368446,,,,True,-5.217317351964499,2.4568594301221935e-06,32.02675165808303,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 1",60,-1.4878840793368446,,,,True,-4.488888003603979,3.378498569328592e-05,32.02675165808303,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 7",60,-1.4878840793368446,,,,True,-3.8117821774042278,0.0003318701282466474,32.02675165808303,val,chronos2_C1_ctx8192,snaive_mean7,pooled 1-48
+zone_1,iid issue days (Phase 2),60,-1.5035957072311743,-2.020703886810752,-1.029840545588122,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 3 days",60,-1.5035957072311743,-2.0752695012100744,-0.8874269662083095,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 7 days",60,-1.5035957072311743,-1.7840103168532078,-0.8223031119254267,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 14 days",60,-1.5035957072311743,-1.5989942087855993,-0.7978693451576745,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"stationary, mean 7 days",60,-1.5035957072311743,-2.333314772216426,-0.8823551687457134,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 0",60,-1.5035957072311743,,,,True,-5.666505286865904,4.591259776809409e-07,31.280792433074996,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 1",60,-1.5035957072311743,,,,True,-4.787602149782854,1.173422481270947e-05,31.280792433074996,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 7",60,-1.5035957072311743,,,,True,-4.0914622296764955,0.00013188426003174492,31.280792433074996,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,iid issue days (Phase 2),60,-3.1873219449389603,-4.291793512718508,-2.1464082694276327,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 3 days",60,-3.1873219449389603,-4.103331487617042,-2.060664584405881,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 7 days",60,-3.1873219449389603,-3.7648475797050036,-2.0402736069252945,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 14 days",60,-3.1873219449389603,-3.2637048517780523,-2.0413912642604184,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"stationary, mean 7 days",60,-3.1873219449389603,-4.369199401727371,-2.1786241028671682,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 0",60,-3.1873219449389603,,,,True,-5.567192509486938,6.673785182265135e-07,60.0,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 1",60,-3.1873219449389603,,,,True,-5.389623922446329,1.2969644362925692e-06,60.0,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 7",60,-3.1873219449389603,,,,True,-5.621191292402866,5.446759354654773e-07,60.0,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,iid issue days (Phase 2),60,-0.8186601320122735,-1.79447699984955,-0.09796257953049528,99.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 3 days",60,-0.8186601320122735,-1.2445270278258072,0.08618100774405847,95.65,False,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 7 days",60,-0.8186601320122735,-0.9917134816667084,0.09413470851224284,94.22500000000001,False,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 14 days",60,-0.8186601320122735,-0.8571866628140775,0.06954030306108719,94.325,False,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"stationary, mean 7 days",60,-0.8186601320122735,-1.8764086861889244,-0.034948276092605285,98.35000000000001,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 0",60,-0.8186601320122735,,,,False,-1.9200701296844254,0.05968746181323725,55.746578082292864,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 1",60,-0.8186601320122735,,,,False,-1.8358709947824767,0.07141736912043362,55.746578082292864,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 7",60,-0.8186601320122735,,,,False,-1.850761996935595,0.06921184530933333,55.746578082292864,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,iid issue days (Phase 2),60,-1.8365259280608022,-2.4889464831780037,-1.27035512438681,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 3 days",60,-1.8365259280608022,-2.317410020374069,-1.1350526049277019,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 7 days",60,-1.8365259280608022,-2.06601437993144,-1.0587005343196338,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 14 days",60,-1.8365259280608022,-1.8108555331568847,-1.0463425180867265,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"stationary, mean 7 days",60,-1.8365259280608022,-2.7877357332012145,-1.1312906944163086,100.0,True,,,,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 0",60,-1.8365259280608022,,,,True,-5.781056518769329,2.976539765775499e-07,37.0564229729587,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 1",60,-1.8365259280608022,,,,True,-5.152007044750185,3.1248393432825594e-06,37.0564229729587,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 7",60,-1.8365259280608022,,,,True,-4.543215502143981,2.792990311917265e-05,37.0564229729587,val,chronos2_C1_ctx8192,snaive_mean7,day 1 only (1-24)
+zone_1,iid issue days (Phase 2),60,-0.7661702372890384,-1.0994907997245453,-0.4326139153192583,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"moving block, 3 days",60,-0.7661702372890384,-1.105786972927375,-0.33654767926915224,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"moving block, 7 days",60,-0.7661702372890384,-0.9613837796511815,-0.28613038101051863,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"moving block, 14 days",60,-0.7661702372890384,-0.9575525512804075,-0.2450189236102851,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"stationary, mean 7 days",60,-0.7661702372890384,-1.2473123024984278,-0.3292921043726,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 0",60,-0.7661702372890384,,,,True,-4.270883865860752,7.180553091612474e-05,41.365206619934966,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 1",60,-0.7661702372890384,,,,True,-3.629248657867685,0.0005954068689884018,41.365206619934966,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,"Diebold-Mariano, NW lag 7",60,-0.7661702372890384,,,,True,-3.5461715072884394,0.0007730153239504656,41.365206619934966,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,iid issue days (Phase 2),60,-2.458067552761384,-3.0415436841857493,-1.910361284046343,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"moving block, 3 days",60,-2.458067552761384,-2.941275574693289,-1.7974514860615112,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"moving block, 7 days",60,-2.458067552761384,-2.770584899758546,-1.8853583635467468,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"moving block, 14 days",60,-2.458067552761384,-2.6523993631619875,-1.891453593320545,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"stationary, mean 7 days",60,-2.458067552761384,-2.9767379458132943,-1.9614723915376289,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 0",60,-2.458067552761384,,,,True,-7.834313312066708,1.0435186048596279e-10,60.0,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 1",60,-2.458067552761384,,,,True,-6.80989310684677,5.671244363014694e-09,60.0,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_2,"Diebold-Mariano, NW lag 7",60,-2.458067552761384,,,,True,-8.196819123453569,2.5445201501383963e-11,60.0,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,iid issue days (Phase 2),60,-0.4079779562183937,-1.1891669261624243,0.17284669267594313,89.375,False,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"moving block, 3 days",60,-0.4079779562183937,-0.9378304769143021,0.37256357875186635,64.47500000000001,False,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"moving block, 7 days",60,-0.4079779562183937,-0.6317490091276425,0.4528770888405522,41.449999999999996,False,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"moving block, 14 days",60,-0.4079779562183937,-0.40361526472104914,0.44435758720365454,27.825,False,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"stationary, mean 7 days",60,-0.4079779562183937,-1.459887331428841,0.3519646087245594,76.0,False,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 0",60,-0.4079779562183937,,,,False,-1.1552586334901576,0.252641836657832,32.788367468343516,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 1",60,-0.4079779562183937,,,,False,-1.0249490163333517,0.3095713098388133,32.788367468343516,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_3,"Diebold-Mariano, NW lag 7",60,-0.4079779562183937,,,,False,-0.8540110586492848,0.39655310708795044,32.788367468343516,val,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,iid issue days (Phase 2),60,-1.2107385820896053,-1.678589478219743,-0.8343539572659362,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 3 days",60,-1.2107385820896053,-1.519302724695638,-0.7479475069900295,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 7 days",60,-1.2107385820896053,-1.3394720055057618,-0.7092146103015754,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"moving block, 14 days",60,-1.2107385820896053,-1.2636459144328773,-0.6850147148330681,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"stationary, mean 7 days",60,-1.2107385820896053,-1.8228753562212745,-0.7442585709478686,100.0,True,,,,val,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 0",60,-1.2107385820896053,,,,True,-5.541275201980545,7.356034132932621e-07,38.5185179119026,val,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 1",60,-1.2107385820896053,,,,True,-4.822989638366754,1.0334841405779116e-05,38.5185179119026,val,lgbm_S0,snaive_mean7,pooled 1-48
+mean of zones,"Diebold-Mariano, NW lag 7",60,-1.2107385820896053,,,,True,-4.439855936638599,4.008381810649553e-05,38.5185179119026,val,lgbm_S0,snaive_mean7,pooled 1-48
+zone_1,iid issue days (Phase 2),60,-0.867605115048907,-1.3160255663058296,-0.44258711296250014,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 3 days",60,-0.867605115048907,-1.209426464858484,-0.39242439465120305,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 7 days",60,-0.867605115048907,-1.0358618895708387,-0.39098041020751334,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"moving block, 14 days",60,-0.867605115048907,-1.030065754767141,-0.3722855746764134,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"stationary, mean 7 days",60,-0.867605115048907,-1.3927312676748813,-0.42842552030537334,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 0",60,-0.867605115048907,,,,True,-3.776448318118294,0.00037204995572981403,60.0,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 1",60,-0.867605115048907,,,,True,-3.683649278607866,0.0005009921875729351,60.0,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_1,"Diebold-Mariano, NW lag 7",60,-0.867605115048907,,,,True,-3.828796083974162,0.0003140409030077951,60.0,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,iid issue days (Phase 2),60,-2.6309878677316503,-3.546294380850359,-1.7950150182142859,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 3 days",60,-2.6309878677316503,-3.3084732894509106,-1.7247768093352907,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 7 days",60,-2.6309878677316503,-3.0195712413330016,-1.8659225165233169,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"moving block, 14 days",60,-2.6309878677316503,-2.8096222705517238,-1.9238272140896155,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"stationary, mean 7 days",60,-2.6309878677316503,-3.351949236997377,-1.9814507268710897,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 0",60,-2.6309878677316503,,,,True,-5.475634194473813,9.407472794098481e-07,60.0,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 1",60,-2.6309878677316503,,,,True,-5.5056748833785045,8.406676659244994e-07,60.0,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_2,"Diebold-Mariano, NW lag 7",60,-2.6309878677316503,,,,True,-6.62169540731184,1.178102437826567e-08,60.0,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,iid issue days (Phase 2),60,-0.5865729034230112,-1.524105348527604,0.05195212200851174,95.8,False,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 3 days",60,-0.5865729034230112,-1.0367978065633936,0.20439809821356644,82.22500000000001,False,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 7 days",60,-0.5865729034230112,-0.7643504722578446,0.2668136524349178,69.425,False,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"moving block, 14 days",60,-0.5865729034230112,-0.5760468155318463,0.24003064709135555,58.825,False,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"stationary, mean 7 days",60,-0.5865729034230112,-1.6723010202622783,0.17957062990242909,87.575,False,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 0",60,-0.5865729034230112,,,,False,-1.4327738424354495,0.15720006029814226,43.46265454310396,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 1",60,-0.5865729034230112,,,,False,-1.340514870471599,0.185217082911445,43.46265454310396,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+zone_3,"Diebold-Mariano, NW lag 7",60,-0.5865729034230112,,,,False,-1.2194391754302698,0.22753018158889793,43.46265454310396,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,iid issue days (Phase 2),60,-1.3617219620678551,-1.9767802148614517,-0.8517817834355635,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 3 days",60,-1.3617219620678551,-1.7261034055907196,-0.7837335201149133,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 7 days",60,-1.3617219620678551,-1.5036176932976824,-0.7955181530856963,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"moving block, 14 days",60,-1.3617219620678551,-1.415603953774446,-0.7783748086410585,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"stationary, mean 7 days",60,-1.3617219620678551,-2.0688692301992493,-0.8336816106600115,100.0,True,,,,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 0",60,-1.3617219620678551,,,,True,-4.589904261120927,2.369825961134886e-05,52.196035101653855,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 1",60,-1.3617219620678551,,,,True,-4.420516288329181,4.287062689622978e-05,52.196035101653855,val,lgbm_S0,snaive_mean7,day 1 only (1-24)
+mean of zones,"Diebold-Mariano, NW lag 7",60,-1.3617219620678551,,,,True,-4.281015092631585,6.935817335884664e-05,52.196035101653855,val,lgbm_S0,snaive_mean7,day 1 only (1-24)

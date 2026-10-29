@@ -1,0 +1,7 @@
+period,zone,model,rows,unique_target_hours,target_hours_forecast_twice,target_hours_forecast_once,max_multiplicity
+val,zone_1,chronos2_C1_ctx8192,2880,1464,1416,48,2
+val,zone_2,chronos2_C1_ctx8192,2880,1464,1416,48,2
+val,zone_3,chronos2_C1_ctx8192,2880,1464,1416,48,2
+test,zone_1,chronos2_C1_ctx8192,2832,1440,1392,48,2
+test,zone_2,chronos2_C1_ctx8192,2832,1440,1392,48,2
+test,zone_3,chronos2_C1_ctx8192,2832,1440,1392,48,2

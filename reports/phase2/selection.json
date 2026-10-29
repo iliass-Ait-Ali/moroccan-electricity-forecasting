@@ -1,0 +1,20 @@
+{
+  "validation_mean_wape": {
+    "lgbm_S0": 0.04161,
+    "lgbm_S0_noRamadan": 0.04178,
+    "lgbm_S2_oracle": 0.04254,
+    "lgbm_S1": 0.0427,
+    "lgbm_S0_flip_target": 0.04519,
+    "snaive_mean7": 0.05371,
+    "snaive_24": 0.05621,
+    "snaive_168": 0.06979
+  },
+  "best_baseline": "snaive_mean7",
+  "lgbm_primary": "lgbm_S0",
+  "chronos_validation_mean_wape": {
+    "chronos2_C1_ctx8192": 0.03883,
+    "chronos2_C2_ctx8192": 0.03908,
+    "chronos2_C0_ctx8192": 0.04048
+  },
+  "chronos_primary": "chronos2_C1_ctx8192"
+}

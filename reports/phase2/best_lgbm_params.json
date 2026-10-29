@@ -1,0 +1,17 @@
+{
+  "relative_target": true,
+  "objective": "regression",
+  "train_stride": 2,
+  "params": {
+    "learning_rate": 0.027834983336075664,
+    "num_leaves": 49,
+    "n_estimators": 150,
+    "min_child_samples": 59,
+    "colsample_bytree": 0.5008693929575451,
+    "subsample": 0.9166351674343777,
+    "reg_lambda": 0.5714732578487208,
+    "subsample_freq": 1
+  },
+  "best_mean_val_wape": 0.04248232280585749,
+  "n_trials": 40
+}

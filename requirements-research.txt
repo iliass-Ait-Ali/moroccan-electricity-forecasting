@@ -1,0 +1,5 @@
+# Heavy environment: re-run Phase 2 (Optuna, PyTorch, Chronos-2) and execute the notebooks.
+# Not needed for the dashboard or the tests. Downloads PyTorch (large) and, on first use, the
+# amazon/chronos-2 weights (~0.5 GB). Run from the repository root:
+#     pip install -r requirements-research.txt
+-e .[app,forecast,test,research,notebooks]

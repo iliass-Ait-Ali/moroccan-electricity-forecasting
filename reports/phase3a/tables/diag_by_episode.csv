@@ -1,0 +1,28 @@
+zone,model,episode,n,WAPE_%,bias_%
+zone_1,chronos2_C1_ctx8192,1-9 Nov (before the Zone 3 irregular period),408.0,2.0695663665742323,1.2272916877935682
+zone_1,chronos2_C1_ctx8192,"10-21 Nov (Zone 3 irregular daytime level, Phase 1 section 10.4)",576.0,2.174297642902449,-0.6370449526685266
+zone_1,chronos2_C1_ctx8192,22 Nov-30 Dec (after),1848.0,2.0939912452317224,-0.10538492657120122
+zone_1,lgbm_S0,1-9 Nov (before the Zone 3 irregular period),408.0,2.1470976150193666,-0.6334696091076363
+zone_1,lgbm_S0,"10-21 Nov (Zone 3 irregular daytime level, Phase 1 section 10.4)",576.0,2.2699485382391438,-1.2653771352046463
+zone_1,lgbm_S0,22 Nov-30 Dec (after),1848.0,2.2024330797367715,-0.2466180259968646
+zone_1,snaive_mean7,1-9 Nov (before the Zone 3 irregular period),408.0,3.081203426312766,2.0042891322644327
+zone_1,snaive_mean7,"10-21 Nov (Zone 3 irregular daytime level, Phase 1 section 10.4)",576.0,2.9644669648181687,0.10357579196973887
+zone_1,snaive_mean7,22 Nov-30 Dec (after),1848.0,3.144724970988013,-0.2687627980486947
+zone_2,chronos2_C1_ctx8192,1-9 Nov (before the Zone 3 irregular period),408.0,3.149249268306129,1.5538181403904905
+zone_2,chronos2_C1_ctx8192,"10-21 Nov (Zone 3 irregular daytime level, Phase 1 section 10.4)",576.0,2.840229924750554,0.3312095409976972
+zone_2,chronos2_C1_ctx8192,22 Nov-30 Dec (after),1848.0,2.3281864039986084,0.40514040227017956
+zone_2,lgbm_S0,1-9 Nov (before the Zone 3 irregular period),408.0,3.8169741322938253,2.896870576469557
+zone_2,lgbm_S0,"10-21 Nov (Zone 3 irregular daytime level, Phase 1 section 10.4)",576.0,3.02710785813208,0.33950823901945865
+zone_2,lgbm_S0,22 Nov-30 Dec (after),1848.0,2.509176058407734,0.010743023841818458
+zone_2,snaive_mean7,1-9 Nov (before the Zone 3 irregular period),408.0,4.477404307917557,1.346615714316696
+zone_2,snaive_mean7,"10-21 Nov (Zone 3 irregular daytime level, Phase 1 section 10.4)",576.0,4.951181004826492,0.7252031926465072
+zone_2,snaive_mean7,22 Nov-30 Dec (after),1848.0,4.685984771457229,-0.840520617318223
+zone_3,chronos2_C1_ctx8192,1-9 Nov (before the Zone 3 irregular period),408.0,7.008494745248779,-3.589779146292753
+zone_3,chronos2_C1_ctx8192,"10-21 Nov (Zone 3 irregular daytime level, Phase 1 section 10.4)",576.0,10.438772762201426,1.2150087002062817
+zone_3,chronos2_C1_ctx8192,22 Nov-30 Dec (after),1848.0,3.3868058747470786,0.9154208029193089
+zone_3,lgbm_S0,1-9 Nov (before the Zone 3 irregular period),408.0,7.044918345211371,-5.074231241622448
+zone_3,lgbm_S0,"10-21 Nov (Zone 3 irregular daytime level, Phase 1 section 10.4)",576.0,15.053032249480964,4.772721777956951
+zone_3,lgbm_S0,22 Nov-30 Dec (after),1848.0,4.787151738054919,0.9059343938772431
+zone_3,snaive_mean7,1-9 Nov (before the Zone 3 irregular period),408.0,7.56023779583397,-4.201616746099815
+zone_3,snaive_mean7,"10-21 Nov (Zone 3 irregular daytime level, Phase 1 section 10.4)",576.0,13.252392090912437,0.04160684930445188
+zone_3,snaive_mean7,22 Nov-30 Dec (after),1848.0,5.086569411697746,2.089108020496771

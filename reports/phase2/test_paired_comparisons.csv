@@ -1,0 +1,10 @@
+zone,A,B,"WAPE(A) - WAPE(B), pp",95% CI,A better in % of resamples,significant
+zone_1,lgbm_S0,snaive_mean7,-0.8911590486511904,"[-1.15, -0.66]",100.0,True
+zone_1,chronos2_C1_ctx8192,snaive_mean7,-0.9925698941365326,"[-1.25, -0.75]",100.0,True
+zone_1,lgbm_S0,chronos2_C1_ctx8192,0.1014108454853422,"[0.01, 0.19]",1.0999999999999999,True
+zone_2,lgbm_S0,snaive_mean7,-1.910031963295908,"[-2.34, -1.48]",100.0,True
+zone_2,chronos2_C1_ctx8192,snaive_mean7,-2.161849539550077,"[-2.66, -1.69]",100.0,True
+zone_2,lgbm_S0,chronos2_C1_ctx8192,0.2518175762541694,"[0.02, 0.46]",1.7000000000000002,True
+zone_3,lgbm_S0,snaive_mean7,0.16881614763680913,"[-0.74, 1.06]",36.5,False
+zone_3,chronos2_C1_ctx8192,snaive_mean7,-1.7887360943385548,"[-3.20, -0.61]",99.85000000000001,True
+zone_3,lgbm_S0,chronos2_C1_ctx8192,1.957552241975364,"[0.83, 3.40]",0.0,True

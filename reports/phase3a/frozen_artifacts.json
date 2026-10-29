@@ -1,0 +1,24 @@
+{
+  "description": "SHA-256 of Phase 2 artefacts frozen before Phase 3A",
+  "files": {
+    "data/processed/forecasts/baselines.csv.gz": "432279ff78be41fc149f09ba5cbe82b69164b56cce9a4e3ba2ae09fd86597584",
+    "data/processed/forecasts/chronos_warmup.csv.gz": "b39be0a1b670b75fe8f71ca1df8c0e684e47fdf30bc80bbe5ed41d9d5c223d33",
+    "data/processed/forecasts/chronos_val.csv.gz": "425ba74a75b38b70752e570d58fffb62ce5e52d6b6756d7cf453c6bfcea9b4d7",
+    "data/processed/forecasts/chronos_test.csv.gz": "b545c36609f98f9920c8846031f98c311b87e1b43d28d78ffeac27588f4c7094",
+    "data/processed/forecasts/lgbm_warmup.csv.gz": "c77f6d2bc78003b8dcddd28e6d12f28d50fa59e0564ffeb0ab51df3307a4aadf",
+    "data/processed/forecasts/lgbm_val.csv.gz": "7daccb8a3e4f46333002460f1310ad4d528e273c448d0927bebc9151a66a951b",
+    "data/processed/forecasts/lgbm_test.csv.gz": "f02f8c2abbc6a922841770ab7af88cd6c3cf8d60ab48bb672eae19cefb51336e",
+    "data/processed/forecasts/lgbm_qr_val.csv.gz": "227f9b5e54c6a29f87f8323166317f323bc95f81bbacb5bb6e46a811b1cf8dd5",
+    "data/processed/forecasts/lgbm_qr_test.csv.gz": "111195587a71c8fa160c5566c6f17a26cc49cfa720f8dd99218ba6b7141f752a",
+    "data/processed/forecasts/intervals.csv.gz": "e08b59bce9744d5f1941959e362782c4ce48be526dcc40163a6750056f7ebcef",
+    "data/processed/tetouan_hourly.csv": "8d2f16e1a49ad212543cc6e31e539efd84f9ff8f0a28e0814901459d12f4693d",
+    "reports/phase2/selection.json": "2664606de0d5e4d5cddf9efca7bfdd97fec835d8d4f89dc06f90c82b106c5b38",
+    "reports/phase2/best_lgbm_params.json": "676d655f1c4b3dcbb42ba22805740dd858ad0bd75b2f822c403ee508bfbaef5f",
+    "reports/phase2/chronos_context.json": "481de38b6d5408ad221c4631d5aff0113748ad90f4306d7e088199de5413e577",
+    "reports/phase2/test_metrics_by_zone.csv": "bf390f7bd7660a9a043193ecedf6501825510a611db627fc1be5959aff6d0e8c",
+    "reports/phase2/test_mean_wape.csv": "1b1d14eae80b9255d73e0f9ea4ba0fd892e2e8ac2531f730142dc7e64b07afbf",
+    "reports/phase2/test_paired_comparisons.csv": "6001c1590d10324bb3bb0952ddc96921b201a2d1a8b9ce125df3c3d9ff014900",
+    "reports/phase2/peak_metrics.csv": "1e1c19762d7250e3d9b4b2911aa58f7f4f9505544756112176cb5170cb422cd3",
+    "reports/phase2/interval_metrics.csv": "fedef2cbd5d8151cd5b6e54e080ac76422f5871c93e712cc978ab746bfc49c07"
+  }
+}

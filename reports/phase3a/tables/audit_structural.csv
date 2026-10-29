@@ -1,0 +1,9 @@
+check,passed,detail
+"unique (zone, model, issue, step)",True,0 duplicated keys
+steps are 1..48,True,0 rows outside 1..48
+every forecast is issued at 00:00,True,0 rows issued at another hour
+target_time = issue_time + (step - 1) h,True,0 mismatches
+no target precedes its issue time,True,0 rows
+y_true equals the hourly data at target_time,True,"0 mismatches of 332,640"
+no missing point forecast,True,0 NaN
+"all models cover identical rows per (period, zone)",True,max distinct row counts = 1

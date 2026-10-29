@@ -1,0 +1,59 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "moroccan-energy"
+version = "0.1.0"
+description = "Moroccan (Tetouan 2017) electricity load forecasting backtest: baselines, LightGBM, Chronos-2, prediction intervals, peak analytics and a historical-replay Streamlit dashboard"
+readme = "README.md"
+requires-python = ">=3.11"
+# No licence has been chosen yet (see README, "Licence"); deliberately no `license` field.
+
+# Core library: data loading/validation, features, metrics, intervals, peak logic, audits.
+dependencies = [
+    "numpy>=1.26,<3",
+    "pandas>=2.1,<3",
+    "scipy>=1.11,<2",
+    "tzdata>=2024.1",  # IANA tz database; Windows has no system copy and zoneinfo needs it
+]
+
+[project.optional-dependencies]
+# --- light: enough to run the dashboard and the whole test suite -----------------------------------
+app = [
+    "streamlit>=1.40,<2",
+    "plotly>=5.18,<6",
+]
+forecast = [
+    "lightgbm>=4.3,<5",  # moroccan_energy.models / backtest; needed by the tests
+    "scikit-learn>=1.3",  # required by lightgbm.sklearn (LGBMRegressor); not a hard dependency of lightgbm
+]
+test = [
+    "pytest>=7.4",
+]
+# --- heavy / optional: only needed to re-run Phase 2 or the notebooks -------------------------------
+research = [
+    "optuna>=3.6",                # hyper-parameter search (scripts/run_phase2.py --stage tune)
+    "torch>=2.2",                 # GPU optional; CPU works, slower
+    "chronos-forecasting>=2.0",   # Chronos-2 (amazon/chronos-2, ~0.5 GB download on first use)
+]
+notebooks = [
+    "matplotlib>=3.8,<4",
+    "seaborn>=0.13,<0.14",
+    "statsmodels>=0.14,<0.15",
+    "jupyter>=1.0",
+    "ipykernel>=6.25",
+    "nbclient>=0.10",
+    "nbformat>=5.9",
+    "nbconvert>=7.16",
+]
+screenshots = [
+    "selenium>=4.15",  # scripts/capture_screenshots.py only (needs Chrome or Edge)
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

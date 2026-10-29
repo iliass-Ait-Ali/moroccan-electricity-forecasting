@@ -1,0 +1,4 @@
+# Lightweight environment: the Streamlit dashboard and the full test suite (no PyTorch, no Chronos-2).
+# Single source of truth is pyproject.toml; run from the repository root:
+#     pip install -r requirements.txt
+-e .[app,forecast,test]

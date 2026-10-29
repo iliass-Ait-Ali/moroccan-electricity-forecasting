@@ -1,0 +1,39 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ipynb_checkpoints/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Virtual environments (create with: python -m venv .venv)
+.venv/
+.venv-*/
+venv/
+env/
+
+# Secrets and local configuration (none are used today; guard against accidents)
+.env
+.env.*
+*.pem
+*.key
+.streamlit/secrets.toml
+
+# Data: raw and interim are re-created by `python -m moroccan_energy.data_loader`
+# and notebook 01. Processed hourly data and stored forecasts are small and tracked on purpose.
+data/raw/*
+data/interim/*
+!data/raw/.gitkeep
+!data/interim/.gitkeep
+!data/raw/SOURCE.md
+
+# OS / editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

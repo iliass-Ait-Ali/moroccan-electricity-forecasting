@@ -1,0 +1,10 @@
+zone,mode,items,last_context_hour_is_issue_minus_1h,min_gap_context_to_issue_h,context_never_reaches_issue_time,future_window_starts_at_issue,future_window_hours,future_covariates,future_covariates_are_calendar_only,observed_weather_absent_from_future
+zone_1,C0,12,True,1.0,True,,,nan,,
+zone_2,C0,12,True,1.0,True,,,nan,,
+zone_3,C0,12,True,1.0,True,,,nan,,
+zone_1,C1,12,True,1.0,True,True,48.0,"['day_of_week', 'hour', 'is_holiday', 'is_ramadan', 'is_weekend', 'ramadan_day', 'rel_sunset']",True,True
+zone_2,C1,12,True,1.0,True,True,48.0,"['day_of_week', 'hour', 'is_holiday', 'is_ramadan', 'is_weekend', 'ramadan_day', 'rel_sunset']",True,True
+zone_3,C1,12,True,1.0,True,True,48.0,"['day_of_week', 'hour', 'is_holiday', 'is_ramadan', 'is_weekend', 'ramadan_day', 'rel_sunset']",True,True
+zone_1,C2,12,True,1.0,True,True,48.0,"['day_of_week', 'hour', 'is_holiday', 'is_ramadan', 'is_weekend', 'ramadan_day', 'rel_sunset']",True,True
+zone_2,C2,12,True,1.0,True,True,48.0,"['day_of_week', 'hour', 'is_holiday', 'is_ramadan', 'is_weekend', 'ramadan_day', 'rel_sunset']",True,True
+zone_3,C2,12,True,1.0,True,True,48.0,"['day_of_week', 'hour', 'is_holiday', 'is_ramadan', 'is_weekend', 'ramadan_day', 'rel_sunset']",True,True

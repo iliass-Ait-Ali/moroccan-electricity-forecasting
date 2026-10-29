@@ -1,0 +1,15 @@
+# Source and text files: LF everywhere (all files in this repository are LF).
+* text=auto eol=lf
+
+# Binary artefacts.
+*.gz binary
+*.zip binary
+*.png binary
+
+# Frozen artefacts are verified by SHA-256 (reports/phase3a/frozen_artifacts.json and
+# tests/test_diagnostics_frozen.py). Never let git rewrite their bytes (e.g. CRLF conversion on Windows).
+data/** -text
+reports/** -text
+
+# Notebooks are stored byte-for-byte as executed (no line-ending rewriting).
+*.ipynb -text

@@ -1,0 +1,19 @@
+period,zone,model,days_evaluated,TP,FP,FN,TN,actual_events,predicted_events,precision,recall,F1,assessable,status
+test,zone_1,chronos2_C1_ctx8192,118,0,0,27,91,27,0,,0.0,,True,precision undefined
+test,zone_1,lgbm_S0,118,0,0,27,91,27,0,,0.0,,True,precision undefined
+test,zone_1,snaive_mean7,118,0,0,27,91,27,0,,0.0,,True,precision undefined
+test,zone_2,chronos2_C1_ctx8192,118,24,11,16,67,40,35,0.6857142857142857,0.6,0.64,True,ok
+test,zone_2,lgbm_S0,118,6,1,34,77,40,7,0.8571428571428571,0.15,0.2553191489361702,True,ok
+test,zone_2,snaive_mean7,118,4,0,36,78,40,4,1.0,0.1,0.18181818181818182,True,ok
+test,zone_3,chronos2_C1_ctx8192,118,3,4,19,92,22,7,0.42857142857142855,0.13636363636363635,0.20689655172413793,True,ok
+test,zone_3,lgbm_S0,118,8,3,14,93,22,11,0.7272727272727273,0.36363636363636365,0.4848484848484849,True,ok
+test,zone_3,snaive_mean7,118,0,0,22,96,22,0,,0.0,,True,precision undefined
+val,zone_1,chronos2_C1_ctx8192,120,4,3,6,107,10,7,0.5714285714285714,0.4,0.47058823529411764,True,ok
+val,zone_1,lgbm_S0,120,0,1,10,109,10,1,0.0,0.0,0.0,True,ok
+val,zone_1,snaive_mean7,120,0,0,10,110,10,0,,0.0,,True,precision undefined
+val,zone_2,chronos2_C1_ctx8192,120,21,5,21,73,42,26,0.8076923076923077,0.5,0.6176470588235294,True,ok
+val,zone_2,lgbm_S0,120,25,3,17,75,42,28,0.8928571428571429,0.5952380952380952,0.7142857142857143,True,ok
+val,zone_2,snaive_mean7,120,8,0,34,78,42,8,1.0,0.19047619047619047,0.32,True,ok
+val,zone_3,chronos2_C1_ctx8192,120,0,1,0,119,0,1,,,,False,insufficient events
+val,zone_3,lgbm_S0,120,0,0,0,120,0,0,,,,False,insufficient events
+val,zone_3,snaive_mean7,120,0,0,0,120,0,0,,,,False,insufficient events

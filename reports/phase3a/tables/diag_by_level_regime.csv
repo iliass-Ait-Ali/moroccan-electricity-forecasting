@@ -1,0 +1,52 @@
+period,zone,model,level_regime,n,WAPE_%,bias_%
+test,zone_1,chronos2_C1_ctx8192,last day >5 % below the last week,288.0,1.9016327992287692,-0.6566529206871226
+test,zone_1,chronos2_C1_ctx8192,within +-5 %,2544.0,2.129917634711642,0.05151470700751218
+test,zone_1,lgbm_S0,last day >5 % below the last week,288.0,2.3822086064552424,-1.2664082673229689
+test,zone_1,lgbm_S0,within +-5 %,2544.0,2.188325108772573,-0.4216846074051904
+test,zone_1,snaive_mean7,last day >5 % below the last week,288.0,3.1788697985686674,0.04459956974493059
+test,zone_1,snaive_mean7,within +-5 %,2544.0,3.090201725853198,0.14380895197116134
+test,zone_2,chronos2_C1_ctx8192,last day >5 % below the last week,576.0,2.5762153249780546,-0.03287822654411038
+test,zone_2,chronos2_C1_ctx8192,within +-5 %,2016.0,2.4953309463794,0.6821476765390572
+test,zone_2,chronos2_C1_ctx8192,last day >5 % above the last week,240.0,2.8977535143592066,0.8917885857928387
+test,zone_2,lgbm_S0,last day >5 % below the last week,576.0,2.783918530360703,-0.6832377200203168
+test,zone_2,lgbm_S0,within +-5 %,2016.0,2.7133836892042744,0.778254167393215
+test,zone_2,lgbm_S0,last day >5 % above the last week,240.0,3.5317331382319854,0.860593915161289
+test,zone_2,snaive_mean7,last day >5 % below the last week,576.0,4.745673573433959,-0.48603412164369847
+test,zone_2,snaive_mean7,within +-5 %,2016.0,4.530162549347532,0.27432502538168385
+test,zone_2,snaive_mean7,last day >5 % above the last week,240.0,6.088480143083149,-3.660278546143463
+test,zone_3,chronos2_C1_ctx8192,last day >5 % below the last week,432.0,6.264800065699846,-0.4178190284341704
+test,zone_3,chronos2_C1_ctx8192,within +-5 %,1968.0,4.522098186596707,-0.2543408056682465
+test,zone_3,chronos2_C1_ctx8192,last day >5 % above the last week,432.0,9.229322876604357,2.9232691606912544
+test,zone_3,lgbm_S0,last day >5 % below the last week,432.0,13.201629209727498,4.32878183445265
+test,zone_3,lgbm_S0,within +-5 %,1968.0,5.4292858222813205,0.15327188159422378
+test,zone_3,lgbm_S0,last day >5 % above the last week,432.0,10.949759796591207,0.8641656506269232
+test,zone_3,snaive_mean7,last day >5 % below the last week,432.0,14.82653924177671,10.924217868199454
+test,zone_3,snaive_mean7,within +-5 %,1968.0,4.847615432875078,-0.3324347456391686
+test,zone_3,snaive_mean7,last day >5 % above the last week,432.0,10.824100631545832,-4.369597822745257
+val,zone_1,chronos2_C1_ctx8192,last day >5 % below the last week,432.0,3.5407628656530155,1.5721246422498458
+val,zone_1,chronos2_C1_ctx8192,within +-5 %,2400.0,2.647507265742346,-0.03979620794974799
+val,zone_1,chronos2_C1_ctx8192,last day >5 % above the last week,48.0,2.2616868761543776,-1.451751873859945
+val,zone_1,lgbm_S0,last day >5 % below the last week,432.0,4.769716265068995,4.02480610891344
+val,zone_1,lgbm_S0,within +-5 %,2400.0,3.082064874344407,0.36420943887459734
+val,zone_1,lgbm_S0,last day >5 % above the last week,48.0,3.508162221859198,-3.0472300349957044
+val,zone_1,snaive_mean7,last day >5 % below the last week,432.0,7.118268993885212,6.591065512520228
+val,zone_1,snaive_mean7,within +-5 %,2400.0,3.546856647022977,0.04915001434664518
+val,zone_1,snaive_mean7,last day >5 % above the last week,48.0,6.160037207047921,-5.806952178356616
+val,zone_2,chronos2_C1_ctx8192,last day >5 % below the last week,576.0,4.35302115131069,-1.0170432534251521
+val,zone_2,chronos2_C1_ctx8192,within +-5 %,1584.0,3.5281168100508573,-1.275919266911384
+val,zone_2,chronos2_C1_ctx8192,last day >5 % above the last week,720.0,5.519324538004211,-1.13391846987814
+val,zone_2,lgbm_S0,last day >5 % below the last week,576.0,5.500617643910257,2.3165364802727346
+val,zone_2,lgbm_S0,within +-5 %,1584.0,3.766193945091188,-0.6256088226139432
+val,zone_2,lgbm_S0,last day >5 % above the last week,720.0,5.2861953911438055,-2.6118778132868283
+val,zone_2,snaive_mean7,last day >5 % below the last week,576.0,7.750271519933785,3.8479016632959717
+val,zone_2,snaive_mean7,within +-5 %,1584.0,5.95234057089155,-0.7736959715022994
+val,zone_2,snaive_mean7,last day >5 % above the last week,720.0,8.469989393512947,-5.182796125232544
+val,zone_3,chronos2_C1_ctx8192,last day >5 % below the last week,432.0,7.305899705071252,-4.317138503189124
+val,zone_3,chronos2_C1_ctx8192,within +-5 %,2400.0,4.161866162719926,0.4652907160531891
+val,zone_3,chronos2_C1_ctx8192,last day >5 % above the last week,48.0,5.327070547262642,5.178542994322369
+val,zone_3,lgbm_S0,last day >5 % below the last week,432.0,6.46575476971467,-2.8941214473715644
+val,zone_3,lgbm_S0,within +-5 %,2400.0,4.347389340773735,0.49402393470103534
+val,zone_3,lgbm_S0,last day >5 % above the last week,48.0,3.010332027185689,2.1030524351771698
+val,zone_3,snaive_mean7,last day >5 % below the last week,432.0,8.486394460376887,7.846393099486894
+val,zone_3,snaive_mean7,within +-5 %,2400.0,4.461090203519964,2.2382667791115356
+val,zone_3,snaive_mean7,last day >5 % above the last week,48.0,2.686957477077348,0.8641867783001412
