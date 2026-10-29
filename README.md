@@ -71,7 +71,10 @@ The **heavy** environment (`pip install -r requirements-research.txt`) adds PyTo
 `python -m moroccan_energy.data_loader` (downloads from UCI and refuses to continue on a SHA-256 mismatch). The dashboard does not need it:
 it reads the tracked `data/processed/` files.
 
-Verified result of the commands above in a fresh virtual environment (no system site-packages) on a fresh `git clone`: see [Verification of this installation](#verification-of-this-installation).
+Dependency ranges are open-ended within a major version, so a later install may resolve newer packages than those tested. The exact versions of the verified environment are recorded in
+[`requirements-tested-clean-env.txt`](requirements-tested-clean-env.txt) (a record, not a constraint file). By default Streamlit listens on all network interfaces; add `--server.address 127.0.0.1` to keep the dashboard local.
+
+Result of the commands above in a fresh virtual environment (no system site-packages) on a fresh `git clone`: see [Verification of this installation](#verification-of-this-installation).
 
 ## Run
 
@@ -195,7 +198,7 @@ src/moroccan_energy/
   diagnostics.py       level-vs-shape error split, issue context, weather bins, zone transfer
   peak_decision.py     causal rolling thresholds, event metrics, alert levels
   app_data.py, viz.py  data access and Plotly figures for the dashboard (no Streamlit import in app_data)
-  peak_analysis.py, plotting.py   Phase 1 helpers
+  peak_analysis.py, plotting.py   Phase 1 helpers (plotting.py imports matplotlib: install the `notebooks` extra to use it)
 app/               Streamlit entry point (streamlit_app.py), shared UI helpers (ui.py), six views in views/
 scripts/           run_phase2.py, run_phase3a.py, freeze_phase2_artifacts.py, capture_screenshots.py
 tests/             pytest suite (130 tests)
