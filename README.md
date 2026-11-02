@@ -113,11 +113,13 @@ Smallest environment verified for notebook 03, and the command (run from the rep
 
 ```bash
 python -m pip install -e . matplotlib seaborn ipykernel nbclient nbformat nbconvert
-python -m jupyter nbconvert --to notebook --execute --inplace notebooks/03_audit_and_zone3_diagnostics.ipynb
+python -m nbconvert --to notebook --execute --inplace notebooks/03_audit_and_zone3_diagnostics.ipynb
 ```
 
-The committed outputs of notebook 03 were produced with matplotlib 3.9.2, NumPy 2.5.4, pandas 2.3.3 and SciPy 1.18.1. With a newer matplotlib (3.11.2 was also run) every table and number is identical, but
-figure layout differs slightly and one harmless `findfont ... semibold` message appears in the output of cell 5.
+Use `python -m nbconvert`, **not** `python -m jupyter nbconvert`: in the check the latter dispatched to the `jupyter-nbconvert` found on `PATH` (the system Python's) and ran the notebook outside the virtual environment.
+
+The committed outputs of notebook 03 were produced with matplotlib 3.9.2, NumPy 2.5.4, pandas 2.3.3 and SciPy 1.18.1. Re-running the command above with matplotlib 3.9.2 reproduces them exactly (identical tables and numbers, pixel-identical figures).
+With matplotlib 3.11.2 (also run) all tables and numbers are identical, but figures differ slightly in layout and size, and a harmless `findfont ... semibold` message appears in the outputs of cells 5 and 13.
 
 ## Dataset and provenance
 
