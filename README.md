@@ -15,8 +15,9 @@ evaluation, and a six-page Streamlit dashboard that **replays** the stored resul
 | 1 | Data understanding, data quality, hourly dataset, EDA, forecasting-problem definition | done |
 | 2 | Seasonal-naive baselines, LightGBM, Chronos-2 (zero-shot), rolling-origin backtest, prediction intervals, peak metrics | done |
 | 3A | Audit of the backtest, Zone 3 diagnostics, pre-registered peak-alert policies, six-page Streamlit replay app | done |
-| M1 (this change) | Clean installation, packaging, documentation, local git repository | done (see [Installation](#installation)) |
-| Not done | Notebook 03 repair, forecasts for new dates, saved models, config file, CI, Docker, second (smart-meter) dataset | open, see [Known issues](#known-issues-and-open-work) |
+| M1 | Clean installation, packaging, documentation, local git repository | done (see [Installation](#installation)) |
+| M2 | Notebook 03 repaired and re-executed from a clean kernel; MIT licence for the original code | done (see [Notebooks](#notebooks)) |
+| Not done | Forecasts for new dates, saved models, config file, CI, Docker, second (smart-meter) dataset | open, see [Known issues](#known-issues-and-open-work) |
 
 ## Scope, honesty and caveats
 
@@ -29,15 +30,17 @@ evaluation, and a six-page Streamlit dashboard that **replays** the stored resul
   validation data (`reports/phase2/selection.json`). It was then examined again in notebook 02 (error analysis, section 7) and throughout
   Phase 3A (audit, Zone 3 diagnostics, peak-alert evaluation). It is therefore a *used* holdout: it supports the reported numbers, but it
   must not be used to choose or tune anything new without being relabelled as seen data.
-* **Chronos-2 pretraining caveat.** Chronos-2 is used zero-shot; nothing is fitted on this dataset. The contents of its pretraining
-  corpus are not known to this project, and whether the UCI Tetouan series (or similar public data) was part of it has **not been
-  checked**. The zero-shot numbers may therefore be optimistic, and the "champion" label is provisional.
+* **Chronos-2 pretraining caveat.** Chronos-2 is used zero-shot; nothing is fitted on this dataset. Its model card (read 2026-11-03) names the pretraining
+  sources only at the level of "a subset of the Chronos Datasets, a subset of GIFT-Eval Pretrain, and synthetic data"; this project has **not checked**
+  whether the UCI Tetouan series, or data derived from it, is among them. The zero-shot numbers may therefore be optimistic, and the "champion" label is provisional.
 * **Replay is not production.** The weekly refits in the backtest use only data before each refit time, but the saved artefacts are forecasts,
   not deployable models, and weather *forecasts* were never available (the weather scenario uses observed weather).
 * **Holiday and Ramadan dates are 2017 only**, taken from press sources (listed in `src/moroccan_energy/calendar_features.py`). A date outside 2017 would
   silently receive no holiday flags (known issue).
-* **Licence: none chosen yet.** No `LICENSE` file exists, so all rights are reserved by default and others may not reuse the code. A licence
-  must be chosen by the repository owner before the project is published (open decision).
+* **Licence.** The original code and documentation are released under the [MIT licence](LICENSE) (Copyright (c) 2026 Iliass Ait Ali). This does **not** cover
+  third-party material: the UCI dataset (CC BY 4.0, attribution required, per the UCI page), the Chronos-2 weights (declared Apache-2.0 on their model page; none are
+  stored here) and the data files derived from the dataset (hourly CSV, forecast files, tables, figures), which stay under the dataset's terms.
+  Details and the review of the tracked artefacts: [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 ## Installation
 
@@ -97,6 +100,24 @@ python scripts/run_phase2.py --stage intervals
 
 Without `--include-test` no fitted model forecasts the test block (only the fit-free seasonal-naive rules do). A re-run of these stages has **not** been
 performed as part of this change; the stored forecasts are consistent with the code and protocol (see Phase 3A audit), but they were not regenerated.
+
+## Notebooks
+
+| Notebook | Reads | Needs | Status |
+|---|---|---|---|
+| `01_data_understanding_eda.ipynb` | raw UCI file | `notebooks` extra (includes statsmodels) | executed by the author in Phase 1; **not re-executed** in M1 or M2 |
+| `02_baselines_models_backtest.ipynb` | stored forecasts | `notebooks` extra | executed by the author in Phase 2; **not re-executed** in M1 or M2 |
+| `03_audit_and_zone3_diagnostics.ipynb` | stored forecasts, hourly data, `reports/phase3a/tables/` | NumPy, pandas, SciPy, matplotlib, seaborn and a Jupyter kernel; **no** PyTorch, Chronos-2 or LightGBM | **re-executed from a clean kernel in M2** (15 code cells, 0 errors); details in [`reports/m2_notebook03_check.md`](reports/m2_notebook03_check.md) |
+
+Smallest environment verified for notebook 03, and the command (run from the repository root; it **overwrites** the tracked `reports/figures/3a_*.png`, so use a scratch clone if you only want to check):
+
+```bash
+python -m pip install -e . matplotlib seaborn ipykernel nbclient nbformat nbconvert
+python -m jupyter nbconvert --to notebook --execute --inplace notebooks/03_audit_and_zone3_diagnostics.ipynb
+```
+
+The committed outputs of notebook 03 were produced with matplotlib 3.9.2, NumPy 2.5.4, pandas 2.3.3 and SciPy 1.18.1. With a newer matplotlib (3.11.2 was also run) every table and number is identical, but
+figure layout differs slightly and one harmless `findfont ... semibold` message appears in the output of cell 5.
 
 ## Dataset and provenance
 
@@ -160,7 +181,7 @@ the Phase 2 annual-percentile threshold is a seasonal flag (no hour above it in 
 
 All eight structural checks of the stored forecasts pass ([`audit_structural.csv`](reports/phase3a/tables/audit_structural.csv): unique keys, steps 1-48, issue at 00:00, `target = issue + (step-1) h`, `y_true` equals the hourly data in all 332,640 rows, no NaN).
 Feature rows are unchanged when all data after the issue time is removed (`audit_feature_truncation.csv`: 0 changed rows in 17,136 checked); Chronos-2 contexts end at issue time minus 1 h and its future covariates are calendar-only (`audit_chronos_inputs.csv`);
-conformal intervals are identical when later outcomes are masked (`audit_conformal_masking.csv`). Notebook 03 reports the same audit with Zone 3 diagnostics (see Known issues: two cells of the saved notebook fail).
+conformal intervals are identical when later outcomes are masked (`audit_conformal_masking.csv`). Notebook 03 reports the same audit together with the Zone 3 diagnostics.
 
 ## Dashboard (six pages, historical replay)
 
@@ -206,6 +227,7 @@ notebooks/         01 data understanding, 02 backtest results, 03 audit and Zone
 reports/           phase2/ (selection, tuned parameters, metric tables, run log), phase3a/ (frozen hashes, pre-registration, tables),
                    figures/, screenshots/, data_quality_report.md, forecasting_problem_definition.md, phase2_results.md
 pyproject.toml, requirements.txt, requirements-research.txt, requirements-tested-clean-env.txt
+LICENSE (MIT, original code only), THIRD_PARTY_NOTICES.md
 ```
 
 Data flow: raw CSV -> `data_loader` -> `preprocessing` (hourly, verified) -> `features` -> `backtest` (baselines, LightGBM, Chronos-2) -> `data/processed/forecasts/*.csv.gz` -> `intervals`, `metrics`, `audit`, `diagnostics`, `peak_decision`
@@ -225,10 +247,10 @@ Data flow: raw CSV -> `data_loader` -> `preprocessing` (hourly, verified) -> `fe
 
 Not fixed by this change (each is a separate, not yet authorised milestone):
 
-* **Notebook 03 has two failing cells** (cell 13 has a string literal broken across lines, cell 14 then fails with `NameError`); the saved outputs include these errors. `scripts/run_phase3a.py` mentions a notebook 04 that does not exist.
+* Notebook 03's title still reads "Phase 3A (1/2)" although no second notebook exists; notebook 01 contains three saved log lines with absolute local paths (including the author's Windows user-directory name). Neither was changed.
 * No forecasting function for new data, no saved models, no input validation at the forecast entry points; holidays exist for 2017 only; period definitions are duplicated in three files and there is no config file.
 * Explainability is limited to LightGBM gain importance (notebook 02); there is none for Chronos-2.
-* No CI, Docker or deployment recipe. No licence (see above). No second dataset; the public Moroccan smart-meter dataset has not been examined.
+* No CI, Docker or deployment recipe. No second dataset; the public Moroccan smart-meter dataset has not been examined.
 * Under NumPy 2.5 with pandas 2.3.3 the test run emits many `DeprecationWarning`s ("generic unit for NumPy timedelta") raised inside pandas; they do not fail any test.
 
 ## Verification of this installation

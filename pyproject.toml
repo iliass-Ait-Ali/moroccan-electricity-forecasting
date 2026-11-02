@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=68"]
+requires = ["setuptools>=77"]  # 77+ supports the SPDX `license` string below
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -8,7 +8,9 @@ version = "0.1.0"
 description = "Moroccan (Tetouan 2017) electricity load forecasting backtest: baselines, LightGBM, Chronos-2, prediction intervals, peak analytics and a historical-replay Streamlit dashboard"
 readme = "README.md"
 requires-python = ">=3.11"
-# No licence has been chosen yet (see README, "Licence"); deliberately no `license` field.
+license = "MIT"  # original code only; datasets, model weights and derived data keep their own terms (THIRD_PARTY_NOTICES.md)
+license-files = ["LICENSE"]
+authors = [{ name = "Iliass Ait Ali" }]
 
 # Core library: data loading/validation, features, metrics, intervals, peak logic, audits.
 dependencies = [

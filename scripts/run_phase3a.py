@@ -1,7 +1,7 @@
 """Phase 3A analysis pipeline: audit, Zone 3 diagnostics and peak decision intelligence.
 
 Reads ONLY stored Phase 2 outputs (forecasts, selection, hourly data); trains, tunes and selects nothing; writes
-new tables to ``reports/phase3a/tables/``. The notebooks (03, 04) and the Streamlit app read these tables.
+new tables to ``reports/phase3a/tables/``. Notebook 03 and the Streamlit app read these tables.
 
     python scripts/run_phase3a.py --stage audit diagnostics peaks
 """
