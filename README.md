@@ -17,6 +17,7 @@ evaluation, and a six-page Streamlit dashboard that **replays** the stored resul
 | 3A | Audit of the backtest, Zone 3 diagnostics, pre-registered peak-alert policies, six-page Streamlit replay app | done |
 | M1 | Clean installation, packaging, documentation, local git repository | done (see [Installation](#installation)) |
 | M2 | Notebook 03 repaired and re-executed from a clean kernel; MIT licence for the original code | done (see [Notebooks](#notebooks)) |
+| M3 | Reproduction spot check: stored forecasts recomputed and compared | done (see [Reproducibility](#reproducibility-and-quality-controls)) |
 | Not done | Forecasts for new dates, saved models, config file, CI, Docker, second (smart-meter) dataset | open, see [Known issues](#known-issues-and-open-work) |
 
 ## Scope, honesty and caveats
@@ -83,7 +84,8 @@ Result of the commands above in a fresh virtual environment (no system site-pack
 
 ```bash
 streamlit run app/streamlit_app.py                       # dashboard (replay of stored results)
-python -m pytest -q                                      # 130 tests
+python -m pytest -q                                      # 138 tests
+python scripts/check_reproduction.py --stage baselines lgbm   # recompute part of the stored forecasts and compare (read-only, about 20 s)
 python -m moroccan_energy.data_loader                    # download + verify the raw UCI file
 python scripts/run_phase3a.py --stage audit diagnostics peaks   # regenerates (overwrites) reports/phase3a/tables/*.csv from the stored forecasts; no training
 ```
@@ -98,8 +100,9 @@ python scripts/run_phase2.py --stage lgbm quantiles chronos --include-test   # t
 python scripts/run_phase2.py --stage intervals
 ```
 
-Without `--include-test` no fitted model forecasts the test block (only the fit-free seasonal-naive rules do). A re-run of these stages has **not** been
-performed as part of this change; the stored forecasts are consistent with the code and protocol (see Phase 3A audit), but they were not regenerated.
+Without `--include-test` no fitted model forecasts the test block (only the fit-free seasonal-naive rules do). A full re-run of these stages (including the Optuna tuning)
+has **not** been performed. Instead, `scripts/check_reproduction.py` recomputes a subset and compares it with the stored files without overwriting anything:
+see [`reports/reproduction_check.md`](reports/reproduction_check.md) for what was and was not covered. The Chronos-2 stage needs the heavy environment and the cached weights.
 
 ## Notebooks
 
@@ -218,16 +221,18 @@ src/moroccan_energy/
   metrics.py           WAPE/MAE/RMSE, peak errors, interval scores, day-block bootstrap
   intervals.py         rolling split-conformal prediction intervals
   audit.py             structural / chronological audits, dependence-aware bootstraps, Diebold-Mariano
+  reproduction.py      comparison of recomputed vs stored forecasts, frozen-artefact re-hashing (used by scripts/check_reproduction.py)
   diagnostics.py       level-vs-shape error split, issue context, weather bins, zone transfer
   peak_decision.py     causal rolling thresholds, event metrics, alert levels
   app_data.py, viz.py  data access and Plotly figures for the dashboard (no Streamlit import in app_data)
   peak_analysis.py, plotting.py   Phase 1 helpers (plotting.py imports matplotlib: install the `notebooks` extra to use it)
 app/               Streamlit entry point (streamlit_app.py), shared UI helpers (ui.py), six views in views/
-scripts/           run_phase2.py, run_phase3a.py, freeze_phase2_artifacts.py, capture_screenshots.py
-tests/             pytest suite (130 tests)
+scripts/           run_phase2.py, run_phase3a.py, check_reproduction.py, freeze_phase2_artifacts.py, capture_screenshots.py
+tests/             pytest suite (138 tests)
 notebooks/         01 data understanding, 02 backtest results, 03 audit and Zone 3 diagnostics
 reports/           phase2/ (selection, tuned parameters, metric tables, run log), phase3a/ (frozen hashes, pre-registration, tables),
-                   figures/, screenshots/, data_quality_report.md, forecasting_problem_definition.md, phase2_results.md
+                   figures/, screenshots/, reproduction/ (JSON results of the reproduction check), reproduction_check.md,
+                   installation_check.md, m2_notebook03_check.md, data_quality_report.md, forecasting_problem_definition.md, phase2_results.md
 pyproject.toml, requirements.txt, requirements-research.txt, requirements-tested-clean-env.txt
 LICENSE (MIT, original code only), THIRD_PARTY_NOTICES.md
 ```
@@ -238,11 +243,14 @@ Data flow: raw CSV -> `data_loader` -> `preprocessing` (hourly, verified) -> `fe
 ## Reproducibility and quality controls
 
 * Raw file pinned by SHA-256; loading fails on any mismatch. No absolute paths in the code.
-* **130 tests** (listed by `pytest --collect-only`) cover loading, validation, hourly aggregation, calendar features, feature leakage (truncation tests, same-hour lag rule), backtest purging,
+* **138 tests** (listed by `pytest --collect-only`) cover loading, validation, hourly aggregation, calendar features, feature leakage (truncation tests, same-hour lag rule), backtest purging,
   an end-to-end test that replaces all data after the issue time by garbage and verifies unchanged forecasts, metric formulas, conformal validity, audit utilities, peak-alert logic, and the dashboard
   (every page renders, historical labelling is present, unavailable scores show "n/a").
 * **Frozen artefacts.** `reports/phase3a/frozen_artifacts.json` holds the SHA-256 of 19 Phase 2 files (forecasts, selection, tuned parameters, metric tables); `tests/test_diagnostics_frozen.py` fails if any changes.
   `.gitattributes` stops git from rewriting their bytes (for example CRLF conversion on Windows).
+* **Reproduction spot check (M3).** All 90,720 stored baseline forecasts, the first weekly LightGBM refit of validation and test in every zone, and all Chronos-2 validation and test forecasts (point and quantiles) were recomputed and compared with the stored files:
+  no group differs; the largest relative difference is 2.2e-16 (one unit in the last place, CSV round-trip noise), and the Chronos-2 forecasts are bit-identical on the original machine. LightGBM also reproduces after upgrading to LightGBM 4.7.0 / NumPy 2.5.4.
+  Coverage limits (6 of 93 LightGBM refits, no warm-up block, no intervals, no re-tuning, one GPU) are stated in [`reports/reproduction_check.md`](reports/reproduction_check.md); raw results in `reports/reproduction/*.json`.
 * Nothing is imputed, simulated or silently dropped; anomalies are flagged, never altered.
 
 ## Known issues and open work
