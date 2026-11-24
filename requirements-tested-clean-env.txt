@@ -1,6 +1,7 @@
 # Exact package versions resolved by 'pip install -r requirements.txt' in a fresh virtual environment
 # (Python 3.13.0, Windows 11, include-system-site-packages = false) on 2026-10-29, on which the 130 tests pass.
-# A record of the verified environment, NOT a constraint file: it was not itself used to install anything.
+# A record of the verified environment. Since M9 the Docker image installs with it as a pip constraints file
+# (pip install -c requirements-tested-clean-env.txt ...); local installs do not use it.
 # Source: output of 'python -m pip list --format=freeze' minus the editable project.
 altair==6.3.0
 anyio==4.15.1

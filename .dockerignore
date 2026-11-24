@@ -1,0 +1,20 @@
+# Keep the build context small and free of local or private files.
+.git
+.venv
+.venv-*
+venv
+env
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.ipynb_checkpoints
+*.egg-info
+data/raw
+data/interim
+notebooks
+reports/figures
+reports/screenshots
+tests
+.env
+.env.*
+.streamlit/secrets.toml

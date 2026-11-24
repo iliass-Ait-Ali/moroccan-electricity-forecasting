@@ -64,10 +64,11 @@ def render(data) -> None:
 
     st.subheader("Limitations")
     st.markdown("* **One year, one holdout of 59 days:** intervals describe day-to-day variation, not year-to-year variation or other seasons.\n"
-                "* **No live forecasting.** Nothing in the app is a forecast of 2026 or of any date outside the stored 2017 backtest; models are not run in the app.\n"
+                "* **No live forecasting.** Nothing in the app is a forecast of 2026. Apart from the one forecast on the *Beyond the Data* page (31 Dec 2017 - 1 Jan 2018, "
+                "not evaluated), every forecast shown comes from the stored 2017 backtest; models are never run in the app.\n"
                 "* **Pretrained model:** Chronos-2's training data are unknown; its advantage over LightGBM should be re-checked on data certainly unseen by it.\n"
                 "* **Weather forecasts were unavailable:** weather scenarios use observations; conclusions about weather apply to this year and these zones.\n"
                 "* **Alert policies are descriptive:** rolling thresholds are causal but unvalidated as an operational alert system; scores with too few events are withheld.\n"
                 "* **Units and clock are assumptions** inherited from Phase 1.\n"
-                "* **Not done:** additional datasets, retraining, a weather-forecast integration, tuning of alert policies - all deliberately outside Phase 3A.")
+                "* **Not done:** additional datasets, retraining, a weather-forecast integration, tuning of alert policies. Explainability (page *Explainability*) covers LightGBM only.")
     st.caption("Source code, tests and the full audit trail are in the repository; this page summarises them.")
