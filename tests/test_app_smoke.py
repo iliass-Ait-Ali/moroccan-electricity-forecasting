@@ -19,7 +19,7 @@ from moroccan_energy.app_data import (  # noqa: E402
     ZONES, alert_frame, fmt_pct, forecast_slice, history_before, interval_slice, issue_days, load_app_data, metrics_for_forecast, period_of_issue, threshold_for,
     zone_descriptives)
 
-PAGES = ["Overview", "Forecast Explorer", "Peak Analytics", "Model Evaluation", "Zone Diagnostics", "Methodology & Limitations"]
+PAGES = ["Overview", "Forecast Explorer", "Peak Analytics", "Model Evaluation", "Zone Diagnostics", "Explainability", "Methodology & Limitations"]
 requires_outputs = pytest.mark.skipif(not (ROOT / "reports" / "phase3a" / "tables" / "audit_structural.csv").exists(), reason="Phase 3A tables not generated")
 
 
@@ -148,3 +148,13 @@ def test_figure_builders_return_plotly_figures(data):
     assert len(fig.data) >= 6 and fig.layout.height == 470
     empty = viz.forecast_fig(history_before(data, "zone_3", issue), fs, data.model_labels(), {m: "#000000" for m in models}, None, "", float("nan"), None, "zone_3")
     assert isinstance(empty, go.Figure)
+
+
+@requires_outputs
+def test_explainability_page_controls_and_scope_note(app):
+    app.sidebar.radio[0].set_value("Explainability").run()
+    for z in ZONES:
+        app.selectbox(key="xp_zone").set_value(z).run()
+        assert not app.exception, (z, [e.value for e in app.exception])
+    text = " ".join(m.value for m in app.markdown)
+    assert "no comparable explanation for Chronos-2" in text and "validation" in text

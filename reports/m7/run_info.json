@@ -1,0 +1,30 @@
+{
+  "model": "lgbm_S0 (frozen parameters, reports/phase2/best_lgbm_params.json)",
+  "block": "validation",
+  "n_repeats": 10,
+  "seed": 0,
+  "zones": [
+    {
+      "zone": "zone_1",
+      "fit_time": "2017-09-01 00:00:00",
+      "n_train_rows": 134232,
+      "n_eval_rows": 2880,
+      "n_issue_days": 60
+    },
+    {
+      "zone": "zone_2",
+      "fit_time": "2017-09-01 00:00:00",
+      "n_train_rows": 134232,
+      "n_eval_rows": 2880,
+      "n_issue_days": 60
+    },
+    {
+      "zone": "zone_3",
+      "fit_time": "2017-09-01 00:00:00",
+      "n_train_rows": 134232,
+      "n_eval_rows": 2880,
+      "n_issue_days": 60
+    }
+  ],
+  "note": "single fit per zone at the start of validation; the backtest refits weekly"
+}

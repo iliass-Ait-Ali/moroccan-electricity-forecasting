@@ -2,7 +2,7 @@
 
 A reproducible **historical backtest** of 48-hour-ahead electricity-demand forecasts for three distribution zones of
 Tetouan (northern Morocco) in 2017, with prediction intervals, peak-demand analytics, a statistical audit of the
-evaluation, and a six-page Streamlit dashboard that **replays** the stored results.
+evaluation, and a Streamlit dashboard that **replays** the stored results.
 
 > **What this is not.** It is not a production forecasting system and it does not forecast 2026. The dashboard replays
 > stored 2017 backtest outputs. Since M6 a validated `forecast()` function can run the frozen models on new hourly input
@@ -22,6 +22,7 @@ evaluation, and a six-page Streamlit dashboard that **replays** the stored resul
 | M4 | Holdout status clarified; same metric reported on warm-up, validation and test | done (see [Results](#results)) |
 | M5 | One config module for periods, horizon, zones and paths; calendar refuses dates it does not know | done (see [Reproducibility](#reproducibility-and-quality-controls)) |
 | M6 | `forecast()` entry point for new input, with validation, an explicit gap policy and parity with the backtest | done (see [Forecasting new input](#forecasting-new-input-m6)) |
+| M7 | Explainability of LightGBM (grouped permutation importance, TreeSHAP by family and step) and a dashboard page | done (see [Explainability](#explainability-m7)) |
 | Not done | Forecasts for new dates, saved models, config file, CI, Docker, second (smart-meter) dataset | open, see [Known issues](#known-issues-and-open-work) |
 
 ## Scope, honesty and caveats
@@ -228,7 +229,15 @@ All eight structural checks of the stored forecasts pass ([`audit_structural.csv
 Feature rows are unchanged when all data after the issue time is removed (`audit_feature_truncation.csv`: 0 changed rows in 17,136 checked); Chronos-2 contexts end at issue time minus 1 h and its future covariates are calendar-only (`audit_chronos_inputs.csv`);
 conformal intervals are identical when later outcomes are masked (`audit_conformal_masking.csv`). Notebook 03 reports the same audit together with the Zone 3 diagnostics.
 
-## Dashboard (six pages, historical replay)
+## Explainability (M7)
+
+Measured on the validation block with one LightGBM `S0` model per zone fitted on 1 Sep 2017 ([`reports/m7_explainability.md`](reports/m7_explainability.md)):
+shuffling the **same-hour lags** (load at the same clock hour 1-7 days earlier) adds 14-16 points of WAPE, and they carry 70-79 % of the TreeSHAP attribution.
+Hour/day-of-week (0.2-2.4 pp) and sunset time (0.7-0.8 pp) follow; holidays matter a little in Zones 1-2; Ramadan is 0 because validation has no Ramadan day.
+LightGBM is therefore mostly a learned, calendar-aware correction of the seasonal-naive forecast. Importance is not causality, correlated families share credit, and
+**there is no comparable explanation for Chronos-2** (only the C0/C1/C2 covariate ablation). `python scripts/run_explainability.py` regenerates `reports/m7/` in about 20 s.
+
+## Dashboard (seven pages, historical replay)
 
 `streamlit run app/streamlit_app.py` - every page carries a banner stating that it is a 2017 backtest replay with assumed units. Screenshots: [`reports/screenshots/`](reports/screenshots/).
 
@@ -239,6 +248,7 @@ conformal intervals are identical when later outcomes are masked (`audit_conform
 | Peak Analytics | Four tabs: rolling thresholds, peak magnitude and timing, high-load event detection, uncertainty-aware alert levels |
 | Model Evaluation | Accuracy per zone and period, error by forecast step, dependence-aware Chronos-2 vs LightGBM comparison, interval calibration |
 | Zone Diagnostics | Where the error is, the 19-21 Nov episode, error by demand regime and by weather at the target hour, why the peak hour is hard to hit |
+| Explainability (M7) | Grouped permutation importance and TreeSHAP shares by feature family and forecast step for LightGBM; explicit note that Chronos-2 is not explained |
 | Methodology & Limitations | Data, chronological backtest, frozen model selection, audit results, statistical comparison, limitations |
 
 The app reads only tracked files (`data/processed/`, `reports/phase2/selection.json`, `reports/phase3a/tables/`); it needs no GPU, weights or network, and cannot produce a forecast for any date outside the stored backtest.
@@ -265,11 +275,12 @@ src/moroccan_energy/
   reproduction.py      comparison of recomputed vs stored forecasts, frozen-artefact re-hashing (used by scripts/check_reproduction.py)
   reporting.py         read-only WAPE summaries over the warm-up, validation and test blocks (M4)
   forecast.py          forecast() for new input: validation, gap policy, frozen models, CLI (M6)
+  explain.py           feature families, grouped permutation importance, TreeSHAP and gain by family (M7)
   diagnostics.py       level-vs-shape error split, issue context, weather bins, zone transfer
   peak_decision.py     causal rolling thresholds, event metrics, alert levels
   app_data.py, viz.py  data access and Plotly figures for the dashboard (no Streamlit import in app_data)
   peak_analysis.py, plotting.py   Phase 1 helpers (plotting.py imports matplotlib: install the `notebooks` extra to use it)
-app/               Streamlit entry point (streamlit_app.py), shared UI helpers (ui.py), six views in views/
+app/               Streamlit entry point (streamlit_app.py), shared UI helpers (ui.py), one module per page in views/
 scripts/           run_phase2.py, run_phase3a.py, check_reproduction.py, freeze_phase2_artifacts.py, capture_screenshots.py
 tests/             pytest suite (138 tests)
 notebooks/         01 data understanding, 02 backtest results, 03 audit and Zone 3 diagnostics
@@ -305,7 +316,6 @@ Not fixed by this change (each is a separate, not yet authorised milestone):
 
 * Notebook 03's title still reads "Phase 3A (1/2)" although no second notebook exists; notebook 01 contains three saved log lines with absolute local paths (including the author's Windows user-directory name). Neither was changed.
 * No saved models (LightGBM is refitted on each `forecast()` call); no service or scheduling around `forecast()`.
-* Explainability is limited to LightGBM gain importance (notebook 02); there is none for Chronos-2.
 * No CI, Docker or deployment recipe. No second dataset; the public Moroccan smart-meter dataset has not been examined.
 * Under NumPy 2.5 with pandas 2.3.3 the test run emits many `DeprecationWarning`s ("generic unit for NumPy timedelta") raised inside pandas; they do not fail any test.
 

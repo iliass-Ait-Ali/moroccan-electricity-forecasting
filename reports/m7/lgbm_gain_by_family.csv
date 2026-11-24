@@ -1,0 +1,22 @@
+family,gain_share_pct,zone
+Same-hour lags (1-7 days back),88.046520,zone_1
+Sunset / daylight,6.621302,zone_1
+Hour of day / day of week,3.804407,zone_1
+Recent load level (last 24 h),0.700706,zone_1
+Public holidays,0.426480,zone_1
+Ramadan,0.366677,zone_1
+Forecast step,0.033908,zone_1
+Same-hour lags (1-7 days back),82.488662,zone_2
+Sunset / daylight,7.997872,zone_2
+Hour of day / day of week,6.529272,zone_2
+Recent load level (last 24 h),1.373812,zone_2
+Public holidays,1.104882,zone_2
+Ramadan,0.451307,zone_2
+Forecast step,0.054193,zone_2
+Same-hour lags (1-7 days back),89.384689,zone_3
+Sunset / daylight,7.433343,zone_3
+Recent load level (last 24 h),1.507052,zone_3
+Hour of day / day of week,1.156994,zone_3
+Ramadan,0.315278,zone_3
+Public holidays,0.182393,zone_3
+Forecast step,0.020253,zone_3

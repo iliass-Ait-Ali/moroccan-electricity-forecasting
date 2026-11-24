@@ -222,3 +222,39 @@ def thresholds_fig(th: pd.DataFrame, hourly: pd.DataFrame, zone: str, policies: 
         fig.add_trace(go.Scatter(x=pd.to_datetime(s["issue_time"]), y=s["threshold"], mode="lines", name=label, line={"color": palette.get(pol, "#2a78d6"), "dash": dash.get(pol, "solid"), "width": 2.4}))
     _add_blocks(fig)
     return _layout(fig, f"{ZONE_LABELS[zone]} - alert thresholds available at each issue time (strictly causal)", "assumed kW", 430)
+
+
+# --------------------------------------------------------------------------- #
+# Explainability (M7)
+# --------------------------------------------------------------------------- #
+STEP_COLORS = {"steps 1-6": "#9ec5f4", "steps 7-24": "#5598e7", "steps 25-48": "#1c5cab"}  # one hue, light -> dark = near -> far
+
+
+def permutation_importance_fig(perm: pd.DataFrame) -> go.Figure:
+    """Grouped horizontal bars: WAPE increase (pp) when a feature family is permuted, one bar per zone, +-1 sd whiskers."""
+    order = perm.groupby("family")["wape_increase_pp"].mean().sort_values().index.tolist()
+    fig = go.Figure()
+    for z in reversed(ZONES):  # horizontal groups draw the first trace at the bottom; reverse so Zone 1 is on top
+        g = perm[perm["zone"] == z].set_index("family").reindex(order)
+        fig.add_trace(go.Bar(y=order, x=g["wape_increase_pp"], orientation="h", name=ZONE_LABELS[z], marker_color=ZONE_COLOR[z],
+                             error_x={"type": "data", "array": g["wape_increase_sd_pp"], "thickness": 1, "width": 3, "color": INK_2},
+                             hovertemplate="%{y}<br>" + ZONE_LABELS[z] + ": +%{x:.3f} pp<extra></extra>"))
+    fig.update_layout(barmode="group", bargap=0.25, bargroupgap=0.08, hovermode="closest", legend_traceorder="reversed")
+    fig = _layout(fig, "WAPE increase when a feature family is shuffled (validation block, percentage points)", "", 460)
+    fig.update_xaxes(title_text="increase in WAPE (pp); 0 = the model does not rely on it")
+    return fig
+
+
+def shap_share_fig(shap: pd.DataFrame, zone: str) -> go.Figure:
+    """Share of mean |TreeSHAP| per family for one zone, split by forecast-step bucket."""
+    d = shap[(shap["zone"] == zone) & (shap["steps"] != "all steps")]
+    order = d.groupby("family")["share_pct"].mean().sort_values().index.tolist()
+    fig = go.Figure()
+    for step, col in reversed(list(STEP_COLORS.items())):
+        g = d[d["steps"] == step].set_index("family").reindex(order)
+        fig.add_trace(go.Bar(y=order, x=g["share_pct"], orientation="h", name=step, marker_color=col,
+                             hovertemplate="%{y}<br>" + step + ": %{x:.1f} %<extra></extra>"))
+    fig.update_layout(barmode="group", bargap=0.25, bargroupgap=0.08, hovermode="closest", legend_traceorder="reversed")
+    fig = _layout(fig, f"{ZONE_LABELS[zone]}: share of the mean |TreeSHAP| contribution by family and forecast step", "", 460)
+    fig.update_xaxes(title_text="share of total attribution (%)")
+    return fig

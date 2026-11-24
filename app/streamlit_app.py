@@ -18,7 +18,7 @@ if str(HERE) not in sys.path:
     sys.path.insert(0, str(HERE))
 
 import ui  # noqa: E402
-from views import forecast_explorer, methodology, model_evaluation, overview, peak_analytics, zone_diagnostics  # noqa: E402
+from views import explainability, forecast_explorer, methodology, model_evaluation, overview, peak_analytics, zone_diagnostics  # noqa: E402
 
 PAGES = {
     "Overview": overview,
@@ -26,6 +26,7 @@ PAGES = {
     "Peak Analytics": peak_analytics,
     "Model Evaluation": model_evaluation,
     "Zone Diagnostics": zone_diagnostics,
+    "Explainability": explainability,
     "Methodology & Limitations": methodology,
 }
 

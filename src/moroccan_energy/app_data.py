@@ -65,6 +65,11 @@ def load_app_data(root: Path | str) -> AppData:
     if tdir.exists():
         for f in sorted(tdir.glob("*.csv")):
             tables[f.stem] = pd.read_csv(f)
+    for sub in ("m4", "m7"):  # later milestones: tables are prefixed with the milestone name, e.g. "m7_lgbm_shap_by_family"
+        d = root / "reports" / sub
+        if d.exists():
+            for f in sorted(d.glob("*.csv")):
+                tables[f"{sub}_{f.stem}"] = pd.read_csv(f)
     return AppData(root=root, hourly=hourly, forecasts=load_forecasts(root), intervals=load_intervals(root), selection=selection, tables=tables)
 
 

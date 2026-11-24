@@ -16,7 +16,7 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
-PAGES = ["Overview", "Forecast Explorer", "Peak Analytics", "Model Evaluation", "Zone Diagnostics", "Methodology & Limitations"]
+PAGES = ["Overview", "Forecast Explorer", "Peak Analytics", "Model Evaluation", "Zone Diagnostics", "Explainability", "Methodology & Limitations"]
 
 
 def make_driver(browser: str, width: int, height: int):
@@ -64,6 +64,7 @@ def main() -> None:
     ap.add_argument("--browser", default="chrome", choices=["chrome", "edge"])
     ap.add_argument("--width", type=int, default=1500)
     ap.add_argument("--height", type=int, default=1100)
+    ap.add_argument("--pages", nargs="+", default=None, help="capture only these pages (default: all)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
@@ -72,6 +73,8 @@ def main() -> None:
         drv.get(a.url)
         wait_ready(drv)
         for i, page in enumerate(PAGES, 1):
+            if a.pages and page not in a.pages:
+                continue
             drv.set_window_size(a.width, a.height)
             drv.find_element(By.XPATH, f"//*[@data-testid='stSidebar']//label[.//p[normalize-space()='{page}']]").click()
             wait_ready(drv)
