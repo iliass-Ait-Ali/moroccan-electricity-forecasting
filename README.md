@@ -18,6 +18,7 @@ evaluation, and a six-page Streamlit dashboard that **replays** the stored resul
 | M1 | Clean installation, packaging, documentation, local git repository | done (see [Installation](#installation)) |
 | M2 | Notebook 03 repaired and re-executed from a clean kernel; MIT licence for the original code | done (see [Notebooks](#notebooks)) |
 | M3 | Reproduction spot check: stored forecasts recomputed and compared | done (see [Reproducibility](#reproducibility-and-quality-controls)) |
+| M4 | Holdout status clarified; same metric reported on warm-up, validation and test | done (see [Results](#results)) |
 | Not done | Forecasts for new dates, saved models, config file, CI, Docker, second (smart-meter) dataset | open, see [Known issues](#known-issues-and-open-work) |
 
 ## Scope, honesty and caveats
@@ -152,7 +153,18 @@ Metric: WAPE = sum|error| / sum|actual|. Every figure below was recomputed from 
 | Chronos-2 zero-shot, `C1` (+ known-future calendar covariates), 8,192 h context | 2.11 | 2.55 | 5.63 | 3.43 |
 
 Source: [`reports/phase2/test_metrics_by_zone.csv`](reports/phase2/test_metrics_by_zone.csv) (with 95 % day-block bootstrap intervals), [`reports/phase2/test_mean_wape.csv`](reports/phase2/test_mean_wape.csv),
-[`reports/phase2/test_paired_comparisons.csv`](reports/phase2/test_paired_comparisons.csv). On validation the ordering is the same: Chronos-2 3.88 %, LightGBM 4.16 %, seasonal naive 5.37 % ([`reports/phase2/selection.json`](reports/phase2/selection.json)).
+[`reports/phase2/test_paired_comparisons.csv`](reports/phase2/test_paired_comparisons.csv).
+
+**Secondary view (M4): the same statistic on every block.** Not a new holdout; validation was used for tuning and selection, and the warm-up forecasts of the tuned models
+use settings chosen on validation (see [`reports/m4_holdout_reporting.md`](reports/m4_holdout_reporting.md)).
+
+| Model (mean-of-zones WAPE %) | Warm-up (91 days) | Validation (60 days) | **Test (59 days)** |
+|---|---|---|---|
+| Chronos-2 `C1` | 3.30 | 3.88 | **3.43** |
+| LightGBM `S0` | 4.17 | 4.16 | **4.20** |
+| Seasonal naive (mean of 7 days) | 5.42 | 5.37 | **5.08** |
+
+The ordering is the same in all three blocks ([`reports/m4/`](reports/m4/); `tests/test_reporting.py` checks that the test and validation columns equal the frozen files).
 
 * LightGBM is **not** better than the baseline in Zone 3 (paired interval -0.74 to +1.06 pp); Zone 3's irregular mid-November level is the main cause (largest daily errors on 19-21 Nov).
 * **Dependence-aware re-check (Phase 3A).** Consecutive 48-hour forecasts overlap, so the Phase 2 day-bootstrap is optimistic. Under block bootstraps and Diebold-Mariano tests

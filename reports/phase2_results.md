@@ -10,6 +10,8 @@
 * Models: three seasonal-naive rules; direct multi-horizon **LightGBM** (Optuna-tuned on validation; relative target; scenarios S0 calendar+history, S1 + weather observed up to issue time, S2 oracle weather — not deployable); **Chronos-2 zero-shot** (`amazon/chronos-2`; C0 target only, C1 + known-future calendar covariates, C2 + past temperature/humidity; context length chosen on validation).
 * Selected on validation: `snaive_mean7`, `lgbm_S0`, `chronos2_C1` with an 8,192-hour context.
 
+> **Note added in M4 (2026-11-24).** The test block was forecast once after the freeze and has since been *inspected* (notebook 02 section 7, Phase 3A, M3). The numbers below are unchanged and still valid, but Nov–Dec is now a used holdout. The same metric over the warm-up and validation blocks (the ordering Chronos-2 < LightGBM < seasonal naive holds in all three) is in [`m4_holdout_reporting.md`](m4_holdout_reporting.md).
+
 ## Test block (59 days × 48 h): WAPE %, 95 % day-block bootstrap interval
 
 | Zone | Best baseline (`snaive_mean7`) | LightGBM `S0` | Chronos-2 `C1` |

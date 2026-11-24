@@ -1,0 +1,5 @@
+{
+  "warmup": "development history (no selection on it); LightGBM hyper-parameters and the Chronos-2 context length were chosen on validation BEFORE these forecasts were produced, so tuned models are slightly optimistic here",
+  "val": "tuning and model selection; optimistic for the selected variants by construction",
+  "test": "frozen one-shot forecasts after selection (the headline); later inspected in notebook 02 and Phase 3A, so it is a used holdout that must not drive new choices"
+}

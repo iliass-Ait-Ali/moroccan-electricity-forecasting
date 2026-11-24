@@ -1,0 +1,4 @@
+model,warmup,val,test
+chronos2_C1_ctx8192,1,1,1
+lgbm_S0,2,2,2
+snaive_mean7,3,3,3
