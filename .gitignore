@@ -28,6 +28,8 @@ env/
 # and notebook 01. Processed hourly data and stored forecasts are small and tracked on purpose.
 data/raw/*
 data/interim/*
+data/external/**/*.csv
+data/external/**/*.part
 !data/raw/.gitkeep
 !data/interim/.gitkeep
 !data/raw/SOURCE.md

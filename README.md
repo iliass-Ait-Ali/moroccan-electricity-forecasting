@@ -25,7 +25,8 @@ evaluation, and a Streamlit dashboard that **replays** the stored results.
 | M7 | Explainability of LightGBM (grouped permutation importance, TreeSHAP by family and step) and a dashboard page | done (see [Explainability](#explainability-m7)) |
 | M8 | One forecast past the end of the data (issued 31 Dec 2017 00:00), clearly labelled **not evaluated**, on its own dashboard page | done (see [Dashboard](#dashboard-eight-pages)) |
 | M9 | Dashboard Docker image, GitHub Actions CI (tests, notebooks, image), architecture document | done (see [Docker and CI](#docker-and-ci-m9)) |
-| Not done | Saved models / a forecasting service, weather-forecast input, CI actually run on GitHub (no remote yet) | open, see [Known issues](#known-issues-and-open-work) |
+| M10 | Audit (no modelling) of the public Moroccan smart-meter dataset: checksums, format, clock, gaps, outages, comparability | done (see [Second dataset](#second-dataset-moroccan-smart-meters-m10-audit-only)) |
+| Not done | Saved models / a forecasting service, weather-forecast input, CI actually run on GitHub (no remote yet), any modelling of the smart-meter data | open, see [Known issues](#known-issues-and-open-work) |
 
 ## Scope, honesty and caveats
 
@@ -108,7 +109,7 @@ Architecture, time-discipline rules and where each is tested: [`docs/architectur
 
 ```bash
 streamlit run app/streamlit_app.py                       # dashboard (replay of stored results)
-python -m pytest -q                                      # 138 tests
+python -m pytest -q                                      # 198 tests (1 needs the research extra, 4 need downloaded raw data; they skip otherwise)
 python scripts/check_reproduction.py --stage baselines lgbm   # recompute part of the stored forecasts and compare (read-only, about 20 s)
 python -m moroccan_energy.data_loader                    # download + verify the raw UCI file
 python scripts/run_phase3a.py --stage audit diagnostics peaks   # regenerates (overwrites) reports/phase3a/tables/*.csv from the stored forecasts; no training
@@ -303,12 +304,17 @@ src/moroccan_energy/
   app_data.py, viz.py  data access and Plotly figures for the dashboard (no Streamlit import in app_data)
   peak_analysis.py, plotting.py   Phase 1 helpers (plotting.py imports matplotlib: install the `notebooks` extra to use it)
 app/               Streamlit entry point (streamlit_app.py), shared UI helpers (ui.py), one module per page in views/
-scripts/           run_phase2.py, run_phase3a.py, check_reproduction.py, freeze_phase2_artifacts.py, capture_screenshots.py
-tests/             pytest suite (138 tests)
+scripts/           run_phase2.py, run_phase3a.py, check_reproduction.py, freeze_phase2_artifacts.py, capture_screenshots.py,
+                   report_all_blocks.py (M4), run_explainability.py (M7), make_beyond_data_forecast.py (M8), check_notebooks.py (M9), audit_smart_meter.py (M10)
+tests/             pytest suite (198 tests)
+docs/              architecture.md (data-flow diagram, time-discipline rules, environments)
+.github/workflows/ ci.yml (tests, notebooks, Docker image); Dockerfile, .dockerignore at the root
+data/external/     smart_meter_morocco/SOURCE.md (raw CSVs git-ignored; M10)
 notebooks/         01 data understanding, 02 backtest results, 03 audit and Zone 3 diagnostics
 reports/           phase2/ (selection, tuned parameters, metric tables, run log), phase3a/ (frozen hashes, pre-registration, tables),
                    figures/, screenshots/, reproduction/ (JSON results of the reproduction check), reproduction_check.md,
-                   installation_check.md, m2_notebook03_check.md, data_quality_report.md, forecasting_problem_definition.md, phase2_results.md
+                   installation_check.md, m2_notebook03_check.md, data_quality_report.md, forecasting_problem_definition.md, phase2_results.md,
+                   m4/ + m4_holdout_reporting.md, m7/ + m7_explainability.md, m8/ + m8_beyond_data_forecast.md, m10/ + m10_smart_meter_audit.md, final_check.md
 pyproject.toml, requirements.txt, requirements-research.txt, requirements-tested-clean-env.txt
 LICENSE (MIT, original code only), THIRD_PARTY_NOTICES.md
 ```
@@ -319,9 +325,10 @@ Data flow: raw CSV -> `data_loader` -> `preprocessing` (hourly, verified) -> `fe
 ## Reproducibility and quality controls
 
 * Raw file pinned by SHA-256; loading fails on any mismatch. No absolute paths in the code.
-* **138 tests** (listed by `pytest --collect-only`) cover loading, validation, hourly aggregation, calendar features, feature leakage (truncation tests, same-hour lag rule), backtest purging,
+* **198 tests** (listed by `pytest --collect-only`) cover loading, validation, hourly aggregation, calendar features and the coverage guard, feature leakage (truncation tests, same-hour lag rule), backtest purging,
   an end-to-end test that replaces all data after the issue time by garbage and verifies unchanged forecasts, metric formulas, conformal validity, audit utilities, peak-alert logic, and the dashboard
-  (every page renders, historical labelling is present, unavailable scores show "n/a").
+  (every page renders, historical labelling is present, unavailable scores show "n/a", the not-evaluated forecast stays on its own page), plus the M4-M10 additions: all-blocks report against the frozen headline,
+  `forecast()` validation and parity, explainability methods, and the smart-meter audit helpers.
 * **Frozen artefacts.** `reports/phase3a/frozen_artifacts.json` holds the SHA-256 of 19 Phase 2 files (forecasts, selection, tuned parameters, metric tables); `tests/test_diagnostics_frozen.py` fails if any changes.
   `.gitattributes` stops git from rewriting their bytes (for example CRLF conversion on Windows).
 * **Reproduction spot check (M3).** All 90,720 stored baseline forecasts, the first weekly LightGBM refit of validation and test in every zone, and all Chronos-2 validation and test forecasts (point and quantiles) were recomputed and compared with the stored files:
@@ -332,13 +339,25 @@ Data flow: raw CSV -> `data_loader` -> `preprocessing` (hourly, verified) -> `fe
   `scripts/run_phase3a.py` regenerated every Phase 3A table byte-identically.
 * Nothing is imputed, simulated or silently dropped; anomalies are flagged, never altered.
 
+## Second dataset: Moroccan smart meters (M10, audit only)
+
+The public *High-Resolution Load Dataset from Smart Meters Across Various Cities in Morocco* (Bensalah, Zenodo 16423697, CC BY 4.0) was downloaded (MD5 checksums match Zenodo) and audited; **nothing was modelled**.
+Full report: [`reports/m10_smart_meter_audit.md`](reports/m10_smart_meter_audit.md). Main findings:
+
+* **Clock.** The three 10-minute files (Laayoune, Boujdour, Foum Eloued; Sep 2022 - May 2024) fall back one hour on the EU dates (30 Oct 2022, 29 Oct 2023) and spring forward at the end of Ramadan,
+  with no change at the start of Ramadan. That is neither UTC nor Morocco's civil time (checked against tzdata), but matches Morocco's pre-2018 summer-time rule. Across the October 2022 change the daily load
+  profile moves exactly 60 min earlier on the file clock in all three cities (control dates: 0-20 min), so behaviour stayed on civil time while the file clock changed.
+* **Marrakech** (30 min, kW): every midnight row carries the previous day's date (365 rows), plus off-grid, repeated and out-of-order stamps; CR-only line endings.
+* **Outages written as 0:** blocks of 13.7 h, 16.2 h and 42.8 h in which every zone of two or three cities is exactly 0 at the same time; long flatlines and large spikes.
+* **Not comparable with Tetouan:** amperes (no voltage or power factor given) in three cities, different years and climates, no weather. A follow-up study would need the clock and outage conventions confirmed by the authors and its own protocol.
+
 ## Known issues and open work
 
-Not fixed by this change (each is a separate, not yet authorised milestone):
-
-* Notebook 03's title still reads "Phase 3A (1/2)" although no second notebook exists; notebook 01 contains three saved log lines with absolute local paths (including the author's Windows user-directory name). Neither was changed.
-* No saved models (LightGBM is refitted on each `forecast()` call); no service or scheduling around `forecast()`.
-* CI is defined but has not run on GitHub (no remote). No saved model and no service around `forecast()`; no weather-forecast input.
+* **Before publishing:** notebook 01 contains three saved log lines with absolute local paths that include the author's Windows user-directory name; notebook 03's title still reads "Phase 3A (1/2)" although no second notebook exists. Neither was changed (notebook outputs are kept byte-for-byte).
+* **CI has not run on GitHub** (no remote yet). Its three jobs were reproduced locally (see [`reports/final_check.md`](reports/final_check.md)), but not on Linux runners or Python 3.11.
+* **Not a service:** no saved model (LightGBM is refitted on each `forecast()` call, about 6 s), no scheduler, no monitoring, no weather-forecast input.
+* **Evidence limits:** one year of Tetouan data, one 59-day used holdout, units and clock assumed; Chronos-2's pretraining data were not checked for this series; explainability covers LightGBM only.
+* **Smart-meter data:** audited only; clock and outage conventions need the authors' confirmation before any modelling.
 * Under NumPy 2.5 with pandas 2.3.3 the test run emits many `DeprecationWarning`s ("generic unit for NumPy timedelta") raised inside pandas; they do not fail any test.
 
 ## Verification of this installation

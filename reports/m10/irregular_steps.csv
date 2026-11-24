@@ -1,0 +1,758 @@
+city,version,row,from,to,delta_min,kind
+Laayoune,as published,6539,2022-10-30 02:50:00,2022-10-30 02:00:00,-50.0,clock back 1 h
+Laayoune,as published,31739,2023-04-23 01:50:00,2023-04-23 03:00:00,70.0,clock forward 1 h
+Laayoune,as published,58955,2023-10-29 02:50:00,2023-10-29 02:00:00,-50.0,clock back 1 h
+Laayoune,as published,83147,2024-04-14 01:50:00,2024-04-14 03:00:00,70.0,clock forward 1 h
+Boujdour,as published,6539,2022-10-30 02:50:00,2022-10-30 02:00:00,-50.0,clock back 1 h
+Boujdour,as published,31739,2023-04-23 01:50:00,2023-04-23 03:00:00,70.0,clock forward 1 h
+Boujdour,as published,58955,2023-10-29 02:50:00,2023-10-29 02:00:00,-50.0,clock back 1 h
+Boujdour,as published,83147,2024-04-14 01:50:00,2024-04-14 03:00:00,70.0,clock forward 1 h
+Foum Eloued,as published,6539,2022-10-30 02:50:00,2022-10-30 02:00:00,-50.0,clock back 1 h
+Foum Eloued,as published,31739,2023-04-23 01:50:00,2023-04-23 03:00:00,70.0,clock forward 1 h
+Foum Eloued,as published,58955,2023-10-29 02:50:00,2023-10-29 02:00:00,-50.0,clock back 1 h
+Foum Eloued,as published,83147,2024-04-14 01:50:00,2024-04-14 03:00:00,70.0,clock forward 1 h
+Marrakech,as published,28,2023-01-09 23:30:00,2023-01-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,29,2023-01-09 00:00:00,2023-01-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,76,2023-01-10 23:30:00,2023-01-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,77,2023-01-10 00:00:00,2023-01-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,124,2023-01-11 23:30:00,2023-01-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,125,2023-01-11 00:00:00,2023-01-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,172,2023-01-12 23:30:00,2023-01-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,173,2023-01-12 00:00:00,2023-01-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,220,2023-01-13 23:30:00,2023-01-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,221,2023-01-13 00:00:00,2023-01-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,268,2023-01-14 23:30:00,2023-01-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,269,2023-01-14 00:00:00,2023-01-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,316,2023-01-15 23:30:00,2023-01-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,317,2023-01-15 00:00:00,2023-01-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,364,2023-01-16 23:30:00,2023-01-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,365,2023-01-16 00:00:00,2023-01-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,412,2023-01-17 23:30:00,2023-01-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,413,2023-01-17 00:00:00,2023-01-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,460,2023-01-18 23:30:00,2023-01-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,461,2023-01-18 00:00:00,2023-01-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,508,2023-01-19 23:30:00,2023-01-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,509,2023-01-19 00:00:00,2023-01-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,556,2023-01-20 23:30:00,2023-01-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,557,2023-01-20 00:00:00,2023-01-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,604,2023-01-21 23:30:00,2023-01-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,605,2023-01-21 00:00:00,2023-01-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,652,2023-01-22 23:30:00,2023-01-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,653,2023-01-22 00:00:00,2023-01-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,700,2023-01-23 23:30:00,2023-01-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,701,2023-01-23 00:00:00,2023-01-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,748,2023-01-24 23:30:00,2023-01-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,749,2023-01-24 00:00:00,2023-01-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,796,2023-01-25 23:30:00,2023-01-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,797,2023-01-25 00:00:00,2023-01-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,844,2023-01-26 23:30:00,2023-01-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,845,2023-01-26 00:00:00,2023-01-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,892,2023-01-27 23:30:00,2023-01-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,893,2023-01-27 00:00:00,2023-01-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,940,2023-01-28 23:30:00,2023-01-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,941,2023-01-28 00:00:00,2023-01-29 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,988,2023-01-29 23:30:00,2023-01-29 00:00:00,-1410.0,backward jump
+Marrakech,as published,989,2023-01-29 00:00:00,2023-01-30 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1036,2023-01-30 23:30:00,2023-01-30 00:00:00,-1410.0,backward jump
+Marrakech,as published,1037,2023-01-30 00:00:00,2023-01-31 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1084,2023-01-31 23:30:00,2023-01-31 00:00:00,-1410.0,backward jump
+Marrakech,as published,1085,2023-01-31 00:00:00,2023-02-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1132,2023-02-01 23:30:00,2023-02-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,1133,2023-02-01 00:00:00,2023-02-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1180,2023-02-02 23:30:00,2023-02-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,1181,2023-02-02 00:00:00,2023-02-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1228,2023-02-03 23:30:00,2023-02-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,1229,2023-02-03 00:00:00,2023-02-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1276,2023-02-04 23:30:00,2023-02-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,1277,2023-02-04 00:00:00,2023-02-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1324,2023-02-05 23:30:00,2023-02-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,1325,2023-02-05 00:00:00,2023-02-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1372,2023-02-06 23:30:00,2023-02-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,1373,2023-02-06 00:00:00,2023-02-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1420,2023-02-07 23:30:00,2023-02-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,1421,2023-02-07 00:00:00,2023-02-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1468,2023-02-08 23:30:00,2023-02-08 00:00:00,-1410.0,backward jump
+Marrakech,as published,1469,2023-02-08 00:00:00,2023-02-09 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1516,2023-02-09 23:30:00,2023-02-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,1517,2023-02-09 00:00:00,2023-02-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1564,2023-02-10 23:30:00,2023-02-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,1565,2023-02-10 00:00:00,2023-02-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1612,2023-02-11 23:30:00,2023-02-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,1613,2023-02-11 00:00:00,2023-02-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1660,2023-02-12 23:30:00,2023-02-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,1661,2023-02-12 00:00:00,2023-02-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1708,2023-02-13 23:30:00,2023-02-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,1709,2023-02-13 00:00:00,2023-02-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1756,2023-02-14 23:30:00,2023-02-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,1757,2023-02-14 00:00:00,2023-02-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1804,2023-02-15 23:30:00,2023-02-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,1805,2023-02-15 00:00:00,2023-02-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1852,2023-02-16 23:30:00,2023-02-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,1853,2023-02-16 00:00:00,2023-02-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1900,2023-02-17 23:30:00,2023-02-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,1901,2023-02-17 00:00:00,2023-02-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1948,2023-02-18 23:30:00,2023-02-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,1949,2023-02-18 00:00:00,2023-02-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,1996,2023-02-19 23:30:00,2023-02-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,1997,2023-02-19 00:00:00,2023-02-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2044,2023-02-20 23:30:00,2023-02-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,2045,2023-02-20 00:00:00,2023-02-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2092,2023-02-21 23:30:00,2023-02-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,2093,2023-02-21 00:00:00,2023-02-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2140,2023-02-22 23:30:00,2023-02-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,2141,2023-02-22 00:00:00,2023-02-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2188,2023-02-23 23:30:00,2023-02-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,2189,2023-02-23 00:00:00,2023-02-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2236,2023-02-24 23:30:00,2023-02-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,2237,2023-02-24 00:00:00,2023-02-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2284,2023-02-25 23:30:00,2023-02-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,2285,2023-02-25 00:00:00,2023-02-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2332,2023-02-26 23:30:00,2023-02-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,2333,2023-02-26 00:00:00,2023-02-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2380,2023-02-27 23:30:00,2023-02-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,2381,2023-02-27 00:00:00,2023-02-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2428,2023-02-28 23:30:00,2023-02-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,2429,2023-02-28 00:00:00,2023-03-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2476,2023-03-01 23:30:00,2023-03-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,2477,2023-03-01 00:00:00,2023-03-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2524,2023-03-02 23:30:00,2023-03-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,2525,2023-03-02 00:00:00,2023-03-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2572,2023-03-03 23:30:00,2023-03-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,2573,2023-03-03 00:00:00,2023-03-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2620,2023-03-04 23:30:00,2023-03-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,2621,2023-03-04 00:00:00,2023-03-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2668,2023-03-05 23:30:00,2023-03-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,2669,2023-03-05 00:00:00,2023-03-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2716,2023-03-06 23:30:00,2023-03-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,2717,2023-03-06 00:00:00,2023-03-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2764,2023-03-07 23:30:00,2023-03-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,2765,2023-03-07 00:00:00,2023-03-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2812,2023-03-08 23:30:00,2023-03-08 00:00:00,-1410.0,backward jump
+Marrakech,as published,2813,2023-03-08 00:00:00,2023-03-09 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2860,2023-03-09 23:30:00,2023-03-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,2861,2023-03-09 00:00:00,2023-03-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2908,2023-03-10 23:30:00,2023-03-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,2909,2023-03-10 00:00:00,2023-03-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,2956,2023-03-11 23:30:00,2023-03-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,2957,2023-03-11 00:00:00,2023-03-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3004,2023-03-12 23:30:00,2023-03-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,3005,2023-03-12 00:00:00,2023-03-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3052,2023-03-13 23:30:00,2023-03-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,3053,2023-03-13 00:00:00,2023-03-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3100,2023-03-14 23:30:00,2023-03-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,3101,2023-03-14 00:00:00,2023-03-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3148,2023-03-15 23:30:00,2023-03-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,3149,2023-03-15 00:00:00,2023-03-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3196,2023-03-16 23:30:00,2023-03-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,3197,2023-03-16 00:00:00,2023-03-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3244,2023-03-17 23:30:00,2023-03-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,3245,2023-03-17 00:00:00,2023-03-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3292,2023-03-18 23:30:00,2023-03-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,3293,2023-03-18 00:00:00,2023-03-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3340,2023-03-19 23:30:00,2023-03-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,3341,2023-03-19 00:00:00,2023-03-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3388,2023-03-20 23:30:00,2023-03-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,3389,2023-03-20 00:00:00,2023-03-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3436,2023-03-21 23:30:00,2023-03-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,3437,2023-03-21 00:00:00,2023-03-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3484,2023-03-22 23:30:00,2023-03-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,3485,2023-03-22 00:00:00,2023-03-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3532,2023-03-23 23:30:00,2023-03-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,3533,2023-03-23 00:00:00,2023-03-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3580,2023-03-24 23:30:00,2023-03-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,3581,2023-03-24 00:00:00,2023-03-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3628,2023-03-25 23:30:00,2023-03-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,3629,2023-03-25 00:00:00,2023-03-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3676,2023-03-26 23:30:00,2023-03-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,3677,2023-03-26 00:00:00,2023-03-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3724,2023-03-27 23:30:00,2023-03-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,3725,2023-03-27 00:00:00,2023-03-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3772,2023-03-28 23:30:00,2023-03-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,3773,2023-03-28 00:00:00,2023-03-29 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3820,2023-03-29 23:30:00,2023-03-29 00:00:00,-1410.0,backward jump
+Marrakech,as published,3821,2023-03-29 00:00:00,2023-03-30 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3868,2023-03-30 23:30:00,2023-03-30 00:00:00,-1410.0,backward jump
+Marrakech,as published,3869,2023-03-30 00:00:00,2023-03-31 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3916,2023-03-31 23:30:00,2023-03-31 00:00:00,-1410.0,backward jump
+Marrakech,as published,3917,2023-03-31 00:00:00,2023-04-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,3964,2023-04-01 23:30:00,2023-04-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,3965,2023-04-01 00:00:00,2023-04-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4012,2023-04-02 23:30:00,2023-04-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,4013,2023-04-02 00:00:00,2023-04-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4060,2023-04-03 23:30:00,2023-04-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,4061,2023-04-03 00:00:00,2023-04-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4108,2023-04-04 23:30:00,2023-04-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,4109,2023-04-04 00:00:00,2023-04-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4156,2023-04-05 23:30:00,2023-04-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,4157,2023-04-05 00:00:00,2023-04-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4204,2023-04-06 23:30:00,2023-04-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,4205,2023-04-06 00:00:00,2023-04-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4252,2023-04-07 23:30:00,2023-04-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,4253,2023-04-07 00:00:00,2023-04-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4300,2023-04-08 23:30:00,2023-04-08 00:00:00,-1410.0,backward jump
+Marrakech,as published,4301,2023-04-08 00:00:00,2023-04-09 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4348,2023-04-09 23:30:00,2023-04-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,4349,2023-04-09 00:00:00,2023-04-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4372,2023-04-10 11:30:00,2023-04-10 13:00:00,90.0,gap of 2 step(s)
+Marrakech,as published,4394,2023-04-10 23:30:00,2023-04-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,4395,2023-04-10 00:00:00,2023-04-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4419,2023-04-11 12:00:00,2023-04-11 12:14:00,14.0,off-grid step
+Marrakech,as published,4420,2023-04-11 12:14:00,2023-04-11 11:14:00,-60.0,backward jump
+Marrakech,as published,4421,2023-04-11 11:14:00,2023-04-11 11:30:00,16.0,off-grid step
+Marrakech,as published,4446,2023-04-11 23:30:00,2023-04-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,4447,2023-04-11 00:00:00,2023-04-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4494,2023-04-12 23:30:00,2023-04-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,4495,2023-04-12 00:00:00,2023-04-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4542,2023-04-13 23:30:00,2023-04-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,4543,2023-04-13 00:00:00,2023-04-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4590,2023-04-14 23:30:00,2023-04-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,4591,2023-04-14 00:00:00,2023-04-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4638,2023-04-15 23:30:00,2023-04-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,4639,2023-04-15 00:00:00,2023-04-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4686,2023-04-16 23:30:00,2023-04-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,4687,2023-04-16 00:00:00,2023-04-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4734,2023-04-17 23:30:00,2023-04-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,4735,2023-04-17 00:00:00,2023-04-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4782,2023-04-18 23:30:00,2023-04-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,4783,2023-04-18 00:00:00,2023-04-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4830,2023-04-19 23:30:00,2023-04-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,4831,2023-04-19 00:00:00,2023-04-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4878,2023-04-20 23:30:00,2023-04-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,4879,2023-04-20 00:00:00,2023-04-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4926,2023-04-21 23:30:00,2023-04-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,4927,2023-04-21 00:00:00,2023-04-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,4974,2023-04-22 23:30:00,2023-04-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,4975,2023-04-22 00:00:00,2023-04-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5022,2023-04-23 23:30:00,2023-04-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,5023,2023-04-23 00:00:00,2023-04-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5070,2023-04-24 23:30:00,2023-04-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,5071,2023-04-24 00:00:00,2023-04-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5118,2023-04-25 23:30:00,2023-04-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,5119,2023-04-25 00:00:00,2023-04-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5166,2023-04-26 23:30:00,2023-04-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,5167,2023-04-26 00:00:00,2023-04-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5214,2023-04-27 23:30:00,2023-04-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,5215,2023-04-27 00:00:00,2023-04-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5262,2023-04-28 23:30:00,2023-04-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,5263,2023-04-28 00:00:00,2023-04-29 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5310,2023-04-29 23:30:00,2023-04-29 00:00:00,-1410.0,backward jump
+Marrakech,as published,5311,2023-04-29 00:00:00,2023-04-30 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5358,2023-04-30 23:30:00,2023-04-30 00:00:00,-1410.0,backward jump
+Marrakech,as published,5359,2023-04-30 00:00:00,2023-05-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5406,2023-05-01 23:30:00,2023-05-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,5407,2023-05-01 00:00:00,2023-05-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5454,2023-05-02 23:30:00,2023-05-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,5455,2023-05-02 00:00:00,2023-05-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5502,2023-05-03 23:30:00,2023-05-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,5503,2023-05-03 00:00:00,2023-05-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5550,2023-05-04 23:30:00,2023-05-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,5551,2023-05-04 00:00:00,2023-05-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5598,2023-05-05 23:30:00,2023-05-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,5599,2023-05-05 00:00:00,2023-05-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5646,2023-05-06 23:30:00,2023-05-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,5647,2023-05-06 00:00:00,2023-05-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5694,2023-05-07 23:30:00,2023-05-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,5695,2023-05-07 00:00:00,2023-05-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5742,2023-05-08 23:30:00,2023-05-08 00:00:00,-1410.0,backward jump
+Marrakech,as published,5743,2023-05-08 00:00:00,2023-05-09 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5790,2023-05-09 23:30:00,2023-05-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,5791,2023-05-09 00:00:00,2023-05-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5838,2023-05-10 23:30:00,2023-05-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,5839,2023-05-10 00:00:00,2023-05-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5886,2023-05-11 23:30:00,2023-05-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,5887,2023-05-11 00:00:00,2023-05-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5934,2023-05-12 23:30:00,2023-05-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,5935,2023-05-12 00:00:00,2023-05-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,5982,2023-05-13 23:30:00,2023-05-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,5983,2023-05-13 00:00:00,2023-05-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6030,2023-05-14 23:30:00,2023-05-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,6031,2023-05-14 00:00:00,2023-05-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6078,2023-05-15 23:30:00,2023-05-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,6079,2023-05-15 00:00:00,2023-05-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6126,2023-05-16 23:30:00,2023-05-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,6127,2023-05-16 00:00:00,2023-05-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6174,2023-05-17 23:30:00,2023-05-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,6175,2023-05-17 00:00:00,2023-05-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6222,2023-05-18 23:30:00,2023-05-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,6223,2023-05-18 00:00:00,2023-05-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6270,2023-05-19 23:30:00,2023-05-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,6271,2023-05-19 00:00:00,2023-05-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6318,2023-05-20 23:30:00,2023-05-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,6319,2023-05-20 00:00:00,2023-05-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6366,2023-05-21 23:30:00,2023-05-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,6367,2023-05-21 00:00:00,2023-05-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6414,2023-05-22 23:30:00,2023-05-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,6415,2023-05-22 00:00:00,2023-05-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6462,2023-05-23 23:30:00,2023-05-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,6463,2023-05-23 00:00:00,2023-05-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6510,2023-05-24 23:30:00,2023-05-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,6511,2023-05-24 00:00:00,2023-05-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6558,2023-05-25 23:30:00,2023-05-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,6559,2023-05-25 00:00:00,2023-05-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6606,2023-05-26 23:30:00,2023-05-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,6607,2023-05-26 00:00:00,2023-05-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6654,2023-05-27 23:30:00,2023-05-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,6655,2023-05-27 00:00:00,2023-05-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6702,2023-05-28 23:30:00,2023-05-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,6703,2023-05-28 00:00:00,2023-05-29 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6750,2023-05-29 23:30:00,2023-05-29 00:00:00,-1410.0,backward jump
+Marrakech,as published,6751,2023-05-29 00:00:00,2023-05-30 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6798,2023-05-30 23:30:00,2023-05-30 00:00:00,-1410.0,backward jump
+Marrakech,as published,6799,2023-05-30 00:00:00,2023-05-31 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6846,2023-05-31 23:30:00,2023-05-31 00:00:00,-1410.0,backward jump
+Marrakech,as published,6847,2023-05-31 00:00:00,2023-06-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6894,2023-06-01 23:30:00,2023-06-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,6895,2023-06-01 00:00:00,2023-06-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6942,2023-06-02 23:30:00,2023-06-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,6943,2023-06-02 00:00:00,2023-06-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,6990,2023-06-03 23:30:00,2023-06-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,6991,2023-06-03 00:00:00,2023-06-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7038,2023-06-04 23:30:00,2023-06-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,7039,2023-06-04 00:00:00,2023-06-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7086,2023-06-05 23:30:00,2023-06-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,7087,2023-06-05 00:00:00,2023-06-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7134,2023-06-06 23:30:00,2023-06-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,7135,2023-06-06 00:00:00,2023-06-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7182,2023-06-07 23:30:00,2023-06-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,7183,2023-06-07 00:00:00,2023-06-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7230,2023-06-08 23:30:00,2023-06-08 00:00:00,-1410.0,backward jump
+Marrakech,as published,7231,2023-06-08 00:00:00,2023-06-09 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7278,2023-06-09 23:30:00,2023-06-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,7279,2023-06-09 00:00:00,2023-06-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7326,2023-06-10 23:30:00,2023-06-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,7327,2023-06-10 00:00:00,2023-06-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7374,2023-06-11 23:30:00,2023-06-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,7375,2023-06-11 00:00:00,2023-06-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7422,2023-06-12 23:30:00,2023-06-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,7423,2023-06-12 00:00:00,2023-06-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7470,2023-06-13 23:30:00,2023-06-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,7471,2023-06-13 00:00:00,2023-06-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7518,2023-06-14 23:30:00,2023-06-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,7519,2023-06-14 00:00:00,2023-06-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7566,2023-06-15 23:30:00,2023-06-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,7567,2023-06-15 00:00:00,2023-06-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7614,2023-06-16 23:30:00,2023-06-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,7615,2023-06-16 00:00:00,2023-06-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7662,2023-06-17 23:30:00,2023-06-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,7663,2023-06-17 00:00:00,2023-06-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7710,2023-06-18 23:30:00,2023-06-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,7711,2023-06-18 00:00:00,2023-06-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7758,2023-06-19 23:30:00,2023-06-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,7759,2023-06-19 00:00:00,2023-06-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7806,2023-06-20 23:30:00,2023-06-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,7807,2023-06-20 00:00:00,2023-06-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7854,2023-06-21 23:30:00,2023-06-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,7855,2023-06-21 00:00:00,2023-06-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7902,2023-06-22 23:30:00,2023-06-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,7903,2023-06-22 00:00:00,2023-06-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7950,2023-06-23 23:30:00,2023-06-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,7951,2023-06-23 00:00:00,2023-06-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,7998,2023-06-24 23:30:00,2023-06-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,7999,2023-06-24 00:00:00,2023-06-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8046,2023-06-25 23:30:00,2023-06-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,8047,2023-06-25 00:00:00,2023-06-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8094,2023-06-26 23:30:00,2023-06-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,8095,2023-06-26 00:00:00,2023-06-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8142,2023-06-27 23:30:00,2023-06-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,8143,2023-06-27 00:00:00,2023-06-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8190,2023-06-28 23:30:00,2023-06-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,8191,2023-06-28 00:00:00,2023-06-29 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8238,2023-06-29 23:30:00,2023-06-29 00:00:00,-1410.0,backward jump
+Marrakech,as published,8239,2023-06-29 00:00:00,2023-06-30 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8286,2023-06-30 23:30:00,2023-06-30 00:00:00,-1410.0,backward jump
+Marrakech,as published,8287,2023-06-30 00:00:00,2023-07-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8334,2023-07-01 23:30:00,2023-07-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,8335,2023-07-01 00:00:00,2023-07-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8382,2023-07-02 23:30:00,2023-07-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,8383,2023-07-02 00:00:00,2023-07-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8430,2023-07-03 23:30:00,2023-07-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,8431,2023-07-03 00:00:00,2023-07-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8478,2023-07-04 23:30:00,2023-07-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,8479,2023-07-04 00:00:00,2023-07-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8526,2023-07-05 23:30:00,2023-07-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,8527,2023-07-05 00:00:00,2023-07-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8574,2023-07-06 23:30:00,2023-07-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,8575,2023-07-06 00:00:00,2023-07-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8622,2023-07-07 23:30:00,2023-07-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,8623,2023-07-07 00:00:00,2023-07-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8670,2023-07-08 23:30:00,2023-07-08 00:00:00,-1410.0,backward jump
+Marrakech,as published,8671,2023-07-08 00:00:00,2023-07-09 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8718,2023-07-09 23:30:00,2023-07-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,8719,2023-07-09 00:00:00,2023-07-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8766,2023-07-10 23:30:00,2023-07-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,8767,2023-07-10 00:00:00,2023-07-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8814,2023-07-11 23:30:00,2023-07-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,8815,2023-07-11 00:00:00,2023-07-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8862,2023-07-12 23:30:00,2023-07-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,8863,2023-07-12 00:00:00,2023-07-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8910,2023-07-13 23:30:00,2023-07-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,8911,2023-07-13 00:00:00,2023-07-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,8958,2023-07-14 23:30:00,2023-07-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,8959,2023-07-14 00:00:00,2023-07-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9006,2023-07-15 23:30:00,2023-07-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,9007,2023-07-15 00:00:00,2023-07-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9054,2023-07-16 23:30:00,2023-07-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,9055,2023-07-16 00:00:00,2023-07-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9102,2023-07-17 23:30:00,2023-07-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,9103,2023-07-17 00:00:00,2023-07-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9150,2023-07-18 23:30:00,2023-07-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,9151,2023-07-18 00:00:00,2023-07-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9198,2023-07-19 23:30:00,2023-07-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,9199,2023-07-19 00:00:00,2023-07-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9246,2023-07-20 23:30:00,2023-07-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,9247,2023-07-20 00:00:00,2023-07-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9294,2023-07-21 23:30:00,2023-07-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,9295,2023-07-21 00:00:00,2023-07-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9342,2023-07-22 23:30:00,2023-07-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,9343,2023-07-22 00:00:00,2023-07-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9390,2023-07-23 23:30:00,2023-07-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,9391,2023-07-23 00:00:00,2023-07-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9438,2023-07-24 23:30:00,2023-07-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,9439,2023-07-24 00:00:00,2023-07-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9486,2023-07-25 23:30:00,2023-07-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,9487,2023-07-25 00:00:00,2023-07-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9534,2023-07-26 23:30:00,2023-07-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,9535,2023-07-26 00:00:00,2023-07-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9582,2023-07-27 23:30:00,2023-07-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,9583,2023-07-27 00:00:00,2023-07-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9630,2023-07-28 23:30:00,2023-07-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,9631,2023-07-28 00:00:00,2023-07-29 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9678,2023-07-29 23:30:00,2023-07-29 00:00:00,-1410.0,backward jump
+Marrakech,as published,9679,2023-07-29 00:00:00,2023-07-30 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9726,2023-07-30 23:30:00,2023-07-30 00:00:00,-1410.0,backward jump
+Marrakech,as published,9727,2023-07-30 00:00:00,2023-07-31 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9774,2023-07-31 23:30:00,2023-07-31 00:00:00,-1410.0,backward jump
+Marrakech,as published,9775,2023-07-31 00:00:00,2023-08-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9822,2023-08-01 23:30:00,2023-08-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,9823,2023-08-01 00:00:00,2023-08-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9870,2023-08-02 23:30:00,2023-08-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,9871,2023-08-02 00:00:00,2023-08-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9918,2023-08-03 23:30:00,2023-08-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,9919,2023-08-03 00:00:00,2023-08-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,9966,2023-08-04 23:30:00,2023-08-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,9967,2023-08-04 00:00:00,2023-08-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10014,2023-08-05 23:30:00,2023-08-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,10015,2023-08-05 00:00:00,2023-08-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10062,2023-08-06 23:30:00,2023-08-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,10063,2023-08-06 00:00:00,2023-08-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10110,2023-08-07 23:30:00,2023-08-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,10111,2023-08-07 00:00:00,2023-08-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10158,2023-08-08 23:30:00,2023-08-08 00:00:00,-1410.0,backward jump
+Marrakech,as published,10159,2023-08-08 00:00:00,2023-08-09 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10206,2023-08-09 23:30:00,2023-08-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,10207,2023-08-09 00:00:00,2023-08-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10254,2023-08-10 23:30:00,2023-08-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,10255,2023-08-10 00:00:00,2023-08-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10302,2023-08-11 23:30:00,2023-08-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,10303,2023-08-11 00:00:00,2023-08-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10350,2023-08-12 23:30:00,2023-08-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,10351,2023-08-12 00:00:00,2023-08-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10398,2023-08-13 23:30:00,2023-08-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,10399,2023-08-13 00:00:00,2023-08-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10446,2023-08-14 23:30:00,2023-08-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,10447,2023-08-14 00:00:00,2023-08-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10494,2023-08-15 23:30:00,2023-08-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,10495,2023-08-15 00:00:00,2023-08-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10526,2023-08-16 15:30:00,2023-08-16 15:40:00,10.0,off-grid step
+Marrakech,as published,10527,2023-08-16 15:40:00,2023-08-16 16:30:00,50.0,off-grid step
+Marrakech,as published,10542,2023-08-16 23:30:00,2023-08-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,10543,2023-08-16 00:00:00,2023-08-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10590,2023-08-17 23:30:00,2023-08-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,10591,2023-08-17 00:00:00,2023-08-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10638,2023-08-18 23:30:00,2023-08-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,10639,2023-08-18 00:00:00,2023-08-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10686,2023-08-19 23:30:00,2023-08-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,10687,2023-08-19 00:00:00,2023-08-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10734,2023-08-20 23:30:00,2023-08-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,10735,2023-08-20 00:00:00,2023-08-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10782,2023-08-21 23:30:00,2023-08-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,10783,2023-08-21 00:00:00,2023-08-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10830,2023-08-22 23:30:00,2023-08-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,10831,2023-08-22 00:00:00,2023-08-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10832,2023-08-23 00:30:00,2023-08-23 00:30:00,0.0,repeated stamp
+Marrakech,as published,10833,2023-08-23 00:30:00,2023-08-23 02:30:00,120.0,gap of 3 step(s)
+Marrakech,as published,10876,2023-08-23 23:30:00,2023-08-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,10877,2023-08-23 00:00:00,2023-08-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10924,2023-08-24 23:30:00,2023-08-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,10925,2023-08-24 00:00:00,2023-08-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,10972,2023-08-25 23:30:00,2023-08-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,10973,2023-08-25 00:00:00,2023-08-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11020,2023-08-26 23:30:00,2023-08-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,11021,2023-08-26 00:00:00,2023-08-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11068,2023-08-27 23:30:00,2023-08-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,11069,2023-08-27 00:00:00,2023-08-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11116,2023-08-28 23:30:00,2023-08-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,11117,2023-08-28 00:00:00,2023-08-29 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11164,2023-08-29 23:30:00,2023-08-29 00:00:00,-1410.0,backward jump
+Marrakech,as published,11165,2023-08-29 00:00:00,2023-08-30 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11212,2023-08-30 23:30:00,2023-08-30 00:00:00,-1410.0,backward jump
+Marrakech,as published,11213,2023-08-30 00:00:00,2023-08-31 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11260,2023-08-31 23:30:00,2023-08-31 00:00:00,-1410.0,backward jump
+Marrakech,as published,11261,2023-08-31 00:00:00,2023-09-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11308,2023-09-01 23:30:00,2023-09-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,11309,2023-09-01 00:00:00,2023-09-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11356,2023-09-02 23:30:00,2023-09-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,11357,2023-09-02 00:00:00,2023-09-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11404,2023-09-03 23:30:00,2023-09-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,11405,2023-09-03 00:00:00,2023-09-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11452,2023-09-04 23:30:00,2023-09-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,11453,2023-09-04 00:00:00,2023-09-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11500,2023-09-05 23:30:00,2023-09-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,11501,2023-09-05 00:00:00,2023-09-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11548,2023-09-06 23:30:00,2023-09-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,11549,2023-09-06 00:00:00,2023-09-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11596,2023-09-07 23:30:00,2023-09-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,11597,2023-09-07 00:00:00,2023-09-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11644,2023-09-08 23:30:00,2023-09-08 00:00:00,-1410.0,backward jump
+Marrakech,as published,11645,2023-09-08 00:00:00,2023-09-09 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11692,2023-09-09 23:30:00,2023-09-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,11693,2023-09-09 00:00:00,2023-09-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11740,2023-09-10 23:30:00,2023-09-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,11741,2023-09-10 00:00:00,2023-09-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11788,2023-09-11 23:30:00,2023-09-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,11789,2023-09-11 00:00:00,2023-09-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11836,2023-09-12 23:30:00,2023-09-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,11837,2023-09-12 00:00:00,2023-09-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11884,2023-09-13 23:30:00,2023-09-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,11885,2023-09-13 00:00:00,2023-09-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11932,2023-09-14 23:30:00,2023-09-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,11933,2023-09-14 00:00:00,2023-09-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,11980,2023-09-15 23:30:00,2023-09-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,11981,2023-09-15 00:00:00,2023-09-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12028,2023-09-16 23:30:00,2023-09-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,12029,2023-09-16 00:00:00,2023-09-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12076,2023-09-17 23:30:00,2023-09-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,12077,2023-09-17 00:00:00,2023-09-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12124,2023-09-18 23:30:00,2023-09-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,12125,2023-09-18 00:00:00,2023-09-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12172,2023-09-19 23:30:00,2023-09-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,12173,2023-09-19 00:00:00,2023-09-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12220,2023-09-20 23:30:00,2023-09-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,12221,2023-09-20 00:00:00,2023-09-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12268,2023-09-21 23:30:00,2023-09-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,12269,2023-09-21 00:00:00,2023-09-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12316,2023-09-22 23:30:00,2023-09-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,12317,2023-09-22 00:00:00,2023-09-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12364,2023-09-23 23:30:00,2023-09-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,12365,2023-09-23 00:00:00,2023-09-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12412,2023-09-24 23:30:00,2023-09-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,12413,2023-09-24 00:00:00,2023-09-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12460,2023-09-25 23:30:00,2023-09-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,12461,2023-09-25 00:00:00,2023-09-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12508,2023-09-26 23:30:00,2023-09-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,12509,2023-09-26 00:00:00,2023-09-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12556,2023-09-27 23:30:00,2023-09-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,12557,2023-09-27 00:00:00,2023-09-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12604,2023-09-28 23:30:00,2023-09-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,12605,2023-09-28 00:00:00,2023-09-29 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12652,2023-09-29 23:30:00,2023-09-29 00:00:00,-1410.0,backward jump
+Marrakech,as published,12653,2023-09-29 00:00:00,2023-09-30 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12700,2023-09-30 23:30:00,2023-09-30 00:00:00,-1410.0,backward jump
+Marrakech,as published,12701,2023-09-30 00:00:00,2023-10-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12748,2023-10-01 23:30:00,2023-10-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,12749,2023-10-01 00:00:00,2023-10-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12796,2023-10-02 23:30:00,2023-10-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,12797,2023-10-02 00:00:00,2023-10-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12844,2023-10-03 23:30:00,2023-10-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,12845,2023-10-03 00:00:00,2023-10-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12892,2023-10-04 23:30:00,2023-10-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,12893,2023-10-04 00:00:00,2023-10-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12940,2023-10-05 23:30:00,2023-10-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,12941,2023-10-05 00:00:00,2023-10-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,12988,2023-10-06 23:30:00,2023-10-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,12989,2023-10-06 00:00:00,2023-10-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13036,2023-10-07 23:30:00,2023-10-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,13037,2023-10-07 00:00:00,2023-10-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13084,2023-10-08 23:30:00,2023-10-08 00:00:00,-1410.0,backward jump
+Marrakech,as published,13085,2023-10-08 00:00:00,2023-10-09 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13132,2023-10-09 23:30:00,2023-10-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,13133,2023-10-09 00:00:00,2023-10-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13180,2023-10-10 23:30:00,2023-10-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,13181,2023-10-10 00:00:00,2023-10-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13228,2023-10-11 23:30:00,2023-10-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,13229,2023-10-11 00:00:00,2023-10-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13276,2023-10-12 23:30:00,2023-10-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,13277,2023-10-12 00:00:00,2023-10-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13324,2023-10-13 23:30:00,2023-10-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,13325,2023-10-13 00:00:00,2023-10-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13372,2023-10-14 23:30:00,2023-10-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,13373,2023-10-14 00:00:00,2023-10-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13420,2023-10-15 23:30:00,2023-10-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,13421,2023-10-15 00:00:00,2023-10-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13468,2023-10-16 23:30:00,2023-10-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,13469,2023-10-16 00:00:00,2023-10-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13516,2023-10-17 23:30:00,2023-10-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,13517,2023-10-17 00:00:00,2023-10-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13564,2023-10-18 23:30:00,2023-10-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,13565,2023-10-18 00:00:00,2023-10-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13612,2023-10-19 23:30:00,2023-10-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,13613,2023-10-19 00:00:00,2023-10-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13660,2023-10-20 23:30:00,2023-10-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,13661,2023-10-20 00:00:00,2023-10-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13708,2023-10-21 23:30:00,2023-10-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,13709,2023-10-21 00:00:00,2023-10-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13756,2023-10-22 23:30:00,2023-10-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,13757,2023-10-22 00:00:00,2023-10-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13804,2023-10-23 23:30:00,2023-10-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,13805,2023-10-23 00:00:00,2023-10-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13852,2023-10-24 23:30:00,2023-10-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,13853,2023-10-24 00:00:00,2023-10-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13900,2023-10-25 23:30:00,2023-10-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,13901,2023-10-25 00:00:00,2023-10-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13948,2023-10-26 23:30:00,2023-10-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,13949,2023-10-26 00:00:00,2023-10-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,13996,2023-10-27 23:30:00,2023-10-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,13997,2023-10-27 00:00:00,2023-10-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14044,2023-10-28 23:30:00,2023-10-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,14045,2023-10-28 00:00:00,2023-10-29 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14092,2023-10-29 23:30:00,2023-10-29 00:00:00,-1410.0,backward jump
+Marrakech,as published,14093,2023-10-29 00:00:00,2023-10-30 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14140,2023-10-30 23:30:00,2023-10-30 00:00:00,-1410.0,backward jump
+Marrakech,as published,14141,2023-10-30 00:00:00,2023-10-31 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14188,2023-10-31 23:30:00,2023-10-31 00:00:00,-1410.0,backward jump
+Marrakech,as published,14189,2023-10-31 00:00:00,2023-11-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14236,2023-11-01 23:30:00,2023-11-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,14237,2023-11-01 00:00:00,2023-11-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14284,2023-11-02 23:30:00,2023-11-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,14285,2023-11-02 00:00:00,2023-11-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14332,2023-11-03 23:30:00,2023-11-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,14333,2023-11-03 00:00:00,2023-11-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14380,2023-11-04 23:30:00,2023-11-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,14381,2023-11-04 00:00:00,2023-11-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14428,2023-11-05 23:30:00,2023-11-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,14429,2023-11-05 00:00:00,2023-11-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14476,2023-11-06 23:30:00,2023-11-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,14477,2023-11-06 00:00:00,2023-11-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14524,2023-11-07 23:30:00,2023-11-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,14525,2023-11-07 00:00:00,2023-11-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14572,2023-11-08 23:30:00,2023-11-08 00:00:00,-1410.0,backward jump
+Marrakech,as published,14573,2023-11-08 00:00:00,2023-11-09 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14620,2023-11-09 23:30:00,2023-11-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,14621,2023-11-09 00:00:00,2023-11-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14668,2023-11-10 23:30:00,2023-11-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,14669,2023-11-10 00:00:00,2023-11-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14716,2023-11-11 23:30:00,2023-11-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,14717,2023-11-11 00:00:00,2023-11-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14764,2023-11-12 23:30:00,2023-11-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,14765,2023-11-12 00:00:00,2023-11-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14812,2023-11-13 23:30:00,2023-11-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,14813,2023-11-13 00:00:00,2023-11-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14860,2023-11-14 23:30:00,2023-11-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,14861,2023-11-14 00:00:00,2023-11-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14908,2023-11-15 23:30:00,2023-11-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,14909,2023-11-15 00:00:00,2023-11-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,14956,2023-11-16 23:30:00,2023-11-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,14957,2023-11-16 00:00:00,2023-11-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15004,2023-11-17 23:30:00,2023-11-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,15005,2023-11-17 00:00:00,2023-11-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15052,2023-11-18 23:30:00,2023-11-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,15053,2023-11-18 00:00:00,2023-11-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15100,2023-11-19 23:30:00,2023-11-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,15101,2023-11-19 00:00:00,2023-11-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15148,2023-11-20 23:30:00,2023-11-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,15149,2023-11-20 00:00:00,2023-11-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15196,2023-11-21 23:30:00,2023-11-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,15197,2023-11-21 00:00:00,2023-11-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15244,2023-11-22 23:30:00,2023-11-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,15245,2023-11-22 00:00:00,2023-11-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15292,2023-11-23 23:30:00,2023-11-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,15293,2023-11-23 00:00:00,2023-11-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15340,2023-11-24 23:30:00,2023-11-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,15341,2023-11-24 00:00:00,2023-11-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15388,2023-11-25 23:30:00,2023-11-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,15389,2023-11-25 00:00:00,2023-11-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15436,2023-11-26 23:30:00,2023-11-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,15437,2023-11-26 00:00:00,2023-11-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15484,2023-11-27 23:30:00,2023-11-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,15485,2023-11-27 00:00:00,2023-11-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15532,2023-11-28 23:30:00,2023-11-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,15533,2023-11-28 00:00:00,2023-11-29 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15580,2023-11-29 23:30:00,2023-11-29 00:00:00,-1410.0,backward jump
+Marrakech,as published,15581,2023-11-29 00:00:00,2023-11-30 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15628,2023-11-30 23:30:00,2023-11-30 00:00:00,-1410.0,backward jump
+Marrakech,as published,15629,2023-11-30 00:00:00,2023-12-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15676,2023-12-01 23:30:00,2023-12-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,15677,2023-12-01 00:00:00,2023-12-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15724,2023-12-02 23:30:00,2023-12-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,15725,2023-12-02 00:00:00,2023-12-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15772,2023-12-03 23:30:00,2023-12-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,15773,2023-12-03 00:00:00,2023-12-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15820,2023-12-04 23:30:00,2023-12-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,15821,2023-12-04 00:00:00,2023-12-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15868,2023-12-05 23:30:00,2023-12-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,15869,2023-12-05 00:00:00,2023-12-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15916,2023-12-06 23:30:00,2023-12-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,15917,2023-12-06 00:00:00,2023-12-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,15964,2023-12-07 23:30:00,2023-12-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,15965,2023-12-07 00:00:00,2023-12-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16012,2023-12-08 23:30:00,2023-12-08 00:00:00,-1410.0,backward jump
+Marrakech,as published,16013,2023-12-08 00:00:00,2023-12-09 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16060,2023-12-09 23:30:00,2023-12-09 00:00:00,-1410.0,backward jump
+Marrakech,as published,16061,2023-12-09 00:00:00,2023-12-10 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16108,2023-12-10 23:30:00,2023-12-10 00:00:00,-1410.0,backward jump
+Marrakech,as published,16109,2023-12-10 00:00:00,2023-12-11 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16156,2023-12-11 23:30:00,2023-12-11 00:00:00,-1410.0,backward jump
+Marrakech,as published,16157,2023-12-11 00:00:00,2023-12-12 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16204,2023-12-12 23:30:00,2023-12-12 00:00:00,-1410.0,backward jump
+Marrakech,as published,16205,2023-12-12 00:00:00,2023-12-13 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16252,2023-12-13 23:30:00,2023-12-13 00:00:00,-1410.0,backward jump
+Marrakech,as published,16253,2023-12-13 00:00:00,2023-12-14 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16300,2023-12-14 23:30:00,2023-12-14 00:00:00,-1410.0,backward jump
+Marrakech,as published,16301,2023-12-14 00:00:00,2023-12-15 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16348,2023-12-15 23:30:00,2023-12-15 00:00:00,-1410.0,backward jump
+Marrakech,as published,16349,2023-12-15 00:00:00,2023-12-16 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16396,2023-12-16 23:30:00,2023-12-16 00:00:00,-1410.0,backward jump
+Marrakech,as published,16397,2023-12-16 00:00:00,2023-12-17 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16444,2023-12-17 23:30:00,2023-12-17 00:00:00,-1410.0,backward jump
+Marrakech,as published,16445,2023-12-17 00:00:00,2023-12-18 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16492,2023-12-18 23:30:00,2023-12-18 00:00:00,-1410.0,backward jump
+Marrakech,as published,16493,2023-12-18 00:00:00,2023-12-19 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16540,2023-12-19 23:30:00,2023-12-19 00:00:00,-1410.0,backward jump
+Marrakech,as published,16541,2023-12-19 00:00:00,2023-12-20 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16588,2023-12-20 23:30:00,2023-12-20 00:00:00,-1410.0,backward jump
+Marrakech,as published,16589,2023-12-20 00:00:00,2023-12-21 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16636,2023-12-21 23:30:00,2023-12-21 00:00:00,-1410.0,backward jump
+Marrakech,as published,16637,2023-12-21 00:00:00,2023-12-22 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16684,2023-12-22 23:30:00,2023-12-22 00:00:00,-1410.0,backward jump
+Marrakech,as published,16685,2023-12-22 00:00:00,2023-12-23 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16732,2023-12-23 23:30:00,2023-12-23 00:00:00,-1410.0,backward jump
+Marrakech,as published,16733,2023-12-23 00:00:00,2023-12-24 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16780,2023-12-24 23:30:00,2023-12-24 00:00:00,-1410.0,backward jump
+Marrakech,as published,16781,2023-12-24 00:00:00,2023-12-25 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16828,2023-12-25 23:30:00,2023-12-25 00:00:00,-1410.0,backward jump
+Marrakech,as published,16829,2023-12-25 00:00:00,2023-12-26 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16876,2023-12-26 23:30:00,2023-12-26 00:00:00,-1410.0,backward jump
+Marrakech,as published,16877,2023-12-26 00:00:00,2023-12-27 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16924,2023-12-27 23:30:00,2023-12-27 00:00:00,-1410.0,backward jump
+Marrakech,as published,16925,2023-12-27 00:00:00,2023-12-28 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,16972,2023-12-28 23:30:00,2023-12-28 00:00:00,-1410.0,backward jump
+Marrakech,as published,16973,2023-12-28 00:00:00,2023-12-29 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,17020,2023-12-29 23:30:00,2023-12-29 00:00:00,-1410.0,backward jump
+Marrakech,as published,17021,2023-12-29 00:00:00,2023-12-30 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,17068,2023-12-30 23:30:00,2023-12-30 00:00:00,-1410.0,backward jump
+Marrakech,as published,17069,2023-12-30 00:00:00,2023-12-31 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,17116,2023-12-31 23:30:00,2023-12-31 00:00:00,-1410.0,backward jump
+Marrakech,as published,17117,2023-12-31 00:00:00,2024-01-01 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,17164,2024-01-01 23:30:00,2024-01-01 00:00:00,-1410.0,backward jump
+Marrakech,as published,17165,2024-01-01 00:00:00,2024-01-02 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,17212,2024-01-02 23:30:00,2024-01-02 00:00:00,-1410.0,backward jump
+Marrakech,as published,17213,2024-01-02 00:00:00,2024-01-03 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,17260,2024-01-03 23:30:00,2024-01-03 00:00:00,-1410.0,backward jump
+Marrakech,as published,17261,2024-01-03 00:00:00,2024-01-04 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,17308,2024-01-04 23:30:00,2024-01-04 00:00:00,-1410.0,backward jump
+Marrakech,as published,17309,2024-01-04 00:00:00,2024-01-05 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,17356,2024-01-05 23:30:00,2024-01-05 00:00:00,-1410.0,backward jump
+Marrakech,as published,17357,2024-01-05 00:00:00,2024-01-06 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,17404,2024-01-06 23:30:00,2024-01-06 00:00:00,-1410.0,backward jump
+Marrakech,as published,17405,2024-01-06 00:00:00,2024-01-07 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,17452,2024-01-07 23:30:00,2024-01-07 00:00:00,-1410.0,backward jump
+Marrakech,as published,17453,2024-01-07 00:00:00,2024-01-08 00:30:00,1470.0,gap of 48 step(s)
+Marrakech,as published,17500,2024-01-08 23:30:00,2024-01-08 00:00:00,-1410.0,backward jump
+Marrakech,midnight re-dated,4372,2023-04-10 11:30:00,2023-04-10 13:00:00,90.0,gap of 2 step(s)
+Marrakech,midnight re-dated,4419,2023-04-11 12:00:00,2023-04-11 12:14:00,14.0,off-grid step
+Marrakech,midnight re-dated,4420,2023-04-11 12:14:00,2023-04-11 11:14:00,-60.0,backward jump
+Marrakech,midnight re-dated,4421,2023-04-11 11:14:00,2023-04-11 11:30:00,16.0,off-grid step
+Marrakech,midnight re-dated,10526,2023-08-16 15:30:00,2023-08-16 15:40:00,10.0,off-grid step
+Marrakech,midnight re-dated,10527,2023-08-16 15:40:00,2023-08-16 16:30:00,50.0,off-grid step
+Marrakech,midnight re-dated,10832,2023-08-23 00:30:00,2023-08-23 00:30:00,0.0,repeated stamp
+Marrakech,midnight re-dated,10833,2023-08-23 00:30:00,2023-08-23 02:30:00,120.0,gap of 3 step(s)

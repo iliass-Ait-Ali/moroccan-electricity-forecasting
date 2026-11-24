@@ -1,0 +1,6 @@
+city,version,rows,first,last,days,duplicate_stamps,expected_grid_points,missing_grid_points,off_grid_stamps,monotonic_as_published
+Laayoune,as published,88890,2022-09-14 17:10:00,2024-05-24 00:00:00,617.28,12,88890,12,0,False
+Boujdour,as published,88890,2022-09-14 17:10:00,2024-05-24 00:00:00,617.28,12,88890,12,0,False
+Foum Eloued,as published,88890,2022-09-14 17:10:00,2024-05-24 00:00:00,617.28,12,88890,12,0,False
+Marrakech,as published,17501,2023-01-09 00:00:00,2024-01-08 23:30:00,364.98,3,17520,25,3,False
+Marrakech,midnight re-dated (365 rows),17501,2023-01-09 10:00:00,2024-01-09 00:00:00,364.58,3,17501,6,3,False
