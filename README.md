@@ -19,6 +19,7 @@ evaluation, and a six-page Streamlit dashboard that **replays** the stored resul
 | M2 | Notebook 03 repaired and re-executed from a clean kernel; MIT licence for the original code | done (see [Notebooks](#notebooks)) |
 | M3 | Reproduction spot check: stored forecasts recomputed and compared | done (see [Reproducibility](#reproducibility-and-quality-controls)) |
 | M4 | Holdout status clarified; same metric reported on warm-up, validation and test | done (see [Results](#results)) |
+| M5 | One config module for periods, horizon, zones and paths; calendar refuses dates it does not know | done (see [Reproducibility](#reproducibility-and-quality-controls)) |
 | Not done | Forecasts for new dates, saved models, config file, CI, Docker, second (smart-meter) dataset | open, see [Known issues](#known-issues-and-open-work) |
 
 ## Scope, honesty and caveats
@@ -37,8 +38,9 @@ evaluation, and a six-page Streamlit dashboard that **replays** the stored resul
   whether the UCI Tetouan series, or data derived from it, is among them. The zero-shot numbers may therefore be optimistic, and the "champion" label is provisional.
 * **Replay is not production.** The weekly refits in the backtest use only data before each refit time, but the saved artefacts are forecasts,
   not deployable models, and weather *forecasts* were never available (the weather scenario uses observed weather).
-* **Holiday and Ramadan dates are 2017 only**, taken from press sources (listed in `src/moroccan_energy/calendar_features.py`). A date outside 2017 would
-  silently receive no holiday flags (known issue).
+* **Holiday and Ramadan dates cover 31 Dec 2016 - 31 Jan 2018 only**, taken from press sources (listed in `src/moroccan_energy/calendar_features.py`; January 2018 has only
+  the two fixed holidays). Since M5 any date outside that window raises `CalendarCoverageError` in the calendar, feature and Chronos-2 covariate code instead of silently
+  receiving "no holiday".
 * **Licence.** The original code and documentation are released under the [MIT licence](LICENSE) (Copyright (c) 2026 Iliass Ait Ali). This does **not** cover
   third-party material: the UCI dataset (CC BY 4.0, attribution required, per the UCI page), the Chronos-2 weights (declared Apache-2.0 on their model page; none are
   stored here) and the data files derived from the dataset (hourly CSV, forecast files, tables, figures), which stay under the dataset's terms.
@@ -225,7 +227,8 @@ src/moroccan_energy/
   data_loader.py       download, checksum verification, typed loading
   data_validation.py   schema, gap/duplicate checks, clock-change tests, outlier flags
   preprocessing.py     hourly aggregation + verification, rolling-origin schedule
-  calendar_features.py 2017 Moroccan holidays and Ramadan, calendar covariates
+  config.py            single source for backtest periods, horizon, zones and project paths (M5)
+  calendar_features.py Moroccan holidays and Ramadan (31 Dec 2016 - 31 Jan 2018) with a coverage guard, calendar covariates
   features.py          leakage-safe (issue time, step) feature table
   models.py            seasonal-naive baselines, direct multi-horizon LightGBM
   chronos_model.py     zero-shot Chronos-2 with known-future / past-only covariates (heavy deps, lazy import)
@@ -234,6 +237,7 @@ src/moroccan_energy/
   intervals.py         rolling split-conformal prediction intervals
   audit.py             structural / chronological audits, dependence-aware bootstraps, Diebold-Mariano
   reproduction.py      comparison of recomputed vs stored forecasts, frozen-artefact re-hashing (used by scripts/check_reproduction.py)
+  reporting.py         read-only WAPE summaries over the warm-up, validation and test blocks (M4)
   diagnostics.py       level-vs-shape error split, issue context, weather bins, zone transfer
   peak_decision.py     causal rolling thresholds, event metrics, alert levels
   app_data.py, viz.py  data access and Plotly figures for the dashboard (no Streamlit import in app_data)
@@ -263,6 +267,9 @@ Data flow: raw CSV -> `data_loader` -> `preprocessing` (hourly, verified) -> `fe
 * **Reproduction spot check (M3).** All 90,720 stored baseline forecasts, the first weekly LightGBM refit of validation and test in every zone, and all Chronos-2 validation and test forecasts (point and quantiles) were recomputed and compared with the stored files:
   no group differs; the largest relative difference is 2.2e-16 (one unit in the last place, CSV round-trip noise), and the Chronos-2 forecasts are bit-identical on the original machine. LightGBM also reproduces after upgrading to LightGBM 4.7.0 / NumPy 2.5.4.
   Coverage limits (6 of 93 LightGBM refits, no warm-up block, no intervals, no re-tuning, one GPU) are stated in [`reports/reproduction_check.md`](reports/reproduction_check.md); raw results in `reports/reproduction/*.json`.
+* **One source for the protocol (M5).** Periods, horizon, zones and paths live in `src/moroccan_energy/config.py`; `tests/test_config.py` pins them to the frozen Phase 2 values and to the issue days in the
+  stored forecasts, and fails if a literal block boundary reappears in `src/`, `scripts/` or `app/`. After the refactor, `scripts/check_reproduction.py --stage baselines lgbm` reproduced all 33 groups and
+  `scripts/run_phase3a.py` regenerated every Phase 3A table byte-identically.
 * Nothing is imputed, simulated or silently dropped; anomalies are flagged, never altered.
 
 ## Known issues and open work
@@ -270,7 +277,7 @@ Data flow: raw CSV -> `data_loader` -> `preprocessing` (hourly, verified) -> `fe
 Not fixed by this change (each is a separate, not yet authorised milestone):
 
 * Notebook 03's title still reads "Phase 3A (1/2)" although no second notebook exists; notebook 01 contains three saved log lines with absolute local paths (including the author's Windows user-directory name). Neither was changed.
-* No forecasting function for new data, no saved models, no input validation at the forecast entry points; holidays exist for 2017 only; period definitions are duplicated in three files and there is no config file.
+* No forecasting function for new data, no saved models, no input validation at the forecast entry points.
 * Explainability is limited to LightGBM gain importance (notebook 02); there is none for Chronos-2.
 * No CI, Docker or deployment recipe. No second dataset; the public Moroccan smart-meter dataset has not been examined.
 * Under NumPy 2.5 with pandas 2.3.3 the test run emits many `DeprecationWarning`s ("generic unit for NumPy timedelta") raised inside pandas; they do not fail any test.

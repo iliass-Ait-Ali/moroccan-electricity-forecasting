@@ -13,13 +13,15 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
-from .audit import PERIOD_START, load_forecasts, load_intervals, period_of
+from .audit import load_forecasts, load_intervals, period_of
 from .preprocessing import load_processed
 
-ZONES = ["zone_1", "zone_2", "zone_3"]
+from .config import PERIODS, ZONES as _ZONES
+
+ZONES = list(_ZONES)
 ZONE_LABELS = {"zone_1": "Zone 1", "zone_2": "Zone 2", "zone_3": "Zone 3"}
 PERIOD_LABELS = {"warmup": "Warm-up (development)", "val": "Validation (tuning & selection)", "test": "Test (frozen holdout)"}
-PERIOD_RANGES = {"warmup": ("2017-06-01", "2017-08-30"), "val": ("2017-09-01", "2017-10-30"), "test": ("2017-11-01", "2017-12-29")}
+PERIOD_RANGES = PERIODS  # single source: config.py (M5)
 UNIT_NOTE = "kW (assumed - the source does not state units)"
 DATA_COVERAGE = "1 Jan - 30 Dec 2017 (364 days, hourly after aggregation), three distribution zones of Tetouan, Morocco"
 NOT_LIVE_NOTE = ("Historical replay of a 2017 backtest. These are NOT live forecasts and say nothing about electricity "

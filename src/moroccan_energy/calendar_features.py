@@ -1,4 +1,4 @@
-"""Calendar covariates for Morocco, 2017.
+"""Calendar covariates for Morocco, 2017 (plus January 2018, added in M5 for the one beyond-the-data forecast).
 
 Religious dates depend on moon sighting and are announced by the Moroccan Ministry of Habous
 and Islamic Affairs; they cannot be computed from a formula, so the 2017 dates are written down
@@ -11,10 +11,21 @@ Verified on 2026-10-24 (see ``HOLIDAY_SOURCES``):
   (1 Shawwal) was Monday 26 June 2017.
 * Eid al-Adha (10 Dhu al-Hijjah 1438) was Friday 1 September 2017.
 * 1 Muharram 1439 was Friday 22 September 2017; Eid al-Mawlid was Friday 1 December 2017.
+
+Coverage guard (M5)
+-------------------
+Holiday and Ramadan flags are only *known* inside ``CALENDAR_COVERAGE`` (31 Dec 2016 - 31 Jan 2018). Before M5 a
+date outside 2017 silently received ``is_public_holiday = False``; now every public function raises
+:class:`CalendarCoverageError` instead. Extending the coverage means adding the verified dates of the new period
+(fixed holidays, Islamic holidays, Ramadan) *and* moving ``CALENDAR_COVERAGE``; never move only the bound.
+January 2018 contains no moveable date: Ramadan 1439 began in mid-May 2018 and Eid al-Mawlid 1440 fell in
+November 2018, so only the two fixed January holidays are needed. 31 Dec 2016 (a Saturday) is included only so
+that the "day after a holiday" flag of 1 Jan 2017 can be computed; it was not a public holiday.
 """
 
 from __future__ import annotations
 
+import numpy as np
 import pandas as pd
 
 RAMADAN_2017_START = pd.Timestamp("2017-05-27")
@@ -38,11 +49,53 @@ _HOLIDAY_ROWS: list[tuple[str, str, str]] = [
     ("2017-11-18", "Independence Day", "fixed"),
     ("2017-12-01", "Eid al-Mawlid (day 1)", "religious"),
     ("2017-12-02", "Eid al-Mawlid (day 2)", "religious"),
+    # --- January 2018 (M5): fixed-date national holidays only; no moveable holiday falls in this month ---
+    ("2018-01-01", "New Year's Day", "fixed"),
+    ("2018-01-11", "Anniversary of the Independence Manifesto", "fixed"),
 ]
 
-HOLIDAYS_2017 = (
-    pd.DataFrame(_HOLIDAY_ROWS, columns=["date", "name", "kind"]).assign(date=lambda d: pd.to_datetime(d["date"]))
-)
+HOLIDAYS = pd.DataFrame(_HOLIDAY_ROWS, columns=["date", "name", "kind"]).assign(date=lambda d: pd.to_datetime(d["date"]))
+HOLIDAYS_2017 = HOLIDAYS[HOLIDAYS["date"].dt.year == 2017].reset_index(drop=True)
+
+# Ramadan periods (first and last day of fasting) inside the coverage window.
+RAMADAN_PERIODS: list[tuple[pd.Timestamp, pd.Timestamp]] = [(RAMADAN_2017_START, RAMADAN_2017_END)]
+
+# Dates (inclusive) for which every holiday and Ramadan day is listed above.
+CALENDAR_COVERAGE = (pd.Timestamp("2016-12-31"), pd.Timestamp("2018-01-31"))
+
+
+class CalendarCoverageError(ValueError):
+    """A date outside ``CALENDAR_COVERAGE``: its holiday / Ramadan status is unknown, not 'no holiday'."""
+
+
+def check_calendar_coverage(dates) -> None:
+    """Raise :class:`CalendarCoverageError` if any of ``dates`` lies outside ``CALENDAR_COVERAGE``."""
+    d = pd.DatetimeIndex(pd.to_datetime(pd.Series(dates))).normalize()
+    if len(d) == 0:
+        return
+    lo, hi = CALENDAR_COVERAGE
+    if d.min() < lo or d.max() > hi:
+        raise CalendarCoverageError(
+            f"dates {d.min().date()} .. {d.max().date()} are outside the verified holiday/Ramadan calendar "
+            f"({lo.date()} .. {hi.date()}); add the verified dates of that period to calendar_features.py first")
+
+
+def holiday_dates() -> set[pd.Timestamp]:
+    """All listed public-holiday dates (use together with :func:`check_calendar_coverage`)."""
+    return set(HOLIDAYS["date"])
+
+
+def ramadan_flags(days: pd.DatetimeIndex) -> tuple[np.ndarray, np.ndarray]:
+    """(is_ramadan, ramadan_day) for normalised dates; ramadan_day is 1..30 inside Ramadan and 0 outside."""
+    check_calendar_coverage(days)
+    days = pd.DatetimeIndex(days)
+    is_r = np.zeros(len(days), dtype=bool)
+    r_day = np.zeros(len(days), dtype=int)
+    for start, end in RAMADAN_PERIODS:
+        inside = np.asarray((days >= start) & (days <= end))
+        is_r |= inside
+        r_day[inside] = np.asarray((days[inside] - start).days) + 1
+    return is_r, r_day
 
 HOLIDAY_SOURCES = {
     "Ramadan start (27 May) and Eid al-Fitr (26 June)": [
@@ -94,20 +147,20 @@ def add_calendar_features(df: pd.DataFrame) -> pd.DataFrame:
     out = df.copy()
     idx = out.index
     day = idx.normalize()
+    check_calendar_coverage(day)
     out["hour"] = idx.hour
     out["day_of_week"] = idx.dayofweek
     out["day_of_year"] = idx.dayofyear
     out["month"] = idx.month
     out["is_weekend"] = idx.dayofweek >= 5
 
-    names = HOLIDAYS_2017.set_index("date")["name"]
+    names = HOLIDAYS.set_index("date")["name"]
     out["holiday_name"] = pd.Series(day, index=idx).map(names).fillna("").to_numpy()
     out["is_public_holiday"] = out["holiday_name"] != ""
 
-    in_ramadan = (day >= RAMADAN_2017_START) & (day <= RAMADAN_2017_END)
-    out["is_ramadan"] = in_ramadan
-    out["ramadan_day"] = ((day - RAMADAN_2017_START).days + 1) * in_ramadan
-    out["ramadan_day"] = out["ramadan_day"].astype(int)
+    is_r, r_day = ramadan_flags(day)
+    out["is_ramadan"] = is_r
+    out["ramadan_day"] = r_day.astype(int)
     return out
 
 

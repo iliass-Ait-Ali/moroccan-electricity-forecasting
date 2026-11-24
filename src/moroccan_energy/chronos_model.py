@@ -23,9 +23,10 @@ import logging
 import numpy as np
 import pandas as pd
 
-from .calendar_features import HOLIDAYS_2017
+from .calendar_features import check_calendar_coverage, holiday_dates
+from .config import HORIZON
 from .data_validation import sunset_hour_utc
-from .features import FILE_CLOCK_OFFSET_H, HORIZON
+from .features import FILE_CLOCK_OFFSET_H
 
 logger = logging.getLogger(__name__)
 
@@ -50,7 +51,8 @@ def load_pipeline(device: str | None = None):
 def calendar_frame(hourly: pd.DataFrame) -> pd.DataFrame:
     """Known-future covariates for every hour of ``hourly`` (deterministic / announced in advance)."""
     idx = hourly.index
-    hol = set(HOLIDAYS_2017["date"])
+    check_calendar_coverage([idx[0], idx[-1]])
+    hol = holiday_dates()
     sunset = sunset_hour_utc(idx.dayofyear.to_numpy()) + FILE_CLOCK_OFFSET_H
     return pd.DataFrame({
         "hour": idx.hour.astype(float), "day_of_week": idx.dayofweek.astype(float),

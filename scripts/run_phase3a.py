@@ -22,6 +22,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
 from moroccan_energy import audit as A  # noqa: E402
+from moroccan_energy import config  # noqa: E402
 from moroccan_energy import diagnostics as D  # noqa: E402
 from moroccan_energy import peak_decision as P  # noqa: E402
 from moroccan_energy.features import build_feature_table  # noqa: E402
@@ -29,8 +30,8 @@ from moroccan_energy.metrics import horizon_bucket, point_metrics  # noqa: E402
 from moroccan_energy.preprocessing import load_processed  # noqa: E402
 
 logger = logging.getLogger("phase3a")
-ZONES = ["zone_1", "zone_2", "zone_3"]
-TABLES = ROOT / "reports" / "phase3a" / "tables"
+ZONES = list(config.ZONES)
+TABLES = config.PHASE3A_TABLES_DIR
 
 
 def save(df: pd.DataFrame, name: str) -> None:
@@ -61,8 +62,7 @@ def stage_audit(n_boot: int) -> None:
             rows.append({"period": per, "zone": z, "model": chron, **A.overlap_structure(fc, chron, z, per)})
     save(pd.DataFrame(rows), "audit_overlap")
 
-    issues = pd.date_range("2017-09-01", "2017-12-29", freq="1D")
-    issues = issues[(issues <= "2017-10-30") | (issues >= "2017-11-01")]
+    issues = config.issue_days("val").append(config.issue_days("test"))
     save(A.feature_truncation_audit(hourly, ZONES, issues), "audit_feature_truncation")
 
     rows = []
@@ -74,7 +74,8 @@ def stage_audit(n_boot: int) -> None:
     ci["future_covariates"] = ci["future_covariates"].astype(str)
     save(ci, "audit_chronos_inputs")
 
-    check = [pd.Timestamp(x) for x in ("2017-09-01", "2017-09-20", "2017-10-30", "2017-11-01", "2017-11-20", "2017-12-29")]
+    (v0, v1), (t0, t1) = config.PERIODS["val"], config.PERIODS["test"]   # first, a middle and the last issue day of each block
+    check = [pd.Timestamp(x) for x in (v0, "2017-09-20", v1, t0, "2017-11-20", t1)]
     rows = []
     for variant in (f"{lgbm}__conformal", f"{chron}__conformal", f"{base}__conformal"):
         for z in ZONES:
@@ -219,7 +220,8 @@ def stage_diagnostics() -> None:
 # --------------------------------------------------------------------------- #
 def stage_peaks() -> None:
     hourly, sel, fc, iv, primary = context()
-    issues = pd.date_range("2017-06-01", "2017-12-29", freq="1D")
+    # every day from the first warm-up to the last test issue, INCLUDING the 31 Aug / 31 Oct gap days between blocks
+    issues = pd.date_range(config.PERIODS["warmup"][0], config.PERIODS["test"][1], freq="1D")
     th = P.threshold_table(hourly, ZONES, issues)
     save(th, "peak_thresholds")
 

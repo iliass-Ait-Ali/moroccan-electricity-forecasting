@@ -92,7 +92,8 @@ def test_stored_baseline_forecasts_are_reproduced_exactly_from_the_hourly_data()
 
     hourly = load_processed(ROOT / "data" / "processed" / "tetouan_hourly.csv")
     stored = pd.read_csv(ROOT / "data" / "processed" / "forecasts" / "baselines.csv.gz", parse_dates=["issue_time", "target_time"])
-    periods = {"warmup": ("2017-06-01", "2017-08-30"), "val": ("2017-09-01", "2017-10-30"), "test": ("2017-11-01", "2017-12-29")}
+    from moroccan_energy.config import PERIODS as periods
+
     for zone in ("zone_1", "zone_2", "zone_3"):
         table = build_feature_table(hourly, zone)
         for period, (a, b) in periods.items():

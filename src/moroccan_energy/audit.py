@@ -29,8 +29,9 @@ from .intervals import rolling_conformal
 
 logger = logging.getLogger(__name__)
 
-PERIOD_START = {"warmup": "2017-06-01", "val": "2017-09-01", "test": "2017-11-01"}
-ZONES = ["zone_1", "zone_2", "zone_3"]
+from .config import PERIOD_START, ZONES as _ZONES  # noqa: E402  single source (M5)
+
+ZONES = list(_ZONES)
 
 
 # --------------------------------------------------------------------------- #

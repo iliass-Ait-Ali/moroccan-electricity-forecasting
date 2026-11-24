@@ -23,10 +23,10 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from .calendar_features import HOLIDAYS_2017
+from .calendar_features import check_calendar_coverage, holiday_dates
+from .config import HORIZON
 from .data_validation import sunset_hour_utc
 
-HORIZON = 48
 MIN_ORIGIN_POS = 216  # first usable issue position: 9 days of history (needs 7 + 2 days of same-hour lags)
 FILE_CLOCK_OFFSET_H = 1.0  # file clock = UTC+1 (notebook 01, section 5.4)
 
@@ -92,7 +92,9 @@ def build_feature_table(
     hum = hourly["humidity"].to_numpy(dtype=float)
 
     dates = pd.Series(idx.normalize(), index=idx)
-    hol_dates = set(HOLIDAYS_2017["date"])
+    # pre/post-holiday flags look one day beyond each end of the frame: those days must be covered too
+    check_calendar_coverage([idx[0].normalize() - pd.Timedelta(days=1), idx[-1].normalize() + pd.Timedelta(days=1)])
+    hol_dates = holiday_dates()
     is_hol = dates.isin(hol_dates).to_numpy()
     pre_hol = (dates + pd.Timedelta(days=1)).isin(hol_dates).to_numpy()
     post_hol = (dates - pd.Timedelta(days=1)).isin(hol_dates).to_numpy()

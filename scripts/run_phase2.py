@@ -32,6 +32,7 @@ import pandas as pd
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+from moroccan_energy import config  # noqa: E402
 from moroccan_energy.backtest import make_blocks, run_baselines, run_lgbm, eval_rows, training_rows  # noqa: E402
 from moroccan_energy.features import build_feature_table  # noqa: E402
 from moroccan_energy.intervals import intervals_from_quantiles, rolling_conformal  # noqa: E402
@@ -41,11 +42,11 @@ from moroccan_energy.preprocessing import load_processed  # noqa: E402
 
 logger = logging.getLogger("phase2")
 
-ZONES = ["zone_1", "zone_2", "zone_3"]
-PERIODS = {"warmup": ("2017-06-01", "2017-08-30"), "val": ("2017-09-01", "2017-10-30"), "test": ("2017-11-01", "2017-12-29")}
+ZONES = list(config.ZONES)
+PERIODS = config.PERIODS  # single source: moroccan_energy/config.py (M5)
 QUANTILE_LEVELS = (0.025, 0.1, 0.9, 0.975)
-OUT = ROOT / "data" / "processed" / "forecasts"
-REPORT = ROOT / "reports" / "phase2"
+OUT = config.FORECASTS_DIR
+REPORT = config.PHASE2_REPORT_DIR
 
 
 def periods_to_run(include_test: bool) -> list[str]:
@@ -53,12 +54,11 @@ def periods_to_run(include_test: bool) -> list[str]:
 
 
 def load_hourly() -> pd.DataFrame:
-    return load_processed(ROOT / "data" / "processed" / "tetouan_hourly.csv")
+    return load_processed(config.HOURLY_CSV)
 
 
 def issue_index(period: str) -> pd.DatetimeIndex:
-    a, b = PERIODS[period]
-    return pd.date_range(a, b, freq="1D")
+    return config.issue_days(period)
 
 
 def save(df: pd.DataFrame, name: str) -> None:
