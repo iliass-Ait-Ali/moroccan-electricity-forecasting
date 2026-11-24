@@ -353,7 +353,6 @@ Full report: [`reports/m10_smart_meter_audit.md`](reports/m10_smart_meter_audit.
 
 ## Known issues and open work
 
-* **Before publishing:** notebook 01 contains three saved log lines with absolute local paths that include the author's Windows user-directory name; notebook 03's title still reads "Phase 3A (1/2)" although no second notebook exists. Neither was changed (notebook outputs are kept byte-for-byte).
 * **CI has not run on GitHub** (no remote yet). Its three jobs were reproduced locally (see [`reports/final_check.md`](reports/final_check.md)), but not on Linux runners or Python 3.11.
 * **Not a service:** no saved model (LightGBM is refitted on each `forecast()` call, about 6 s), no scheduler, no monitoring, no weather-forecast input.
 * **Evidence limits:** one year of Tetouan data, one 59-day used holdout, units and clock assumed; Chronos-2's pretraining data were not checked for this series; explainability covers LightGBM only.

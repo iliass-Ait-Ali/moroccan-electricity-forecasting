@@ -30,6 +30,19 @@ FIGURES_DIR = REPORTS_DIR / "figures"
 PHASE2_REPORT_DIR = REPORTS_DIR / "phase2"
 PHASE3A_TABLES_DIR = REPORTS_DIR / "phase3a" / "tables"
 
+
+def display_path(path: Path | str) -> str:
+    """Path as it should appear in logs and saved notebook outputs: relative to the repository when inside it.
+
+    Absolute paths would record the local machine layout (including the user-directory name) in committed outputs.
+    Paths outside the repository are shown by file name only.
+    """
+    path = Path(path).resolve()
+    try:
+        return path.relative_to(PROJECT_ROOT).as_posix()
+    except ValueError:
+        return path.name
+
 # --------------------------------------------------------------------------- #
 # Forecasting problem
 # --------------------------------------------------------------------------- #

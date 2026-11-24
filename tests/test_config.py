@@ -36,6 +36,17 @@ def test_paths_point_into_this_repository():
     assert config.HOURLY_CSV.exists() and config.FORECASTS_DIR.is_dir() and config.PHASE2_REPORT_DIR.is_dir()
 
 
+def test_logged_paths_never_contain_the_local_machine_layout(tmp_path):
+    assert config.display_path(config.HOURLY_CSV) == "data/processed/tetouan_hourly.csv"
+    assert config.display_path(tmp_path / "x.csv") == "x.csv"            # outside the repository: file name only
+
+
+def test_committed_notebooks_contain_no_absolute_local_paths():
+    for nb in (ROOT / "notebooks").glob("*.ipynb"):
+        text = nb.read_text(encoding="utf-8")
+        assert str(ROOT).replace("\\", "\\\\") not in text and str(ROOT.parent).replace("\\", "\\\\") not in text, nb.name
+
+
 def test_block_boundaries_are_not_redefined_elsewhere():
     """The three literal PERIODS dictionaries that existed before M5 must not come back."""
     offenders = []

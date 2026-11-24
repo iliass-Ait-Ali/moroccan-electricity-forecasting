@@ -25,6 +25,7 @@ from pathlib import Path
 import numpy as np
 import pandas as pd
 
+from .config import display_path
 from .data_loader import WEATHER_COLUMNS, ZONE_COLUMNS
 from .data_validation import local_outlier_mask
 
@@ -171,7 +172,7 @@ def save_dataframe(df: pd.DataFrame, path: Path | str) -> Path:
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(path, index_label="timestamp", date_format="%Y-%m-%d %H:%M:%S")
-    logger.info("Wrote %s (%d rows)", path, len(df))
+    logger.info("Wrote %s (%d rows)", display_path(path), len(df))
     return path
 
 

@@ -22,6 +22,8 @@ from pathlib import Path
 
 import pandas as pd
 
+from .config import display_path
+
 logger = logging.getLogger(__name__)
 
 # --------------------------------------------------------------------------- #
@@ -114,7 +116,7 @@ def download_dataset(raw_dir: Path | str = RAW_DIR, force: bool = False, timeout
     raw_dir.mkdir(parents=True, exist_ok=True)
     csv_path = raw_dir / CSV_NAME
     if csv_path.exists() and not force:
-        logger.info("Raw CSV already present at %s; skipping download.", csv_path)
+        logger.info("Raw CSV already present at %s; skipping download.", display_path(csv_path))
         return csv_path
 
     zip_path = raw_dir / ZIP_NAME
