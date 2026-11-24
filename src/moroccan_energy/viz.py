@@ -258,3 +258,31 @@ def shap_share_fig(shap: pd.DataFrame, zone: str) -> go.Figure:
     fig = _layout(fig, f"{ZONE_LABELS[zone]}: share of the mean |TreeSHAP| contribution by family and forecast step", "", 460)
     fig.update_xaxes(title_text="share of total attribution (%)")
     return fig
+
+
+# --------------------------------------------------------------------------- #
+# Beyond the data (M8): no observed outcome exists
+# --------------------------------------------------------------------------- #
+def beyond_data_fig(history: pd.Series, fc: pd.DataFrame, model_labels: dict[str, str], model_colors: dict[str, str], zone: str) -> go.Figure:
+    """Last observed week + the NOT-evaluated forecast; Chronos-2 80 / 95 % native band if its quantiles are present."""
+    fig = go.Figure()
+    issue = fc["issue_time"].iloc[0]
+    end = fc["target_time"].max() + pd.Timedelta(hours=1)
+    fig.add_vrect(x0=issue, x1=end, fillcolor="rgba(124,58,237,0.06)", line_width=0, layer="below")
+    ch = fc[fc["q_0.1"].notna()] if "q_0.1" in fc else fc.iloc[0:0]
+    if len(ch):
+        for lo, hi, lvl, alpha in (("q_0.025", "q_0.975", 95, 0.12), ("q_0.1", "q_0.9", 80, 0.25)):
+            fig.add_trace(go.Scatter(x=list(ch["target_time"]) + list(ch["target_time"])[::-1], y=list(ch[hi]) + list(ch[lo])[::-1], fill="toself",
+                                     fillcolor=_rgba(CHRONOS_COLOR, alpha), line={"width": 0}, hoverinfo="skip", name=f"Chronos-2 {lvl} % native interval"))
+    fig.add_trace(go.Scatter(x=history.index, y=history.values, mode="lines", name="last observed week", line={"color": ACTUAL_COLOR, "width": 1.8},
+                             hovertemplate="%{y:,.0f}"))
+    for m, col in model_colors.items():
+        g = fc[fc["model"] == m]
+        if len(g):
+            fig.add_trace(go.Scatter(x=g["target_time"], y=g["y_pred"], mode="lines", name=model_labels.get(m, m), line={"color": col, "width": 2},
+                                     hovertemplate="%{y:,.0f}"))
+    fig.add_vline(x=issue, line={"color": INK, "width": 1.2})
+    fig.add_annotation(x=issue, y=1.0, yref="paper", text="end of data / issue time", showarrow=False, yanchor="bottom", xanchor="right", font={"size": 11})
+    fig.add_annotation(x=issue + (end - issue) / 2, y=1.0, yref="paper", text="no observations exist", showarrow=False, yanchor="bottom",
+                       font={"size": 11, "color": "#7c3aed"})
+    return _layout(fig, f"{ZONE_LABELS.get(zone, zone)} - forecast issued 31 Dec 2017 00:00 (NOT evaluated)", "demand (assumed kW)", 470)

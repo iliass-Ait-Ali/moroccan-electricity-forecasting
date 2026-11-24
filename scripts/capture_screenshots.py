@@ -16,7 +16,7 @@ from selenium import webdriver
 from selenium.webdriver.common.by import By
 from selenium.webdriver.support.ui import WebDriverWait
 
-PAGES = ["Overview", "Forecast Explorer", "Peak Analytics", "Model Evaluation", "Zone Diagnostics", "Explainability", "Methodology & Limitations"]
+PAGES = ["Overview", "Forecast Explorer", "Peak Analytics", "Model Evaluation", "Zone Diagnostics", "Explainability", "Beyond the Data", "Methodology & Limitations"]
 
 
 def make_driver(browser: str, width: int, height: int):

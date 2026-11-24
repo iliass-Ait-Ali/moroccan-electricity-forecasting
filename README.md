@@ -23,6 +23,7 @@ evaluation, and a Streamlit dashboard that **replays** the stored results.
 | M5 | One config module for periods, horizon, zones and paths; calendar refuses dates it does not know | done (see [Reproducibility](#reproducibility-and-quality-controls)) |
 | M6 | `forecast()` entry point for new input, with validation, an explicit gap policy and parity with the backtest | done (see [Forecasting new input](#forecasting-new-input-m6)) |
 | M7 | Explainability of LightGBM (grouped permutation importance, TreeSHAP by family and step) and a dashboard page | done (see [Explainability](#explainability-m7)) |
+| M8 | One forecast past the end of the data (issued 31 Dec 2017 00:00), clearly labelled **not evaluated**, on its own dashboard page | done (see [Dashboard](#dashboard-eight-pages)) |
 | Not done | Forecasts for new dates, saved models, config file, CI, Docker, second (smart-meter) dataset | open, see [Known issues](#known-issues-and-open-work) |
 
 ## Scope, honesty and caveats
@@ -237,9 +238,9 @@ Hour/day-of-week (0.2-2.4 pp) and sunset time (0.7-0.8 pp) follow; holidays matt
 LightGBM is therefore mostly a learned, calendar-aware correction of the seasonal-naive forecast. Importance is not causality, correlated families share credit, and
 **there is no comparable explanation for Chronos-2** (only the C0/C1/C2 covariate ablation). `python scripts/run_explainability.py` regenerates `reports/m7/` in about 20 s.
 
-## Dashboard (seven pages, historical replay)
+## Dashboard (eight pages)
 
-`streamlit run app/streamlit_app.py` - every page carries a banner stating that it is a 2017 backtest replay with assumed units. Screenshots: [`reports/screenshots/`](reports/screenshots/).
+`streamlit run app/streamlit_app.py` - every replay page carries a banner stating that it is a 2017 backtest replay with assumed units; the *Beyond the Data* page carries a different, "not evaluated" banner. Screenshots: [`reports/screenshots/`](reports/screenshots/).
 
 | Page | Content |
 |---|---|
@@ -249,9 +250,11 @@ LightGBM is therefore mostly a learned, calendar-aware correction of the seasona
 | Model Evaluation | Accuracy per zone and period, error by forecast step, dependence-aware Chronos-2 vs LightGBM comparison, interval calibration |
 | Zone Diagnostics | Where the error is, the 19-21 Nov episode, error by demand regime and by weather at the target hour, why the peak hour is hard to hit |
 | Explainability (M7) | Grouped permutation importance and TreeSHAP shares by feature family and forecast step for LightGBM; explicit note that Chronos-2 is not explained |
+| Beyond the Data (M8) | The one forecast issued at 2017-12-31 00:00 for 31 Dec 2017 - 1 Jan 2018, hours with **no observations**: three models, Chronos-2 native band, daily summary with "observed = n/a". Own purple "Not evaluated" banner; this forecast never appears on the replay pages ([`reports/m8_beyond_data_forecast.md`](reports/m8_beyond_data_forecast.md)) |
 | Methodology & Limitations | Data, chronological backtest, frozen model selection, audit results, statistical comparison, limitations |
 
-The app reads only tracked files (`data/processed/`, `reports/phase2/selection.json`, `reports/phase3a/tables/`); it needs no GPU, weights or network, and cannot produce a forecast for any date outside the stored backtest.
+The app reads only tracked files (`data/processed/`, `reports/phase2/selection.json`, `reports/phase3a/tables/`, `reports/m4/`, `reports/m7/`, `reports/m8/`); it needs no GPU, weights or network, and never runs a model:
+the M8 forecast is precomputed by `scripts/make_beyond_data_forecast.py`.
 
 ## Architecture and repository layout
 

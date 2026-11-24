@@ -185,3 +185,18 @@ def test_parity_with_stored_chronos_forecast(real_history):
     old = _stored("chronos_test", "chronos2_C1_ctx8192", "zone_1")
     np.testing.assert_allclose(out["y_pred"], old["y_pred"], rtol=1e-3)                # M3 tolerance for Chronos-2
     np.testing.assert_allclose(out["q_0.975"], old["q_0.975"], rtol=1e-3)
+
+
+# ------------------------------ M8: the stored beyond-the-data forecast ------------------------- #
+M8 = config.REPORTS_DIR / "m8" / "beyond_data_forecast.csv"
+
+
+@pytest.mark.skipif(not M8.exists(), reason="M8 forecast not generated")
+@pytest.mark.parametrize("model", ["snaive_mean7", "lgbm_S0"])
+def test_stored_beyond_data_forecast_is_reproduced(model):
+    hourly = load_processed(config.HOURLY_CSV)
+    stored = pd.read_csv(M8, parse_dates=["issue_time", "target_time"])
+    s = stored[(stored["model"] == model) & (stored["zone"] == "zone_2")].sort_values("h")
+    new = forecast(hourly, "zone_2", "2017-12-31", model)
+    assert new["target_time"].min() == hourly.index.max() + pd.Timedelta(hours=1)      # first target is the first missing hour
+    np.testing.assert_allclose(new["y_pred"], s["y_pred"], rtol=1e-6)                   # stored with 6 decimals

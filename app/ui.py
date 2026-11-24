@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT / "src") not in sys.path:
     sys.path.insert(0, str(ROOT / "src"))
 
-from moroccan_energy.app_data import DATA_COVERAGE, NOT_LIVE_NOTE, UNIT_NOTE, AppData, load_app_data  # noqa: E402
+from moroccan_energy.app_data import BEYOND_DATA_NOTE, DATA_COVERAGE, NOT_LIVE_NOTE, UNIT_NOTE, AppData, load_app_data  # noqa: E402
 
 CSS = """
 <style>
@@ -28,6 +28,7 @@ h1, h2, h3 {letter-spacing: -0.01em;}
 .banner {border-left: 5px solid #d03b3b; background: #fff4f3; padding: 0.7rem 1rem; border-radius: 4px; font-size: 0.92rem; margin-bottom: 1rem;}
 .note {border-left: 5px solid #2a78d6; background: #f1f6fd; padding: 0.7rem 1rem; border-radius: 4px; font-size: 0.92rem; margin: 0.5rem 0 1rem 0;}
 .warn {border-left: 5px solid #fab219; background: #fffaf0; padding: 0.7rem 1rem; border-radius: 4px; font-size: 0.92rem; margin: 0.5rem 0 1rem 0;}
+.beyond {border-left: 5px solid #7c3aed; background: #f5f0ff; padding: 0.7rem 1rem; border-radius: 4px; font-size: 0.92rem; margin-bottom: 1rem;}
 .small {color: #52514e; font-size: 0.85rem;}
 </style>
 """
@@ -52,10 +53,16 @@ def note(text: str, kind: str = "note") -> None:
     st.markdown(f'<div class="{kind}">{text}</div>', unsafe_allow_html=True)
 
 
-def header(title: str, subtitle: str) -> None:
+def beyond_banner() -> None:
+    """Shown only on the M8 page: a forecast with no observed outcome, deliberately styled differently from the replay banner."""
+    st.markdown(f'<div class="beyond"><b>Not evaluated - forecast beyond the end of the data. Not a live forecast.</b> {BEYOND_DATA_NOTE} '
+                f'Power units are unverified: <b>{UNIT_NOTE}</b>.</div>', unsafe_allow_html=True)
+
+
+def header(title: str, subtitle: str, kind: str = "replay") -> None:
     st.title(title)
     st.caption(subtitle)
-    banner()
+    beyond_banner() if kind == "beyond" else banner()
 
 
 def show_table(df: pd.DataFrame, na: str = "n/a", digits: int | dict[str, int] = 2, hide_index: bool = True, max_height: int = 760) -> None:

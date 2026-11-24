@@ -24,6 +24,8 @@ PERIOD_LABELS = {"warmup": "Warm-up (development)", "val": "Validation (tuning &
 PERIOD_RANGES = PERIODS  # single source: config.py (M5)
 UNIT_NOTE = "kW (assumed - the source does not state units)"
 DATA_COVERAGE = "1 Jan - 30 Dec 2017 (364 days, hourly after aggregation), three distribution zones of Tetouan, Morocco"
+BEYOND_DATA_NOTE = ("One forecast issued at 00:00 on 31 Dec 2017, the hour after the dataset ends. It covers 31 Dec 2017 - 1 Jan 2018, for which "
+                    "NO observation exists, so it has NOT been evaluated. It is still a 2017/2018 date: it says nothing about 2026 or about Morocco as a whole.")
 NOT_LIVE_NOTE = ("Historical replay of a 2017 backtest. These are NOT live forecasts and say nothing about electricity "
                  "consumption in 2026 or about Morocco as a whole.")
 
@@ -36,6 +38,7 @@ class AppData:
     intervals: pd.DataFrame
     selection: dict
     tables: dict[str, pd.DataFrame] = field(default_factory=dict)
+    beyond: pd.DataFrame = field(default_factory=pd.DataFrame)  # M8: the one NOT-evaluated forecast, kept apart from `forecasts`
 
     @property
     def primary(self) -> dict[str, str]:
@@ -70,7 +73,10 @@ def load_app_data(root: Path | str) -> AppData:
         if d.exists():
             for f in sorted(d.glob("*.csv")):
                 tables[f"{sub}_{f.stem}"] = pd.read_csv(f)
-    return AppData(root=root, hourly=hourly, forecasts=load_forecasts(root), intervals=load_intervals(root), selection=selection, tables=tables)
+    bfile = root / "reports" / "m8" / "beyond_data_forecast.csv"
+    beyond = pd.read_csv(bfile, parse_dates=["issue_time", "target_time"]) if bfile.exists() else pd.DataFrame()
+    return AppData(root=root, hourly=hourly, forecasts=load_forecasts(root), intervals=load_intervals(root), selection=selection, tables=tables,
+                   beyond=beyond)
 
 
 # --------------------------------------------------------------------------- #

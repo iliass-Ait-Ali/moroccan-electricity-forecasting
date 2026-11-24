@@ -1,6 +1,7 @@
 """Application smoke tests: the dashboard starts, every page renders without exception, key controls work, and the
 mandatory 'historical backtest, not live' labelling is present. No GPU, no model weights, no network."""
 
+import re
 import sys
 from pathlib import Path
 
@@ -19,7 +20,8 @@ from moroccan_energy.app_data import (  # noqa: E402
     ZONES, alert_frame, fmt_pct, forecast_slice, history_before, interval_slice, issue_days, load_app_data, metrics_for_forecast, period_of_issue, threshold_for,
     zone_descriptives)
 
-PAGES = ["Overview", "Forecast Explorer", "Peak Analytics", "Model Evaluation", "Zone Diagnostics", "Explainability", "Methodology & Limitations"]
+PAGES = ["Overview", "Forecast Explorer", "Peak Analytics", "Model Evaluation", "Zone Diagnostics", "Explainability", "Beyond the Data", "Methodology & Limitations"]
+REPLAY_PAGES = [p for p in PAGES if p != "Beyond the Data"]
 requires_outputs = pytest.mark.skipif(not (ROOT / "reports" / "phase3a" / "tables" / "audit_structural.csv").exists(), reason="Phase 3A tables not generated")
 
 
@@ -48,7 +50,11 @@ def test_every_page_renders_and_is_labelled_historical(app, page):
     assert not app.error, [e.value for e in app.error]
     assert app.title[0].value == page
     banner = " ".join(m.value for m in app.markdown)
-    assert "Historical backtest - not a live forecast" in banner
+    if page in REPLAY_PAGES:
+        assert "Historical backtest - not a live forecast" in banner and "Not evaluated" not in banner
+    else:
+        assert "Not evaluated - forecast beyond the end of the data. Not a live forecast." in banner
+        assert "Historical backtest - not a live forecast" not in banner
     assert "2026" in banner and "unverified" in banner
 
 
@@ -158,3 +164,27 @@ def test_explainability_page_controls_and_scope_note(app):
         assert not app.exception, (z, [e.value for e in app.exception])
     text = " ".join(m.value for m in app.markdown)
     assert "no comparable explanation for Chronos-2" in text and "validation" in text
+
+
+# ------------------------- beyond the data (M8) ----------------------------- #
+def test_beyond_data_forecast_is_kept_apart_from_the_replay(data):
+    if data.beyond.empty:
+        pytest.skip("M8 forecast not generated")
+    assert data.forecasts["issue_time"].max() == pd.Timestamp("2017-12-29")             # replay data never contain it
+    assert (data.beyond["issue_time"] == pd.Timestamp("2017-12-31")).all()
+    assert data.beyond["target_time"].min() > data.hourly.index.max()                    # every target is after the last observation
+    assert "y_true" not in data.beyond.columns                                            # nothing to score against
+    assert set(data.beyond["zone"]) == set(ZONES) and (data.beyond.groupby(["zone", "model"]).size() == 48).all()
+
+
+@requires_outputs
+def test_beyond_data_page_and_no_leak_into_replay_pages(app):
+    app.sidebar.radio[0].set_value("Beyond the Data").run()
+    for z in ZONES:
+        app.selectbox(key="bd_zone").set_value(z).run()
+        assert not app.exception, (z, [e.value for e in app.exception])
+    assert any((df.value["observed"] == "n/a").all() for df in app.dataframe if "observed" in df.value.columns)
+    for page in REPLAY_PAGES:                                                             # 31 Dec 2017 is never offered as a replay issue day
+        app.sidebar.radio[0].set_value(page).run()
+        text = " ".join(m.value for m in app.markdown)
+        assert not re.search(r"Not evaluated - forecast beyond", text), page

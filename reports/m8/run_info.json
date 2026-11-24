@@ -1,0 +1,114 @@
+{
+  "status": "NOT EVALUATED - no observations exist for these hours",
+  "issue_time": "2017-12-31 00:00:00",
+  "targets": "2017-12-31 00:00:00 .. 2018-01-01 23:00:00",
+  "history_end": "2017-12-30 23:00:00",
+  "models": [
+    "snaive_mean7",
+    "lgbm_S0",
+    "chronos2_C1"
+  ],
+  "chronos_quantiles": "native 0.025 / 0.1 / 0.5 / 0.9 / 0.975 (C1, 8192-hour context)",
+  "calendar": "31 Dec 2017 is a Sunday (not a holiday); 1 Jan 2018 is a Monday and a public holiday (New Year's Day)",
+  "input_reports": {
+    "zone_1/snaive_mean7": {
+      "first_timestamp": "2017-01-01 00:00:00",
+      "last_timestamp": "2017-12-30 23:00:00",
+      "n_hours": 8736,
+      "n_missing_hours": 0,
+      "n_filled_hours": 0,
+      "longest_gap_hours": 0,
+      "gap_policy": "raise",
+      "n_train_rows": null
+    },
+    "zone_1/lgbm_S0": {
+      "first_timestamp": "2017-01-01 00:00:00",
+      "last_timestamp": "2017-12-30 23:00:00",
+      "n_hours": 8736,
+      "n_missing_hours": 0,
+      "n_filled_hours": 0,
+      "longest_gap_hours": 0,
+      "gap_policy": "raise",
+      "n_train_rows": 203928
+    },
+    "zone_1/chronos2_C1": {
+      "first_timestamp": "2017-01-01 00:00:00",
+      "last_timestamp": "2017-12-30 23:00:00",
+      "n_hours": 8736,
+      "n_missing_hours": 0,
+      "n_filled_hours": 0,
+      "longest_gap_hours": 0,
+      "gap_policy": "raise",
+      "n_train_rows": null
+    },
+    "zone_2/snaive_mean7": {
+      "first_timestamp": "2017-01-01 00:00:00",
+      "last_timestamp": "2017-12-30 23:00:00",
+      "n_hours": 8736,
+      "n_missing_hours": 0,
+      "n_filled_hours": 0,
+      "longest_gap_hours": 0,
+      "gap_policy": "raise",
+      "n_train_rows": null
+    },
+    "zone_2/lgbm_S0": {
+      "first_timestamp": "2017-01-01 00:00:00",
+      "last_timestamp": "2017-12-30 23:00:00",
+      "n_hours": 8736,
+      "n_missing_hours": 0,
+      "n_filled_hours": 0,
+      "longest_gap_hours": 0,
+      "gap_policy": "raise",
+      "n_train_rows": 203928
+    },
+    "zone_2/chronos2_C1": {
+      "first_timestamp": "2017-01-01 00:00:00",
+      "last_timestamp": "2017-12-30 23:00:00",
+      "n_hours": 8736,
+      "n_missing_hours": 0,
+      "n_filled_hours": 0,
+      "longest_gap_hours": 0,
+      "gap_policy": "raise",
+      "n_train_rows": null
+    },
+    "zone_3/snaive_mean7": {
+      "first_timestamp": "2017-01-01 00:00:00",
+      "last_timestamp": "2017-12-30 23:00:00",
+      "n_hours": 8736,
+      "n_missing_hours": 0,
+      "n_filled_hours": 0,
+      "longest_gap_hours": 0,
+      "gap_policy": "raise",
+      "n_train_rows": null
+    },
+    "zone_3/lgbm_S0": {
+      "first_timestamp": "2017-01-01 00:00:00",
+      "last_timestamp": "2017-12-30 23:00:00",
+      "n_hours": 8736,
+      "n_missing_hours": 0,
+      "n_filled_hours": 0,
+      "longest_gap_hours": 0,
+      "gap_policy": "raise",
+      "n_train_rows": 203928
+    },
+    "zone_3/chronos2_C1": {
+      "first_timestamp": "2017-01-01 00:00:00",
+      "last_timestamp": "2017-12-30 23:00:00",
+      "n_hours": 8736,
+      "n_missing_hours": 0,
+      "n_filled_hours": 0,
+      "longest_gap_hours": 0,
+      "gap_policy": "raise",
+      "n_train_rows": null
+    }
+  },
+  "generated_utc": "2026-11-24T16:47:43Z",
+  "environment": {
+    "python": "3.13.0",
+    "numpy": "2.0.2",
+    "pandas": "2.2.3",
+    "lightgbm": "4.5.0",
+    "torch": "2.6.0+cu118",
+    "chronos-forecasting": "2.3.2"
+  }
+}
