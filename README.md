@@ -5,8 +5,9 @@ Tetouan (northern Morocco) in 2017, with prediction intervals, peak-demand analy
 evaluation, and a six-page Streamlit dashboard that **replays** the stored results.
 
 > **What this is not.** It is not a production forecasting system and it does not forecast 2026. The dashboard replays
-> stored 2017 backtest outputs; there is no code path that forecasts a date outside that backtest, and no trained model
-> is saved. The data are three zones of one city for one year, **not national Moroccan demand**.
+> stored 2017 backtest outputs. Since M6 a validated `forecast()` function can run the frozen models on new hourly input
+> (same clock and units, dates inside the verified holiday calendar), but no trained model is saved and no service runs it.
+> The data are three zones of one city for one year, **not national Moroccan demand**.
 
 ## Status
 
@@ -20,6 +21,7 @@ evaluation, and a six-page Streamlit dashboard that **replays** the stored resul
 | M3 | Reproduction spot check: stored forecasts recomputed and compared | done (see [Reproducibility](#reproducibility-and-quality-controls)) |
 | M4 | Holdout status clarified; same metric reported on warm-up, validation and test | done (see [Results](#results)) |
 | M5 | One config module for periods, horizon, zones and paths; calendar refuses dates it does not know | done (see [Reproducibility](#reproducibility-and-quality-controls)) |
+| M6 | `forecast()` entry point for new input, with validation, an explicit gap policy and parity with the backtest | done (see [Forecasting new input](#forecasting-new-input-m6)) |
 | Not done | Forecasts for new dates, saved models, config file, CI, Docker, second (smart-meter) dataset | open, see [Known issues](#known-issues-and-open-work) |
 
 ## Scope, honesty and caveats
@@ -106,6 +108,30 @@ python scripts/run_phase2.py --stage intervals
 Without `--include-test` no fitted model forecasts the test block (only the fit-free seasonal-naive rules do). A full re-run of these stages (including the Optuna tuning)
 has **not** been performed. Instead, `scripts/check_reproduction.py` recomputes a subset and compares it with the stored files without overwriting anything:
 see [`reports/reproduction_check.md`](reports/reproduction_check.md) for what was and was not covered. The Chronos-2 stage needs the heavy environment and the cached weights.
+
+## Forecasting new input (M6)
+
+`moroccan_energy.forecast.forecast(history, zone, issue_time, model)` runs one of the three frozen models on a user-supplied hourly history
+(`"snaive_mean7"`, `"lgbm_S0"`, or `"chronos2_C1"`, which needs the `research` extra and cached weights). It validates the input first and raises
+`ForecastInputError` with the reason. It rejects:
+
+* a non-datetime, timezone-aware, unsorted or duplicated index, timestamps not on the hour, non-numeric, infinite, zero or negative values;
+* any observation at or after the issue time (rejected, not dropped: using it would be leakage), a history that does not end at `issue_time - 1h`, and an issue time other than 00:00 (the only hour evaluated);
+* too little history (216 h for the baseline and Chronos-2, 28 days for LightGBM) and target dates outside the verified holiday calendar (`CalendarCoverageError`).
+
+**Gap policy.** Missing hours and NaN values are gaps. The default `gap_policy="raise"` rejects them. `"interpolate"` fills gaps of at most `max_gap_hours` (default 2) linearly and rejects longer gaps or gaps at either end of the history.
+What was filled is reported in `result.attrs["input_report"]`.
+
+**Parity.** For the refit day 1 Nov 2017, `forecast()` reproduces the stored backtest: baseline and LightGBM to 1e-12 relative (the LightGBM model is trained on the same 169,368 rows as the original refit),
+Chronos-2 to 1e-6 relative (one item instead of a batch on the GPU; the M3 tolerance is 1e-3). Tests: `tests/test_forecast_validation.py` (23 tests: every invalid input, the gap policy, parity).
+
+```bash
+python -m moroccan_energy.forecast --zone zone_1 --issue 2017-11-01 --model lgbm_S0      # history = stored hourly file, cut at the issue time
+python -m moroccan_energy.forecast --zone zone_3 --issue 2017-12-01 --model snaive_mean7 --history my_hourly.csv --gap-policy interpolate --out fc.csv
+```
+
+This makes the models usable on new data on the same clock and in the same units. It is still not a production service: there is no saved model (LightGBM is refitted on each call, about 6 s),
+no weather forecast input, and no monitoring.
 
 ## Notebooks
 
@@ -238,6 +264,7 @@ src/moroccan_energy/
   audit.py             structural / chronological audits, dependence-aware bootstraps, Diebold-Mariano
   reproduction.py      comparison of recomputed vs stored forecasts, frozen-artefact re-hashing (used by scripts/check_reproduction.py)
   reporting.py         read-only WAPE summaries over the warm-up, validation and test blocks (M4)
+  forecast.py          forecast() for new input: validation, gap policy, frozen models, CLI (M6)
   diagnostics.py       level-vs-shape error split, issue context, weather bins, zone transfer
   peak_decision.py     causal rolling thresholds, event metrics, alert levels
   app_data.py, viz.py  data access and Plotly figures for the dashboard (no Streamlit import in app_data)
@@ -277,7 +304,7 @@ Data flow: raw CSV -> `data_loader` -> `preprocessing` (hourly, verified) -> `fe
 Not fixed by this change (each is a separate, not yet authorised milestone):
 
 * Notebook 03's title still reads "Phase 3A (1/2)" although no second notebook exists; notebook 01 contains three saved log lines with absolute local paths (including the author's Windows user-directory name). Neither was changed.
-* No forecasting function for new data, no saved models, no input validation at the forecast entry points.
+* No saved models (LightGBM is refitted on each `forecast()` call); no service or scheduling around `forecast()`.
 * Explainability is limited to LightGBM gain importance (notebook 02); there is none for Chronos-2.
 * No CI, Docker or deployment recipe. No second dataset; the public Moroccan smart-meter dataset has not been examined.
 * Under NumPy 2.5 with pandas 2.3.3 the test run emits many `DeprecationWarning`s ("generic unit for NumPy timedelta") raised inside pandas; they do not fail any test.

@@ -11,7 +11,7 @@ from moroccan_energy.calendar_features import (
     CALENDAR_COVERAGE, HOLIDAYS, HOLIDAYS_2017, CalendarCoverageError, add_calendar_features, check_calendar_coverage)
 from moroccan_energy.chronos_model import calendar_frame
 from moroccan_energy.features import build_feature_table
-from tests.conftest import make_hourly_frame
+from conftest import make_hourly_frame
 
 ROOT = Path(__file__).resolve().parents[1]
 
